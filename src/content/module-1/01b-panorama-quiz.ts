@@ -2,7 +2,7 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '01b-panorama-quiz',
-  title: 'the panorama module Checkpoint: Markets, Instruments & Structure',
+  title: 'Checkpoint: Markets, Instruments, Structure & S&D',
   type: 'quiz',
   estimatedMinutes: 15,
   quiz: {
@@ -40,15 +40,15 @@ const topic: Topic = {
       },
       {
         id: 'q5',
-        question: 'A futures screen spikes $300 in seconds on an UNCONFIRMED frost rumour, then fully retraces within a minute. The lesson?',
+        question: 'Physical coffee becomes deliverable against an ICE Robusta future only once it has been:',
         options: [
-          'Always chase momentum \u2014 the first move is the true one',
-          'Unconfirmed flashes tend to REVERT \u2014 real news drifts to a new level and HOLDS it',
-          'The exchange made a pricing error and cancelled the trades',
-          'Frost is never bullish for coffee',
+          'Bought by a clearing member of the exchange',
+          'Delivered into a licensed warehouse, sampled and graded against the contract\u2019s quality ladder, then issued as a warrant',
+          'Insured against quality deterioration for the life of the contract',
+          'Registered with the ICO as origin-certified',
         ],
         correctIndex: 1,
-        explanation: 'A flash move with no confirmed story behind it is position-driven \u2014 stops, panic, thin books \u2014 and it mean-reverts when the dust settles. Confirmed fundamental news behaves differently: the price drifts to a new level and stays. Distinguishing the two is the first skill of the futures screen.',
+        explanation: 'The warrant \u2014 the electronic warehouse receipt \u2014 is what a short actually delivers. The exam in the middle, sampling and grading, is what makes 10 tonnes in Antwerp fungible with 10 tonnes in Hamburg, and therefore what lets one futures price stand for coffee sitting in different sheds. Vietnam\u2019s exporters walked exactly this path in 2024\u201325, when the FOB differential fell below tenderable parity and delivering to the exchange paid better than selling to a roaster.',
       },
       {
         id: 'q6',
@@ -95,15 +95,15 @@ const topic: Topic = {
       },
       {
         id: 'q10',
-        question: '(Stretch) Under LME-style "lending rules", what happens when one trader controls a dominant share of deliverable warrants?',
+        question: 'You must sell 20 lots right now. The order book shows 10 lots bid at $4,500 and 40 lots bid at $4,490. You hit the market. What do you get?',
         options: [
-          'The trader is banned from the exchange',
-          'All their positions are cancelled at the previous settlement price',
-          'They are obliged to lend their metal at a capped backwardation premium',
-          'The exchange buys their position at market price',
+          'All 20 lots at $4,500 — the best bid applies to the whole order',
+          '10 lots at $4,500 and 10 lots at $4,490 — the order walks down the book, averaging $4,495',
+          'All 20 lots at $4,490 — a market order always fills at the second level',
+          'Nothing — a market order needs a single matching bid for the full size',
         ],
-        correctIndex: 2,
-        explanation: 'Lending rules force a dominant long to lend to trapped shorts at a capped premium, letting shorts roll forward at a controlled cost — one of the key exchange interventions that defuse a squeeze.',
+        correctIndex: 1,
+        explanation: 'A market order crosses the spread and eats resting bids in price order: the 10 available at 4,500, then 10 of the 40 resting at 4,490 — an average of $4,495. The gap between the screen price and your fill is slippage, and it widens exactly when you most want out, because a fast market is a thin market. This is why a large hedge is worked in clips rather than dumped, and why the quoted price is not the price you get.',
       },
       {
         id: 'q11',
@@ -173,6 +173,54 @@ const topic: Topic = {
         ],
         correctIndex: 1,
         explanation: 'The producer receives fixed − floating = 4,300 − 4,150 = +$150/t × 500 t = $75,000. Combined with selling their physical at the (low) market price, their effective price stays ~$4,300. Swaps are financially settled — no coffee moves.',
+      },
+      {
+        id: 'q18',
+        question: 'Production decomposes as hectares planted × trees per hectare × yield per tree. A bad flowering hits which factor, and on what timescale?',
+        options: [
+          'Hectares planted — immediately, as farmers walk away from fields',
+          'Trees per hectare — within the season, as damaged trees are cleared',
+          'Yield per tree — within weeks, which is why weather headlines move the screen hardest',
+          'All three equally — the multiplication is symmetric, so the shock spreads evenly',
+        ],
+        correctIndex: 2,
+        explanation: 'The three factors run on completely different clocks: hectares over years (replanting answers to price and to the opportunity cost of competing crops), density over seasons, yield within weeks. Weather acts on the fastest one — and because the three multiply, a 10% yield loss is a 10% production loss outright. That asymmetry is why a flowering report moves the price and a planting survey rarely does.',
+      },
+      {
+        id: 'q19',
+        question: 'Beginning stocks + production = consumption + ending stocks. The identity always balances, so what is the analyst actually asking when they build it?',
+        options: [
+          'Whether the data sources are internally consistent',
+          'Which line does the adjusting — and in a short crop it is ending stocks that absorb the shortfall',
+          'Whether production should be revised until the sheet balances',
+          'How many tons the exchange will have to deliver to close the gap',
+        ],
+        correctIndex: 1,
+        explanation: 'Consumption barely moves year to year, and production is whatever the weather made of it — so the residual lands in the carry-out. A thin ending stock means the next season opens without a cushion, and every subsequent weather headline then meets a market that cannot absorb it. Thin carry-out → nervous market → outsized reaction to news is the chain behind the 2024/25 spike.',
+      },
+      {
+        id: 'q20',
+        question: 'Of the four demand factors — population, cups per capita, grams per cup, and the blend — one behaves unlike the others. Which, and how?',
+        options: [
+          'Population: it is the only one that can fall',
+          'Grams per cup: it is fixed by the brewing method, so it never moves',
+          'The blend: it does not scale the total, it splits it — so a reformulation moves the arabica–robusta spread rather than the flat price',
+          'Cups per capita: it is the only factor that responds to price',
+        ],
+        correctIndex: 2,
+        explanation: 'Population, cups and grams all multiply the number of tons drunk. The blend decides how those tons divide between the two beans. A roaster shifting its recipe toward robusta therefore shows up in the SPREAD, not in total demand — which is why a blend story has to be traded differently from a consumption story.',
+      },
+      {
+        id: 'q21',
+        question: 'Coffee is being harvested somewhere in the world at every moment of the year. For a trader following one origin, what follows from that?',
+        options: [
+          'Supply pressure is smooth — the global calendar cancels out local seasonality',
+          'That origin still has a harvest-time wave of selling, and its differentials have seasons of their own',
+          'Crop-year structure has no reason to appear in the softs curves',
+          'The origin’s differential tracks the flat price one-for-one',
+        ],
+        correctIndex: 1,
+        explanation: 'Global continuity and local seasonality are different things. Brazil picks mid-year, Vietnam and Colombia land around the turn of the year, Indonesia bridges — the world is never short of new coffee, and yet each origin still releases its crop in a pulse. That pulse is what pushes the origin’s differential down at harvest, and it is why softs curves carry crop-year structure, with a break at the new crop.',
       },
     ],
   },
