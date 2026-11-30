@@ -748,7 +748,7 @@ test('buildPdfString produces a valid single-font PDF from the report text', () 
   expect(raw).toContain('%%EOF')
 })
 
-test('module 1 has ONE merged checkpoint after the market-structure topic', () => {
+test('module 1 has ONE merged checkpoint, placed after supply & demand', () => {
   const m1 = modules[0]
   const ids = m1.topics.map(t => t.id)
   // Exactly one quiz in the module now (the old keyconcept quiz is gone)
@@ -756,14 +756,28 @@ test('module 1 has ONE merged checkpoint after the market-structure topic', () =
   expect(ids).not.toContain('02b-keyconcept-quiz')
   const quizIdx = ids.indexOf('01b-panorama-quiz')
   const structureIdx = ids.indexOf('03-market-structure')
+  const sdIdx = ids.indexOf('04-supply-demand')
+  const screenIdx = ids.indexOf('06-futures-first')
+  // The checkpoint consolidates EVERYTHING taught so far, so it has to sit
+  // after supply & demand — and still before the live screen, while the
+  // consolidation can change how a student trades it.
   expect(quizIdx).toBeGreaterThan(structureIdx)
+  expect(quizIdx).toBeGreaterThan(sdIdx)
+  expect(quizIdx).toBeLessThan(screenIdx)
+
   const quiz = m1.topics[quizIdx]
-  expect(quiz.quiz?.questions).toHaveLength(16)
-  // The merged quiz covers instruments (lot size, swaps) but NOT EFP — that
-  // moved to Module 2 with the differential and PTBF content.
+  expect(quiz.quiz?.questions).toHaveLength(20)
   const qtext = JSON.stringify(quiz.quiz?.questions)
+  // Instruments and structure…
   expect(qtext).toContain('Robusta Coffee futures lot')
   expect(qtext).toContain('swap')
+  // …and the supply & demand half the quiz now also covers: the production
+  // multiplication, the balance-sheet identity, the blend, seasonality.
+  expect(qtext).toContain('yield per tree')
+  expect(qtext).toContain('ending stocks')
+  expect(qtext).toContain('arabica–robusta spread')
+  expect(qtext).toMatch(/harvest/i)
+  // EFP moved to the hedging module with the differential and PTBF content
   expect(qtext).not.toContain('EFP')
 })
 
