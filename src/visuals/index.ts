@@ -82,6 +82,7 @@ import RiskTypes from './RiskTypes'
 import HedgeRatioDial from './HedgeRatioDial'
 import MvhrCalculator from './MvhrCalculator'
 import IncotermsLadder from './IncotermsLadder'
+import IncotermsMatrix from './IncotermsMatrix'
 import TenderableParity from './TenderableParity'
 import DifferentialAnatomy from './DifferentialAnatomy'
 import ArbitrageMap from './ArbitrageMap'
@@ -240,6 +241,7 @@ export const visualRegistry: Record<string, ComponentType> = {
   'hedge-ratio-dial': HedgeRatioDial,
   'mvhr-calculator': MvhrCalculator,
   'incoterms-ladder': IncotermsLadder,
+  'incoterms-matrix': IncotermsMatrix,
   'tenderable-parity': TenderableParity,
   'differential-anatomy': DifferentialAnatomy,
   'arbitrage-map': ArbitrageMap,
