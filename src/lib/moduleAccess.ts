@@ -39,6 +39,7 @@ const DEFAULT_KEYS: Record<ModuleSlug, string> = {
   manifold: 'c6jrnwzqmt8khpxvbd',
   passage: 'w2hmkxbnq5zrtjdvfc',
   laytime: 'k8dzqvtmwnr3xhjbcp',
+  abacus: 'n5wqjtzcmx2rkhbvdp',
 }
 
 export function moduleKey(slug: ModuleSlug): string {

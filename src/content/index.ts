@@ -7,6 +7,7 @@ import { topics as chartering1Topics } from './chartering-1'
 import { topics as chartering2Topics } from './chartering-2'
 import { topics as chartering3Topics } from './chartering-3'
 import { topics as chartering4Topics } from './chartering-4'
+import { topics as exercises1Topics } from './exercises-1'
 import type { Module } from '@/types/content'
 
 export const modules: Module[] = [
@@ -115,5 +116,17 @@ export const modules: Module[] = [
       'Resolve disputes proportionately: ENE, ENI, mediation, arbitration vs litigation, the New York Convention 1958, and what can (and cannot) be appealed',
     ],
     topics: chartering4Topics,
+  },
+  // ── Draft: the exercise format, kept apart until it is judged ──
+  {
+    id: 10,
+    title: 'Panorama & Vocabulary — Exercises',
+    objectives: [
+      'Produce the figure instead of recognising it: size a hedge in whole lots and own the tonnage that is left over',
+      'Follow a correct hedge through three days of variation margin, and separate what it protects from what it funds',
+      'Decide whether a contango is an arbitrage or just the bill for waiting — at your financing cost, not someone else’s',
+      'Move a balance sheet with a drought, and see why the residual line turns a small crop loss into a large price move',
+    ],
+    topics: exercises1Topics,
   },
 ]

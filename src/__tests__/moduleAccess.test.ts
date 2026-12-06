@@ -1,16 +1,24 @@
 import { checkModuleKey, moduleKey, moduleCookieName, invitationPath, MODULE_SLUGS } from '@/lib/moduleAccess'
 import { isModuleSlug, moduleIdForSlug, slugForModuleId } from '@/lib/moduleSlugs'
+import { modules } from '@/content'
+
+// Counted from the content rather than hard-coded, so adding a module makes
+// these tests check the NEW module too instead of simply going red.
+const N = modules.length
 
 test('every module has its own slug, id and invitation key', () => {
-  expect(MODULE_SLUGS).toHaveLength(9)
-  // slug ↔ id is a bijection
+  expect(MODULE_SLUGS).toHaveLength(N)
+  // slug ↔ id is a bijection, and every id points at a real module
   const ids = MODULE_SLUGS.map(moduleIdForSlug)
-  expect(new Set(ids).size).toBe(9)
-  for (const slug of MODULE_SLUGS) expect(slugForModuleId(moduleIdForSlug(slug))).toBe(slug)
+  expect(new Set(ids).size).toBe(N)
+  for (const slug of MODULE_SLUGS) {
+    expect(slugForModuleId(moduleIdForSlug(slug))).toBe(slug)
+    expect(modules[moduleIdForSlug(slug) - 1]).toBeDefined()
+  }
   // every key is long enough to be unguessable, and unique
   const keys = MODULE_SLUGS.map(moduleKey)
   for (const k of keys) expect(k.length).toBeGreaterThanOrEqual(16)
-  expect(new Set(keys).size).toBe(9)
+  expect(new Set(keys).size).toBe(N)
 })
 
 test('a key opens its own module and no other', () => {
@@ -28,7 +36,7 @@ test('the key check tolerates case and stray whitespace, and rejects nothing-lik
 
 test('each module stores its own cookie', () => {
   const names = MODULE_SLUGS.map(moduleCookieName)
-  expect(new Set(names).size).toBe(9)
+  expect(new Set(names).size).toBe(N)
   // and the cookie name does not leak the module number
   for (const n of names) expect(n).not.toMatch(/\d/)
 })

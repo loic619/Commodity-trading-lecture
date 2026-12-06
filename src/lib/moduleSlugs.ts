@@ -9,6 +9,7 @@
 export type ModuleSlug =
   | 'cherry' | 'basis' | 'atlas' | 'barrel' | 'northsea'
   | 'fixture' | 'manifold' | 'passage' | 'laytime'
+  | 'abacus'
 
 const SLUG_TO_ID: Record<ModuleSlug, number> = {
   cherry: 1,
@@ -20,6 +21,7 @@ const SLUG_TO_ID: Record<ModuleSlug, number> = {
   manifold: 7,
   passage: 8,
   laytime: 9,
+  abacus: 10,
 }
 
 const ID_TO_SLUG: Record<number, ModuleSlug> = Object.fromEntries(

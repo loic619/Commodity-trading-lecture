@@ -83,6 +83,7 @@ import HedgeRatioDial from './HedgeRatioDial'
 import MvhrCalculator from './MvhrCalculator'
 import IncotermsLadder from './IncotermsLadder'
 import IncotermsMatrix from './IncotermsMatrix'
+import { ExSizingHedge, ExMarginWalk, ExCarryArb, ExBalanceSheet, ExOrderBook } from './exercisesPanorama'
 import TenderableParity from './TenderableParity'
 import DifferentialAnatomy from './DifferentialAnatomy'
 import ArbitrageMap from './ArbitrageMap'
@@ -242,6 +243,12 @@ export const visualRegistry: Record<string, ComponentType> = {
   'mvhr-calculator': MvhrCalculator,
   'incoterms-ladder': IncotermsLadder,
   'incoterms-matrix': IncotermsMatrix,
+  // Guided exercises — longer than a quiz question, shorter than a case study
+  'ex-sizing-hedge': ExSizingHedge,
+  'ex-margin-walk': ExMarginWalk,
+  'ex-carry-arb': ExCarryArb,
+  'ex-balance-sheet': ExBalanceSheet,
+  'ex-order-book': ExOrderBook,
   'tenderable-parity': TenderableParity,
   'differential-anatomy': DifferentialAnatomy,
   'arbitrage-map': ArbitrageMap,

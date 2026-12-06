@@ -4,7 +4,7 @@ Students no longer log in. There is no class password and no list of modules.
 A module is reachable **only** by its own invitation link, and a student who
 holds one cannot tell that any other module exists.
 
-## The nine links
+## The links
 
 Send a student only the line(s) for the module(s) they should have. Prefix each
 path with your deployment's origin (e.g. `https://lectures.example.com`).
@@ -18,6 +18,16 @@ path with your deployment's origin (e.g. `https://lectures.example.com`).
 | Strategies, Logistics, ESG & Data | `/m/atlas?k=h5bnw4rzqkd9mxtjcp` |
 | Crude Oil: Market Analysis & Refining | `/m/barrel?k=v8txmq3jnrk7wbfdzs` |
 | Crude Oil: The Brent Complex & Hedging | `/m/northsea?k=r4kzwnp6hxcmqtvbjg` |
+
+### Draft — not part of either course yet
+
+| Module | Link |
+|---|---|
+| Panorama & Vocabulary — Exercises | `/m/abacus?k=n5wqjtzcmx2rkhbvdp` |
+
+Five guided exercises reworking the panorama checkpoint's questions. Kept in
+its own module so the format can be judged before anything is merged; if it
+stays, these topics move next to the quiz and this module goes away.
 
 ### Chartering & Voyage
 
@@ -52,6 +62,7 @@ touching the code:
 MODULE_CHERRY_KEY=…      MODULE_BARREL_KEY=…     MODULE_MANIFOLD_KEY=…
 MODULE_BASIS_KEY=…       MODULE_NORTHSEA_KEY=…   MODULE_PASSAGE_KEY=…
 MODULE_ATLAS_KEY=…       MODULE_FIXTURE_KEY=…    MODULE_LAYTIME_KEY=…
+MODULE_ABACUS_KEY=…
 ```
 
 Set one in your host's environment settings and the old link stops working for
