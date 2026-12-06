@@ -35,6 +35,9 @@ export type Step =
       working: string
     }
 
+/** What a figure is told: which step ids are settled, and nothing else. */
+export type FigureProps = { settled: Record<string, boolean> }
+
 export type ExerciseSpec = {
   eyebrow: string
   scenario: string
@@ -42,6 +45,11 @@ export type ExerciseSpec = {
   steps: Step[]
   takeaway: string
   minutes: number
+  /**
+   * Drawn under the givens and redrawn as steps are settled. It must never
+   * show a figure the student has not yet produced — see exerciseFigures.tsx.
+   */
+  Figure?: (p: FigureProps) => JSX.Element
 }
 
 type State = { value: string; picked: number | null; done: boolean; wrong: number; shown: boolean }
@@ -100,6 +108,7 @@ export default function Exercise({ spec }: { spec: ExerciseSpec }) {
   // A step opens only once the one before it is settled, so a wrong figure
   // early does not quietly corrupt every number after it.
   const openUpTo = spec.steps.findIndex(s => !(st[s.id].done || st[s.id].shown))
+  const settledMap = Object.fromEntries(spec.steps.map(s => [s.id, st[s.id].done || st[s.id].shown]))
 
   return (
     <div className="glass mt-5 p-5 text-white">
@@ -123,6 +132,8 @@ export default function Exercise({ spec }: { spec: ExerciseSpec }) {
           ))}
         </dl>
       </div>
+
+      {spec.Figure && <spec.Figure settled={settledMap} />}
 
       <ol className="mt-4 space-y-3">
         {spec.steps.map((step, i) => {

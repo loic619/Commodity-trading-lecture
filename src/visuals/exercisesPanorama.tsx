@@ -1,6 +1,7 @@
 'use client'
 
 import Exercise, { type ExerciseSpec } from './exerciseEngine'
+import { FigSizing, FigMargin, FigCarry, FigBalance, FigBook } from './exerciseFigures'
 
 // Five exercises built from the questions the panorama checkpoint asks as
 // multiple choice. Same concepts, but the student has to PRODUCE the figure
@@ -12,6 +13,7 @@ import Exercise, { type ExerciseSpec } from './exerciseEngine'
 
 // ── 1. Lot sizes don't divide your cargo ──────────────────────────────────
 const SIZING: ExerciseSpec = {
+  Figure: FigSizing,
   eyebrow: 'Exercise · Size the hedge',
   minutes: 4,
   scenario:
@@ -60,6 +62,7 @@ const SIZING: ExerciseSpec = {
 
 // ── 2. The hedge is right and the cash still leaves ───────────────────────
 const MARGIN: ExerciseSpec = {
+  Figure: FigMargin,
   eyebrow: 'Exercise · Walk the margin',
   minutes: 5,
   scenario:
@@ -109,6 +112,7 @@ const MARGIN: ExerciseSpec = {
 
 // ── 3. The forward is not a forecast ──────────────────────────────────────
 const CARRY: ExerciseSpec = {
+  Figure: FigCarry,
   eyebrow: 'Exercise · Price the carry',
   minutes: 5,
   scenario:
@@ -158,6 +162,7 @@ const CARRY: ExerciseSpec = {
 
 // ── 4. The residual line ──────────────────────────────────────────────────
 const BALANCE: ExerciseSpec = {
+  Figure: FigBalance,
   eyebrow: 'Exercise · Make the balance sheet move',
   minutes: 5,
   scenario:
@@ -212,6 +217,7 @@ const BALANCE: ExerciseSpec = {
 
 // ── 5. The screen price is the price of the first lot ─────────────────────
 const BOOK: ExerciseSpec = {
+  Figure: FigBook,
   eyebrow: 'Exercise · Walk the order book',
   minutes: 4,
   scenario:
