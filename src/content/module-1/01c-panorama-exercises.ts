@@ -1,7 +1,7 @@
 import type { Topic } from '@/types/content'
 
 const topic: Topic = {
-  id: '01-panorama-exercises',
+  id: '01c-panorama-exercises',
   title: 'Five Worked Exercises',
   type: 'case-study',
   estimatedMinutes: 25,
@@ -44,7 +44,7 @@ const topic: Topic = {
     {
       id: 'debrief',
       title: 'Debrief: What the Five Have in Common',
-      body: `Read back over the five takeaways and a single theme runs through them.\n\n**Every one of them is a gap between the clean number and the executed number.**\n\n- The hedge ratio said 73.7 lots; the exchange sold you 74.\n- The hedge was perfect on value and cost $11,000 in cash along the way.\n- The contango was an arbitrage at one financing rate and nothing at another.\n- The balance sheet balanced exactly, and the whole shock went into one line.\n- The screen said $4,500 and you sold at $4,493.16.\n\nNone of these is an error. Each is the difference between the market as it is written down and the market as it settles, and closing that gap is most of what the operational side of this job consists of. A quiz can test whether you know that variation margin exists. Only a number you had to produce yourself tells you what it feels like when it leaves the account.\n\n**If you want more of these:** say which concepts you want drilled and they can be built the same way. The format takes any topic where there is a figure worth getting right.`,
+      body: `Read back over the five takeaways and a single theme runs through them.\n\n**Every one of them is a gap between the clean number and the executed number.**\n\n- The hedge ratio said 73.7 lots; the exchange sold you 74.\n- The hedge was perfect on value and cost $11,000 in cash along the way.\n- The contango was an arbitrage at one financing rate and nothing at another.\n- The balance sheet balanced exactly, and the whole shock went into one line.\n- The screen said $4,500 and you sold at $4,493.16.\n\nNone of these is an error. Each is the difference between the market as it is written down and the market as it settles, and closing that gap is most of what the operational side of this job consists of. A quiz can test whether you know that variation margin exists. Only a number you had to produce yourself tells you what it feels like when it leaves the account.\n\n**Next:** the live futures screen. You have now priced a carry, walked a book and funded a hedge on paper, at your own pace, with the working one click away. On the screen the tape does not wait, and that is the only thing that changes.`,
     },
   ],
 }

@@ -174,15 +174,20 @@ describe('the exercise runner behaves like a guided exercise', () => {
   })
 })
 
-test('the exercises are registered and wired into their own draft module', () => {
+test('the exercises sit in the panorama module, between the quiz and the screen', () => {
   for (const k of ['ex-sizing-hedge', 'ex-margin-walk', 'ex-carry-arb', 'ex-balance-sheet', 'ex-order-book']) {
     expect(visualRegistry[k]).toBeDefined()
   }
-  const draft = modules.find(m => m.id === 10)!
-  expect(draft.title).toContain('Exercises')
-  const sections = draft.topics.flatMap(t => t.sections ?? [])
-  const used = sections.map(s => s.visual).filter(Boolean)
+  // the draft module they were built in is gone, folded into module 1
+  expect(modules.find(m => m.id === 10)).toBeUndefined()
+
+  const ids = modules[0].topics.map(t => t.id)
+  const ex = ids.indexOf('01c-panorama-exercises')
+  expect(ex).toBe(ids.indexOf('01b-panorama-quiz') + 1)   // straight after the checkpoint
+  expect(ex).toBeLessThan(ids.indexOf('06-futures-first')) // and before the live screen
+
+  const used = modules[0].topics
+    .find(t => t.id === '01c-panorama-exercises')!
+    .sections!.map(s => s.visual).filter(Boolean)
   expect(used).toEqual(['ex-sizing-hedge', 'ex-margin-walk', 'ex-carry-arb', 'ex-balance-sheet', 'ex-order-book'])
-  // it stays a draft: separate from the module whose quiz it reworks
-  expect(modules[0].topics.flatMap(t => t.sections ?? []).map(s => s.visual)).not.toContain('ex-sizing-hedge')
 })

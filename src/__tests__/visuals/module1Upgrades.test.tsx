@@ -364,15 +364,23 @@ test('PtbfInvention: six steps ending on the flat→differential conversion', ()
   expect(container.textContent).toContain('flat-price risk in')
 })
 
-test('Module 1 opens on the introduction topic and still runs exactly 3 hours', () => {
+test('Module 1 opens on the introduction, and the taught part still runs exactly 3 hours', () => {
   const m1 = modules[0]
   expect(m1.topics[0].id).toBe('00-introduction')
   const intro = m1.topics[0]
   const ids = intro.sections?.map(s => s.id) ?? []
   expect(ids).toEqual(['three-aspects', 'what-we-trade', 'inventing-ptbf', 'the-other-end'])
   expect(intro.sections?.[0].visual).toBe('trader-pillars')
-  const total = m1.topics.reduce((s, t) => s + t.estimatedMinutes, 0)
-  expect(total).toBe(180)
+
+  // The three-hour figure is the CLASS slot, so the guard sits on the taught
+  // topics. The exercises are self-paced practice added on top of it: counted
+  // in "hours of material" on the module page, not in the lecture.
+  const practice = m1.topics.filter(t => t.id === '01c-panorama-exercises')
+  expect(practice).toHaveLength(1)
+  const taught = m1.topics.filter(t => t.id !== '01c-panorama-exercises')
+    .reduce((s, t) => s + t.estimatedMinutes, 0)
+  expect(taught).toBe(180)
+  expect(practice[0].estimatedMinutes).toBe(25)
 })
 
 test('RollingOiWave: the rolled long reconciles — entry, roll log and P&L identity', () => {
