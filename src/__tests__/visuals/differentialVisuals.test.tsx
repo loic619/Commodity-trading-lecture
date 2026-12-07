@@ -31,13 +31,39 @@ describe('DifferentialAnatomy', () => {
     expect(body.indexOf('That gap is the differential')).toBeLessThan(body.indexOf('The five axes'))
   })
 
-  test('the flat price moves far more than the differential does', () => {
+  test('no computed figure ever renders unrounded', () => {
     const { container } = render(<DifferentialAnatomy />)
-    const m = (container.textContent ?? '').match(/flat price moved \$([\d,]+).*?differential moved \$([\d,]+)/)
+    for (const name of ['Vietnam Robusta Gd2', 'Colombia Supremo', 'Brazil Santos 17/18', 'Honduras SHG EP']) {
+      fireEvent.click(screen.getByRole('button', { name }))
+      const t = container.textContent ?? ''
+      // "+$256.8483346772221" — what an unrounded series looks like in prose
+      expect(t).not.toMatch(/\$\d+\.\d{3,}/)
+      expect(t).not.toMatch(/\d+\.\d{3,}¢/)
+      expect(t).not.toContain('$-')
+    }
+  })
+
+  test('the Vietnamese differential swings through zero, premium to discount', () => {
+    const { container } = render(<DifferentialAnatomy />)
+    const t = container.textContent ?? ''
+    // the point of the chart: the differential is a traded market, not a
+    // constant, and in 2024–25 Vietnam it changed SIGN
+    expect(t).toMatch(/premium of \+\$\d+ to a discount of −\$\d+, straight through zero/)
+    expect(t).toContain('regime change')
+    const m = t.match(/differential moved \$([\d,]+)/)
     expect(m).not.toBeNull()
-    const flat = Number(m![1].replace(/,/g, ''))
-    const dif = Number(m![2].replace(/,/g, ''))
-    expect(flat).toBeGreaterThan(dif * 5)
+    expect(Number(m![1].replace(/,/g, ''))).toBeGreaterThan(200)
+  })
+
+  test('every coffee ends its path on the differential the slide decomposes', () => {
+    const { container } = render(<DifferentialAnatomy />)
+    for (const [name, end] of [['Vietnam Robusta Gd2', '−$30'], ['Colombia Supremo', '+27¢'],
+      ['Brazil Santos 17/18', '−8¢'], ['Honduras SHG EP', '+12¢']] as const) {
+      fireEvent.click(screen.getByRole('button', { name }))
+      const svg = container.querySelector('svg')!
+      // the label at the end of the amber line is the headline differential
+      expect(svg.textContent).toContain(end)
+    }
   })
 
   test('switching to a New York coffee switches the quote unit', () => {

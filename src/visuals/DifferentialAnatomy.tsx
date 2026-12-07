@@ -31,6 +31,15 @@ type Coffee = {
   /** How far the flat price wanders over the window, in the quoted unit. */
   swing: number
   seed: number
+  /**
+   * Anchor points for the differential across the window, in the quoted unit,
+   * interpolated to the full series. Hand-drawn rather than generated: a
+   * differential does not wander, it moves in regimes — premium while the
+   * physical is scarce, discount once the crop lands — and the sign flip is
+   * the thing worth seeing. The last anchor is the differential the rest of
+   * the slide decomposes.
+   */
+  diffPath: number[]
   components: Component[]
 }
 
@@ -39,7 +48,12 @@ type Coffee = {
 const COFFEES: Coffee[] = [
   {
     key: 'vn', name: 'Vietnam Robusta Gd2', origin: 'FOB Ho Chi Minh, 5% defects',
-    contract: 'ICE Europe (London) Jan', unit: '$/t', futures: 4500, swing: 260, seed: 7,
+    contract: 'ICE Europe (London) Jan', unit: '$/t', futures: 4500, swing: 520, seed: 7,
+    // The shape of the 2024–25 Vietnamese episode: a hard premium while the
+    // old crop ran out and London was backwardated, then through zero as the
+    // new crop landed, down to the level where delivering to the exchange
+    // paid better than selling to a roaster, then a partial recovery.
+    diffPath: [260, 215, 120, 20, -60, -95, -30],
     components: [
       { label: 'Quality vs contract grade', note: 'Gd2 sits below the exchange’s Class 1 par', v: -10 },
       { label: 'Packaging', note: 'bulk in liner, not 60 kg bags — the buyer handles it', v: -3 },
@@ -50,7 +64,8 @@ const COFFEES: Coffee[] = [
   },
   {
     key: 'co', name: 'Colombia Supremo', origin: 'FOB Buenaventura, screen 17+',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 19,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 46, seed: 19,
+    diffPath: [8, 20, 36, 44, 33, 24, 27],
     components: [
       { label: 'Quality vs contract grade', note: 'washed arabica, large screen — a premium growth roasters bid for', v: 28 },
       { label: 'Packaging', note: 'GrainPro liners: the cup survives the voyage', v: 3 },
@@ -61,7 +76,8 @@ const COFFEES: Coffee[] = [
   },
   {
     key: 'br', name: 'Brazil Santos 17/18', origin: 'FOB Santos, natural, strictly soft',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 31,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 46, seed: 31,
+    diffPath: [14, 6, -5, -16, -21, -14, -8],
     components: [
       { label: 'Quality vs contract grade', note: 'a NATURAL — not tenderable against the C at all', v: -12 },
       { label: 'Packaging', note: 'bulk at scale, the cheapest handling in the trade', v: 2 },
@@ -72,7 +88,8 @@ const COFFEES: Coffee[] = [
   },
   {
     key: 'hn', name: 'Honduras SHG EP', origin: 'FOB Puerto Cortés, strictly high grown',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 43,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 46, seed: 43,
+    diffPath: [-6, 1, 11, 21, 26, 17, 12],
     components: [
       { label: 'Quality vs contract grade', note: 'high grown, European preparation, certified lots', v: 21 },
       { label: 'Packaging', note: 'vacuum packs for the specialty share of the lot', v: 3 },
@@ -110,8 +127,14 @@ export default function DifferentialAnatomy() {
 
   const money = (n: number) =>
     c.unit === '$/t' ? '$' + Math.round(n).toLocaleString('en-US') : n.toFixed(0) + '¢'
-  const signed = (n: number) =>
-    (n >= 0 ? '+' : '−') + (c.unit === '$/t' ? '$' + Math.abs(n) : Math.abs(n) + '¢')
+  // Rounds: the series carries fractions, and an unrounded one renders as
+  // "+$256.8483346772221" the moment it is handed a computed value.
+  const signed = (n: number) => {
+    const v = Math.round(n)
+    return (v >= 0 ? '+' : '−') + (c.unit === '$/t'
+      ? '$' + Math.abs(v).toLocaleString('en-US')
+      : Math.abs(v) + '¢')
+  }
 
   // In the equation row the operator is always "+", so a discount is shown
   // parenthesised rather than turning the row into a double negative.
@@ -130,9 +153,15 @@ export default function DifferentialAnatomy() {
   const fWalk = walk(c.seed, N)
   const dWalk = walk(c.seed + 101, N)
   const futures = fWalk.map(v => c.futures + v * c.swing)
-  // The differential drifts, but by a fraction of what the flat price does —
-  // that contrast is the entire point of the chart.
-  const diffSeries = dWalk.map(v => diff + v * Math.max(Math.abs(diff) * 0.3, c.unit === '$/t' ? 6 : 3))
+  // The differential follows its anchored regime path, with a little weekly
+  // noise on top so it reads as quotes rather than as a drawn curve.
+  const jitter = c.unit === '$/t' ? 17 : 1.9
+  const diffSeries = Array.from({ length: N }, (_, i) => {
+    const t = (i / (N - 1)) * (c.diffPath.length - 1)
+    const a = Math.floor(t), b = Math.min(a + 1, c.diffPath.length - 1)
+    const base = c.diffPath[a] + (c.diffPath[b] - c.diffPath[a]) * (t - a)
+    return i === N - 1 ? diff : base + dWalk[i] * jitter
+  })
   const phys = futures.map((f, i) => f + diffSeries[i])
 
   const all = [...futures, ...phys]
@@ -159,7 +188,8 @@ export default function DifferentialAnatomy() {
   const labP = tight ? mid + (yF <= yP ? 8 : -8) : yP
 
   const swingPct = ((Math.max(...futures) - Math.min(...futures)) / c.futures) * 100
-  const gapPct = Math.abs(diff / c.futures) * 100
+  const dMax = Math.max(...diffSeries), dMin = Math.min(...diffSeries)
+  const crossed = dMax > 0 && dMin < 0
   const diffRange = Math.max(...diffSeries) - Math.min(...diffSeries)
 
   return (
@@ -222,12 +252,19 @@ export default function DifferentialAnatomy() {
         </svg>
 
         <p className="mt-1 border-t border-white/[0.06] pt-2 text-xs leading-relaxed text-slate-400">
-          The gap between the two lines above is <strong className="text-slate-200">{gapPct.toFixed(1)}%</strong> of the price — it is
-          meant to look that thin. Over the window the flat price moved{' '}
-          <strong className="text-slate-200">{money(Math.max(...futures) - Math.min(...futures))}</strong>{' '}
-          ({swingPct.toFixed(0)}%) while the differential moved{' '}
-          <strong className="text-amber-300">{money(diffRange)}</strong>. Hedge the futures leg and the grey line leaves your book
-          entirely. What stays is the amber one — and that is what a physical trader is paid to get right.
+          Over the window the flat price moved <strong className="text-slate-200">{money(Math.max(...futures) - Math.min(...futures))}</strong>{' '}
+          ({swingPct.toFixed(0)}%) — and the differential moved <strong className="text-amber-300">{money(diffRange)}</strong>, from a{' '}
+          {crossed ? <>premium of <strong className="text-emerald-300">{signed(dMax)}</strong> to a discount of{' '}
+            <strong className="text-rose-300">{signed(dMin)}</strong>, straight through zero</>
+            : <>high of {signed(dMax)} to a low of {signed(dMin)} — a premium throughout, but never the same premium twice</>}.
+          {crossed && <> That sign flip is a <strong className="text-slate-200">regime change</strong>, not noise: a premium while the
+            physical is scarce and the market backwardated, a discount once the new crop lands and everyone ships at once.</>}
+          {' '}Hedge the futures leg and the grey line leaves your book entirely. What stays is the amber one — and getting
+          <strong className="text-slate-200"> that</strong> right is the job.
+        </p>
+        <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-slate-500">
+          Illustrative paths, shaped on the 2024–25 Vietnamese episode — a premium while the old crop ran out, a discount once the
+          new one landed. Not a quote series: FOB differentials are assessed privately and no published tape exists.
         </p>
       </div>
 
