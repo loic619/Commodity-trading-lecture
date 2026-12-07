@@ -13,8 +13,8 @@ const topic: Topic = {
       {
         id: 'q1',
         question: 'An Aframax has TPC 90 t/cm. The berth imposes a draft 40 cm below her zone-permitted maximum. The short-lift is roughly:',
-        options: ['400 t', '3,600 t', '900 t', '40 t'],
-        correctIndex: 1,
+        options: ['3,600 t', '400 t', '900 t', '40 t'],
+        correctIndex: 0,
         explanation: '40 cm × 90 t/cm = 3,600 t. TPC converts draft restrictions straight into tonnes — and into deadfreight exposure if the charterer had committed the full stem.',
       },
       {
@@ -32,8 +32,8 @@ const topic: Topic = {
       {
         id: 'q3',
         question: 'Freight on 80,000 t at WS95 with a flat rate of $7.60/t is:',
-        options: ['$608,000', '$577,600', '$760,000', '$72,200'],
-        correctIndex: 1,
+        options: ['$608,000', '$760,000', '$577,600', '$72,200'],
+        correctIndex: 2,
         explanation: 'Flat × WS/100 × tonnes = 7.60 × 0.95 × 80,000 = $577,600. The flat rate absorbs the voyage geometry; the WS percentage is where the market negotiates.',
       },
       {
@@ -41,23 +41,23 @@ const topic: Topic = {
         question: 'A tanker is described as "approved by two oil majors". For your fixture next week this means:',
         options: [
           'She holds certificates guaranteeing acceptance at their terminals',
-          'Little by itself — majors screen per voyage against SIRE and their own criteria each time',
-          'She is exempt from further vetting for 12 months',
           'Her SIRE inspections are waived',
+          'She is exempt from further vetting for 12 months',
+          'Little by itself — majors screen per voyage against SIRE and their own criteria each time',
         ],
-        correctIndex: 1,
+        correctIndex: 3,
         explanation: 'There is no such thing as a standing "approval certificate": each major screens the ship for each voyage (SIRE report, age policy, terminal feedback, PSC history). Past acceptance is evidence, not entitlement.',
       },
       {
         id: 'q5',
         question: 'The recap says laytime "72 hrs SHINC". A rider clause in the attached CP says "SHEX". Which governs?',
         options: [
-          'The rider clause — riders always override',
-          'The printed CP form',
           'The recap — it records the terms actually agreed and overrides both',
+          'The printed CP form',
+          'The rider clause — riders always override',
           'Whichever favours the owner',
         ],
-        correctIndex: 2,
+        correctIndex: 0,
         explanation: 'The hierarchy runs recap > rider clauses/amendments > printed form. The recap is the record of what was actually negotiated — which is why checking it line by line before subjects lift is the cheapest risk management in shipping.',
       },
       {
@@ -90,10 +90,10 @@ const topic: Topic = {
         options: [
           'Always laytime — the ship was at the berth',
           'Always the owner’s loss',
-          'A grey zone settled by the CP’s exceptions clause — and by who documented which item failed',
           'Split 50/50 by ISGOTT convention',
+          'A grey zone settled by the CP’s exceptions clause — and by who documented which item failed',
         ],
-        correctIndex: 2,
+        correctIndex: 3,
         explanation: 'A safety stoppage sits between "charterer’s cargo operations" and "fault of the terminal/ship". The CP’s laytime exceptions decide — and the side whose operator logged WHO failed WHICH checklist item usually wins the argument.',
       },
     ],
