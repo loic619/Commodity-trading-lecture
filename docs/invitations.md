@@ -4,7 +4,7 @@ Students no longer log in. There is no class password and no list of modules.
 A module is reachable **only** by its own invitation link, and a student who
 holds one cannot tell that any other module exists.
 
-## The nine links
+## The links
 
 Send a student only the line(s) for the module(s) they should have. Prefix each
 path with your deployment's origin (e.g. `https://lectures.example.com`).

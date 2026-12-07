@@ -46,6 +46,12 @@ Three verdicts are used below:
 | M2 · Exposure · The MVHR | `mvhr-calculator` — the regression scatter, so the slope *is* h\* and the spread *is* ρ |
 | M2 · Hedging · Robusta vs Arabica | `arabica-robusta` — an already-built visual that was sitting unused |
 | M2 · Hedging · Incoterms | `incoterms-ladder` — the chain with two bars, where cost stops and where risk stops |
+| M1 · Exercises · Size the Hedge | `ex-sizing-hedge` — the cargo bar against 74 discrete lots, the overshoot lit once it is found |
+| M1 · Exercises · Walk the Margin | `ex-margin-walk` — three days of cash as bars, with the cumulative rule |
+| M1 · Exercises · Price the Carry | `ex-carry-arb` — spot, carry and the quoted forward on one price line |
+| M1 · Exercises · Balance Sheet | `ex-balance-sheet` — sources and uses before and after the drought, side by side |
+| M1 · Exercises · Order Book | `ex-order-book` — the depth ladder with the part of each bid the order eats |
+| M2 · Hedging · Who Does What | `incoterms-matrix` — all eleven Incoterms 2020 as columns, ten obligations as rows, the risk line drawn per column so the C-terms visibly keep paying past it |
 | M2 · Hedging · Tenderable Parity | `tenderable-parity` — the switch point on a differential number line, with the delivery-cost build-up |
 | M2 · Differential · What is the Differential? | `differential-anatomy` — the equation taken apart, four coffees, and the ¢/lb vs $/t unit trap |
 | M2 · Differential · Three Types of Arbitrage | `arbitrage-map` — each arbitrage leg by leg, with the risk that eats the edge |
