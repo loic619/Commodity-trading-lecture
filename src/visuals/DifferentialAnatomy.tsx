@@ -2,13 +2,21 @@
 
 import { useState } from 'react'
 
-// The one equation the rest of the module runs on, taken apart.
+// The one equation the rest of the module runs on, taken apart — in the order
+// a student can actually absorb it.
 //
-// Two things students need from this slide. First, that the differential is a
-// RESIDUAL: it prices everything the futures contract deliberately ignores, so
-// it decomposes into quality, logistics, timing and local balance. Second, the
-// unit trap — London quotes $/t and New York quotes ¢/lb, and a differential
-// is meaningless until you know which.
+// FIRST the picture: two lines, the futures and the physical, and the gap
+// between them. That gap IS the differential, and the chart makes the point
+// no sentence manages — the flat price swings hundreds of dollars while the
+// gap barely moves. The physical trader's P&L lives in the thin strip, not in
+// the big line.
+//
+// THEN the decomposition, along the five axes a differential is actually
+// negotiated on: quality, packaging, shipment date against the calendar
+// spread, financing, and the Incoterm with the logistics it drags behind it.
+//
+// And throughout, the unit trap: London quotes $/t, New York quotes ¢/lb, and
+// a differential is meaningless until you know which.
 
 const CENTS_PER_LB_TO_USD_PER_T = 2204.62 / 100 // 1 ¢/lb = $22.05/t
 
@@ -20,51 +28,77 @@ type Coffee = {
   contract: string
   unit: '$/t' | '¢/lb'
   futures: number
+  /** How far the flat price wanders over the window, in the quoted unit. */
+  swing: number
+  seed: number
   components: Component[]
 }
 
+// Figures are teaching figures: plausible, internally consistent, and each
+// set sums exactly to the differential shown.
 const COFFEES: Coffee[] = [
   {
     key: 'vn', name: 'Vietnam Robusta Gd2', origin: 'FOB Ho Chi Minh, 5% defects',
-    contract: 'ICE Europe (London) Jan', unit: '$/t', futures: 4500,
+    contract: 'ICE Europe (London) Jan', unit: '$/t', futures: 4500, swing: 260, seed: 7,
     components: [
       { label: 'Quality vs contract grade', note: 'Gd2 sits below the exchange’s Class 1 par', v: -10 },
-      { label: 'Origin logistics', note: 'Dak Lak to the port, handling, local trucking', v: -8 },
-      { label: 'Harvest timing', note: 'Nov–Feb: everyone is selling at once', v: -7 },
-      { label: 'Local supply & demand', note: 'exporter financing pressure at origin', v: -5 },
+      { label: 'Packaging', note: 'bulk in liner, not 60 kg bags — the buyer handles it', v: -3 },
+      { label: 'Shipment date vs the calendar spread', note: 'Nov–Feb shipment, and the market is backwardated', v: -7 },
+      { label: 'Financing', note: '60-day terms the seller funds until payment', v: -4 },
+      { label: 'Incoterm & logistics', note: 'FOB: Dak Lak to the port, handling, local trucking', v: -6 },
     ],
   },
   {
     key: 'co', name: 'Colombia Supremo', origin: 'FOB Buenaventura, screen 17+',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 19,
     components: [
-      { label: 'Quality vs contract grade', note: 'washed arabica, large screen — a premium growth', v: 22 },
-      { label: 'Origin logistics', note: 'mountain farms down to the Pacific coast', v: -6 },
-      { label: 'Local supply & demand', note: 'roaster demand for washed milds', v: 14 },
-      { label: 'Certification & traceability', note: 'a market the futures contract does not price at all', v: 5 },
+      { label: 'Quality vs contract grade', note: 'washed arabica, large screen — a premium growth roasters bid for', v: 28 },
+      { label: 'Packaging', note: 'GrainPro liners: the cup survives the voyage', v: 3 },
+      { label: 'Shipment date vs the calendar spread', note: 'prompt shipment, and prompt is dear in a backwardation', v: 4 },
+      { label: 'Financing', note: 'cash against documents — short, but not free', v: -2 },
+      { label: 'Incoterm & logistics', note: 'FOB: mountain farms down to the Pacific coast', v: -6 },
     ],
   },
   {
     key: 'br', name: 'Brazil Santos 17/18', origin: 'FOB Santos, natural, strictly soft',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 31,
     components: [
       { label: 'Quality vs contract grade', note: 'a NATURAL — not tenderable against the C at all', v: -12 },
-      { label: 'Origin logistics', note: 'scale and an efficient port: a genuine advantage', v: 9 },
-      { label: 'Harvest timing', note: 'May–Sep harvest pressure', v: -6 },
-      { label: 'Local supply & demand', note: 'internal Brazilian demand supports it', v: 1 },
+      { label: 'Packaging', note: 'bulk at scale, the cheapest handling in the trade', v: 2 },
+      { label: 'Shipment date vs the calendar spread', note: 'May–Sep: shipping into the harvest wave', v: -6 },
+      { label: 'Financing', note: 'large exporters, cheap money, short terms', v: -1 },
+      { label: 'Incoterm & logistics', note: 'FOB Santos: scale and an efficient port, a genuine advantage', v: 9 },
     ],
   },
   {
     key: 'hn', name: 'Honduras SHG EP', origin: 'FOB Puerto Cortés, strictly high grown',
-    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
+    contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320, swing: 34, seed: 43,
     components: [
-      { label: 'Quality vs contract grade', note: 'high grown, European preparation', v: 16 },
-      { label: 'Origin logistics', note: 'inland haul to the Caribbean coast', v: -7 },
-      { label: 'Harvest timing', note: 'Nov–Mar, into the northern winter', v: -2 },
-      { label: 'Certification & traceability', note: 'organic / Fairtrade demand', v: 5 },
+      { label: 'Quality vs contract grade', note: 'high grown, European preparation, certified lots', v: 21 },
+      { label: 'Packaging', note: 'vacuum packs for the specialty share of the lot', v: 3 },
+      { label: 'Shipment date vs the calendar spread', note: 'Nov–Mar, into the northern winter', v: -2 },
+      { label: 'Financing', note: 'smaller exporters borrow dearer, and it shows here', v: -3 },
+      { label: 'Incoterm & logistics', note: 'FOB: inland haul to the Caribbean coast', v: -7 },
     ],
   },
 ]
+
+/** A stable pseudo-random walk, so the chart never moves between renders. */
+function walk(seed: number, n: number): number[] {
+  let s = seed * 7919 + 13
+  const rand = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff - 0.5 }
+  const out: number[] = []
+  let v = 0
+  for (let i = 0; i < n; i++) { v = v * 0.78 + rand(); out.push(v) }
+  const max = Math.max(...out.map(Math.abs)) || 1
+  return out.map(x => x / max)
+}
+
+const N = 26
+const VB_W = 720
+const X0 = 54, X1 = 560, LBL = 572
+const TOP_Y0 = 26, TOP_Y1 = 150
+const BOT_Y0 = 190, BOT_Y1 = 246
 
 export default function DifferentialAnatomy() {
   const [sel, setSel] = useState('vn')
@@ -75,7 +109,7 @@ export default function DifferentialAnatomy() {
   const maxAbs = Math.max(...c.components.map(x => Math.abs(x.v)))
 
   const money = (n: number) =>
-    c.unit === '$/t' ? '$' + n.toLocaleString('en-US') : n.toFixed(0) + '¢'
+    c.unit === '$/t' ? '$' + Math.round(n).toLocaleString('en-US') : n.toFixed(0) + '¢'
   const signed = (n: number) =>
     (n >= 0 ? '+' : '−') + (c.unit === '$/t' ? '$' + Math.abs(n) : Math.abs(n) + '¢')
 
@@ -92,12 +126,48 @@ export default function DifferentialAnatomy() {
     ? `${Math.abs(converted).toFixed(1)}¢/lb`
     : `$${Math.abs(Math.round(converted))}/t`)
 
+  // ── the two lines ──
+  const fWalk = walk(c.seed, N)
+  const dWalk = walk(c.seed + 101, N)
+  const futures = fWalk.map(v => c.futures + v * c.swing)
+  // The differential drifts, but by a fraction of what the flat price does —
+  // that contrast is the entire point of the chart.
+  const diffSeries = dWalk.map(v => diff + v * Math.max(Math.abs(diff) * 0.3, c.unit === '$/t' ? 6 : 3))
+  const phys = futures.map((f, i) => f + diffSeries[i])
+
+  const all = [...futures, ...phys]
+  const pLo = Math.min(...all), pHi = Math.max(...all)
+  const pad = (pHi - pLo) * 0.18 || 1
+  const px = (i: number) => X0 + (i / (N - 1)) * (X1 - X0)
+  const py = (v: number) => TOP_Y1 - ((v - (pLo - pad)) / ((pHi + pad) - (pLo - pad))) * (TOP_Y1 - TOP_Y0)
+
+  const dLo = Math.min(...diffSeries, 0), dHi = Math.max(...diffSeries, 0)
+  const dPad = (dHi - dLo) * 0.3 || 1
+  const dy = (v: number) => BOT_Y1 - ((v - (dLo - dPad)) / ((dHi + dPad) - (dLo - dPad))) * (BOT_Y1 - BOT_Y0)
+
+  const path = (vals: number[], f: (v: number) => number) =>
+    vals.map((v, i) => `${i ? 'L' : 'M'}${px(i).toFixed(1)},${f(v).toFixed(1)}`).join(' ')
+  const band = `${path(futures, py)} L${px(N - 1).toFixed(1)},${py(phys[N - 1]).toFixed(1)} ` +
+    phys.slice().reverse().map((v, i) => `L${px(N - 1 - i).toFixed(1)},${py(v).toFixed(1)}`).join(' ') + ' Z'
+
+  // Label positions for the two line ends, prised apart when the gap between
+  // them is thinner than the type.
+  const yF = py(futures[N - 1]), yP = py(phys[N - 1])
+  const mid = (yF + yP) / 2
+  const tight = Math.abs(yF - yP) < 15
+  const labF = tight ? mid + (yF <= yP ? -8 : 8) : yF
+  const labP = tight ? mid + (yF <= yP ? 8 : -8) : yP
+
+  const swingPct = ((Math.max(...futures) - Math.min(...futures)) / c.futures) * 100
+  const gapPct = Math.abs(diff / c.futures) * 100
+  const diffRange = Math.max(...diffSeries) - Math.min(...diffSeries)
+
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Physical price = futures ± differential</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        The futures contract standardises everything except price. The differential is the bill for everything it
-        <strong className="text-slate-200"> deliberately ignores</strong> — so it is not one number, it is four. Pick a coffee.
+        Start with the picture. Two lines — what the exchange prints, and what this coffee actually sells for — and the gap between
+        them. <strong className="text-slate-200">That gap is the differential.</strong> Watch which of the two moves.
       </p>
 
       <div className="mb-3 flex flex-wrap gap-1.5">
@@ -114,8 +184,55 @@ export default function DifferentialAnatomy() {
         ))}
       </div>
 
+      {/* ── the two lines, and the differential alone underneath ── */}
+      <div className="rounded-xl border border-white/10 bg-black/20 p-3">
+        <svg viewBox={`0 0 ${VB_W} 272`} className="w-full" role="img"
+          aria-label={`The futures price and the physical price over six months, and the differential between them, currently ${signed(diff)}`}>
+          {/* top panel */}
+          <path d={band} fill="#22d3ee" fillOpacity={0.1} />
+          <path d={path(futures, py)} fill="none" stroke="#94a3b8" strokeWidth={2} />
+          <path d={path(phys, py)} fill="none" stroke="#22d3ee" strokeWidth={2} />
+          {/* A $30 differential on $4,500 is two pixels of gap, so the two
+              labels land on top of each other unless they are pushed apart.
+              The leader lines keep each one attached to its own line. */}
+          <line x1={px(N - 1)} y1={py(futures[N - 1])} x2={LBL - 6} y2={labF} stroke="#94a3b8" strokeWidth={0.8} strokeOpacity={0.6} />
+          <line x1={px(N - 1)} y1={py(phys[N - 1])} x2={LBL - 6} y2={labP} stroke="#22d3ee" strokeWidth={0.8} strokeOpacity={0.6} />
+          <text x={LBL} y={labF + 4} fill="#94a3b8" fontSize={11} className="font-mono">futures</text>
+          <text x={LBL} y={labP + 4} fill="#22d3ee" fontSize={11} className="font-mono">physical</text>
+          <text x={X0 - 8} y={TOP_Y0 + 4} textAnchor="end" fill="#64748b" fontSize={10} className="font-mono">
+            {money(pHi + pad)}
+          </text>
+          <text x={X0 - 8} y={TOP_Y1} textAnchor="end" fill="#64748b" fontSize={10} className="font-mono">
+            {money(pLo - pad)}
+          </text>
+
+          {/* the gap, called out at the last point */}
+          <line x1={px(N - 1)} y1={py(futures[N - 1])} x2={px(N - 1)} y2={py(phys[N - 1])} stroke="#22d3ee" strokeWidth={1.5} />
+
+          {/* bottom panel: the differential on its own */}
+          <line x1={X0} y1={dy(0)} x2={X1} y2={dy(0)} stroke="rgba(255,255,255,0.2)" strokeDasharray="4 3" />
+          <text x={X0 - 8} y={dy(0) + 4} textAnchor="end" fill="#64748b" fontSize={10} className="font-mono">0</text>
+          <path d={path(diffSeries, dy)} fill="none" stroke="#f59e0b" strokeWidth={2} />
+          <text x={LBL} y={dy(diffSeries[N - 1]) + 4} fill="#f59e0b" fontSize={11} fontWeight="bold" className="font-mono">
+            {signed(diff)}
+          </text>
+          <text x={X0} y={BOT_Y0 - 12} fill="#f59e0b" fontSize={11} className="font-mono">the differential, alone</text>
+          <text x={X0} y={266} fill="#64748b" fontSize={10} className="font-mono">six months of weekly quotes</text>
+
+        </svg>
+
+        <p className="mt-1 border-t border-white/[0.06] pt-2 text-xs leading-relaxed text-slate-400">
+          The gap between the two lines above is <strong className="text-slate-200">{gapPct.toFixed(1)}%</strong> of the price — it is
+          meant to look that thin. Over the window the flat price moved{' '}
+          <strong className="text-slate-200">{money(Math.max(...futures) - Math.min(...futures))}</strong>{' '}
+          ({swingPct.toFixed(0)}%) while the differential moved{' '}
+          <strong className="text-amber-300">{money(diffRange)}</strong>. Hedge the futures leg and the grey line leaves your book
+          entirely. What stays is the amber one — and that is what a physical trader is paid to get right.
+        </p>
+      </div>
+
       {/* the equation */}
-      <div className="flex flex-wrap items-stretch gap-2">
+      <div className="mt-3 flex flex-wrap items-stretch gap-2">
         <div className="min-w-[150px] flex-1 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5">
           <div className="font-mono text-[11px] uppercase tracking-wide text-slate-400">Futures — the reference</div>
           <div className="font-mono text-xl font-bold tabular-nums text-white">{money(c.futures)}</div>
@@ -138,9 +255,12 @@ export default function DifferentialAnatomy() {
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         {/* what is inside the differential */}
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
-          <div className="mb-3 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-            What the {signed(diff)} is actually made of
+          <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
+            The five axes it is negotiated on
           </div>
+          <p className="mb-3 text-[11px] leading-relaxed text-slate-500">
+            Every differential in every commodity is argued along these, whatever the crop.
+          </p>
           <div className="space-y-3">
             {c.components.map(x => {
               const pct = (Math.abs(x.v) / maxAbs) * 48
@@ -174,6 +294,21 @@ export default function DifferentialAnatomy() {
         </div>
 
         <div className="space-y-2.5">
+          <div className="rounded-xl border border-violet-500/40 bg-violet-500/[0.08] p-3.5">
+            <div className="font-mono text-xs font-bold uppercase tracking-wide text-violet-300">Two axes people forget</div>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              <strong className="text-white">The shipment date is priced against the calendar spread.</strong> Agreeing “+30 against
+              March” and “+30 against May” are different trades: in a <strong className="text-white">backwardation</strong> the
+              nearby is dearer, so pushing shipment out and rolling the pricing month to a cheaper future hands the buyer a windfall
+              unless the differential moves to compensate.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-300">
+              <strong className="text-white">And money has a price.</strong> A distant shipment, or 60-day terms, is weeks of working
+              capital someone funds. At 6% a year, 60 days on $4,500/t is about $45/t — larger than the quality discount in this
+              example, and routinely left out of the first quote.
+            </p>
+          </div>
+
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3.5">
             <div className="font-mono text-xs font-bold uppercase tracking-wide text-amber-300">The unit trap</div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">

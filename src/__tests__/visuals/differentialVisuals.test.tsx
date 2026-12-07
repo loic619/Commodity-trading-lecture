@@ -6,7 +6,7 @@ import BasisCompass from '@/visuals/BasisCompass'
 describe('DifferentialAnatomy', () => {
   test('the components always sum to the headline differential', () => {
     const { container } = render(<DifferentialAnatomy />)
-    // Vietnam: −10 −8 −7 −5 = −30, so physical = 4,500 − 30 = 4,470
+    // Vietnam, along the five axes: −10 −3 −7 −4 −6 = −30, so physical = 4,470
     const text = container.textContent ?? ''
     expect(text).toContain('−$30')
     expect(text).toContain('$4,470')
@@ -17,6 +17,29 @@ describe('DifferentialAnatomy', () => {
     expect(text).not.toContain('− −')
   })
 
+  test('the two lines come first, with the differential on its own below', () => {
+    const { container } = render(<DifferentialAnatomy />)
+    const svg = container.querySelector('svg')!
+    const text = svg.textContent ?? ''
+    expect(text).toContain('futures')
+    expect(text).toContain('physical')
+    expect(text).toContain('the differential, alone')
+    // three data paths: the shaded gap, and one line each
+    expect(svg.querySelectorAll('path').length).toBeGreaterThanOrEqual(4)
+    // and the chart appears BEFORE the decomposition in the document
+    const body = container.textContent ?? ''
+    expect(body.indexOf('That gap is the differential')).toBeLessThan(body.indexOf('The five axes'))
+  })
+
+  test('the flat price moves far more than the differential does', () => {
+    const { container } = render(<DifferentialAnatomy />)
+    const m = (container.textContent ?? '').match(/flat price moved \$([\d,]+).*?differential moved \$([\d,]+)/)
+    expect(m).not.toBeNull()
+    const flat = Number(m![1].replace(/,/g, ''))
+    const dif = Number(m![2].replace(/,/g, ''))
+    expect(flat).toBeGreaterThan(dif * 5)
+  })
+
   test('switching to a New York coffee switches the quote unit', () => {
     const { container } = render(<DifferentialAnatomy />)
     expect(container.textContent).toContain('ICE Europe (London) Jan')
@@ -24,9 +47,9 @@ describe('DifferentialAnatomy', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Colombia Supremo' }))
     const text = container.textContent ?? ''
     expect(text).toContain('ICE US (New York) Mar')
-    // +22 −6 +14 +5 = +35 on a 320 base
-    expect(text).toContain('+35¢')
-    expect(text).toContain('355¢')
+    // +28 +3 +4 −2 −6 = +27 on a 320 base
+    expect(text).toContain('+27¢')
+    expect(text).toContain('347¢')
   })
 
   test('the differential is restated in the other market’s unit', () => {
@@ -35,8 +58,8 @@ describe('DifferentialAnatomy', () => {
     expect(container.textContent).toContain('−1.4¢/lb')
 
     fireEvent.click(screen.getByRole('button', { name: 'Colombia Supremo' }))
-    // +35 ¢/lb = $772/t
-    expect(container.textContent).toContain('+$772/t')
+    // +27 ¢/lb = $595/t
+    expect(container.textContent).toContain('+$595/t')
 
     // a negative conversion must not come out as "$-176/t"
     fireEvent.click(screen.getByRole('button', { name: 'Brazil Santos 17/18' }))
@@ -48,9 +71,12 @@ describe('DifferentialAnatomy', () => {
     const { container } = render(<DifferentialAnatomy />)
     for (const name of ['Vietnam Robusta Gd2', 'Colombia Supremo', 'Brazil Santos 17/18', 'Honduras SHG EP']) {
       fireEvent.click(screen.getByRole('button', { name }))
-      // the summed differential is printed twice — in the equation and under the bars
       const text = container.textContent ?? ''
-      expect(text).toContain('What the')
+      // the same five axes, whichever coffee is selected
+      for (const axis of ['Quality vs contract grade', 'Packaging',
+        'Shipment date vs the calendar spread', 'Financing', 'Incoterm & logistics']) {
+        expect(text).toContain(axis)
+      }
       expect(container.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1)
     }
   })
