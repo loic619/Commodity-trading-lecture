@@ -11,7 +11,11 @@ const topic: Topic = {
       title: 'What is the Differential?',
       body: `The **differential** (also called the basis in grain markets) is the premium or discount at which physical coffee trades relative to the futures price.\n\n**Physical price = Futures price ± Differential**\n\nA coffee from Colombia might trade at ICE New York March + 35¢/lb.\nA lower-grade Vietnam Robusta might trade at ICE London March − $30/MT.\n\n*(You will still hear old-timers say "LIFFE" for the London contract — the exchange has been ICE Futures Europe since 2013.)*\n\nThe differential is the market's way of pricing everything the futures contract ignores: origin, quality, harvest timing, local logistics, certifiability.
 
-Take the equation apart below. The point to leave with is that the differential is never one number — it is a **residual**, and it decomposes into the handful of commercial judgements someone at the desk actually made: quality against the contract grade, the cost of getting it out of the country, where you are in the harvest, and what the local balance looks like. None of those appear on the screen.
+Look at the two lines below before anything else. The grey one is what the exchange prints; the cyan one is what this coffee actually sells for; the gap between them is the differential. On Vietnamese Gd2 that gap spent a year travelling from a **−$300 discount** to a **+$500 premium** and back — a differential is a traded market in its own right, not a constant bolted onto the futures.
+
+Then build a quote with the buttons. Four of the five axes are **choices**, each with a price the desk knows by heart: the packaging (bulk, big bags, jute), the payment terms (at sight, 30 days, 60 days), the Incoterm (FOB through to DDP inland), and the month you price against — which matters because the curve is backwardated, so a later, cheaper future has to be paid for in the differential. Only the first axis, quality, is given to you: it is what sets the base for the grade.
+
+The lesson is in how far the number travels. The same coffee, the same day, quoted DDP Vienna in jute at 60 days against November is **$885/t** above the FOB bulk at-sight quote against January — and neither is wrong. "The market is +30" is a sentence with four missing words.
 
 Watch the units while you click through. London quotes **\$/tonne** and New York quotes **US cents/pound**, so a differential is meaningless until you know which contract it hangs off: 1 ¢/lb = \$22.05/t.`,
       visual: 'differential-anatomy',
