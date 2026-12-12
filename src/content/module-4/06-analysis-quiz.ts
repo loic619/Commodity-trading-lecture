@@ -2,7 +2,7 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '06-analysis-quiz',
-  title: 'Quiz: Analysing the Oil Market',
+  title: 'Quiz: analysing the oil market',
   type: 'quiz',
   estimatedMinutes: 5,
   quiz: {

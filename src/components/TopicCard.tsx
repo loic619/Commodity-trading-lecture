@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import type { Topic } from '@/types/content'
 import { TOPIC_META, TopicIcon } from './topicMeta'
-import type { ModuleSlug } from '@/lib/moduleSlugs'
+import { moduleIdForSlug, type ModuleSlug } from '@/lib/moduleSlugs'
+import { EditableText } from '@/lib/textOverrides'
+import { topicTitleKey } from '@/lib/contentKeys'
 
 function getHref(topic: Topic, slug: ModuleSlug): string {
   if (topic.type === 'quiz') return `/m/${slug}/quiz/${topic.id}`
@@ -27,7 +29,9 @@ export default function TopicCard({ topic, moduleSlug, index = 0 }: Props) {
           </span>
           <span className="chip text-slate-500">Coming Soon</span>
         </div>
-        <h3 className="mt-4 text-sm font-semibold leading-snug text-slate-400">{topic.title}</h3>
+        <h3 className="mt-4 text-sm font-semibold leading-snug text-slate-400">
+          <EditableText id={topicTitleKey(moduleIdForSlug(moduleSlug), topic.id)} value={topic.title} />
+        </h3>
         <p className="mt-auto pt-3 font-mono text-[11px] text-slate-600">{topic.estimatedMinutes} min</p>
       </div>
     )
@@ -55,7 +59,11 @@ export default function TopicCard({ topic, moduleSlug, index = 0 }: Props) {
         </div>
 
         <h3 className="relative mt-4 text-[15px] font-semibold leading-snug text-slate-100 transition-colors group-hover:text-white">
-          {topic.title}
+          <EditableText
+            id={topicTitleKey(moduleIdForSlug(moduleSlug), topic.id)}
+            value={topic.title}
+            editClassName="w-full rounded-lg border border-amber-400/40 bg-amber-500/[0.06] px-1.5 py-0.5 text-[15px] font-semibold leading-snug text-white outline-none focus:border-brand-blue"
+          />
         </h3>
 
         <div className="relative mt-auto flex items-center gap-1.5 pt-4 text-xs font-medium text-slate-500 transition-colors group-hover:text-slate-300">

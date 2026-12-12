@@ -5,7 +5,7 @@ import type { Topic } from '@/types/content'
 // explanations ARE the review — read them even on a right answer.
 const topic: Topic = {
   id: '02b-general-test',
-  title: 'General Test — Fixture to Pre-loading',
+  title: 'General test — fixture to pre-loading',
   type: 'quiz',
   estimatedMinutes: 15,
   quiz: {

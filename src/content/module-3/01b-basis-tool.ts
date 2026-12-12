@@ -2,7 +2,7 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '01b-basis-tool',
-  title: 'Basis / Differential Calculator',
+  title: 'Basis / differential calculator',
   type: 'tool',
   estimatedMinutes: 10,
   tool: {

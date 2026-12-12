@@ -12,7 +12,7 @@ import type { Module } from '@/types/content'
 export const modules: Module[] = [
   {
     id: 1,
-    title: 'Panorama & Vocabulary',
+    title: 'Panorama & vocabulary',
     objectives: [
       'Map the commodity universe — hard vs soft markets, the players (farmers, trade houses, roasters) and how a parcel travels from Dak Lak to the cup',
       'Read a futures contract like a professional: standardisation, order book, margin & clearing, and swaps',
@@ -23,7 +23,7 @@ export const modules: Module[] = [
   },
   {
     id: 2,
-    title: 'Operational Mechanics & Hedging',
+    title: 'Operational mechanics & hedging',
     objectives: [
       'Run the two PTBF trades — split any physical deal into a futures leg and a differential leg, fix it with an EFP, and manage the basis: quality, freight, tenderable parity',
       'Measure any book’s exposure (flat, basis, spread) and build the hedge that matches it — from the coverage ratio to the minimum-variance cross-hedge',
@@ -34,7 +34,7 @@ export const modules: Module[] = [
   },
   {
     id: 3,
-    title: 'Strategies, Logistics, ESG & Data',
+    title: 'Strategies, logistics, ESG & data',
     objectives: [
       'Use options on futures: calls, puts, premiums — and when optionality beats a straight hedge',
       'Work the basis with numbers: quote, compare and arbitrate differentials with the calculator',
@@ -47,7 +47,7 @@ export const modules: Module[] = [
   },
   {
     id: 4,
-    title: 'Crude Oil: Market Analysis & Refining',
+    title: 'Crude oil: market analysis & refining',
     objectives: [
       'Analyse oil supply, demand and price: OPEC+, the call on OPEC, spare capacity and stocks — the data that moves the barrel',
       'Follow the value chain from wellhead to pump: distillation, conversion units and refinery complexity tiers',
@@ -58,7 +58,7 @@ export const modules: Module[] = [
   },
   {
     id: 5,
-    title: 'Crude Oil: The Brent Complex & Hedging',
+    title: 'Crude oil: the Brent complex & hedging',
     objectives: [
       'Identify an oil book’s exposures and apply the logic of hedging to each one',
       'Execute the simplest hedge — futures: sizing, rolling and the basis risk that remains',
@@ -70,7 +70,7 @@ export const modules: Module[] = [
   // ── Tanker Chartering and Voyage Management — the second lecture series ──
   {
     id: 6,
-    title: 'Introduction — The Vessel, Worldscale & the Fixture',
+    title: 'Introduction — the vessel, Worldscale & the fixture',
     course: 'chartering',
     objectives: [
       'Read a tanker like a terminal does: history and types, structure and dimensions, tanks and lines, equipment — and compute a real maximum lift from loadlines, salinity, charts and tides',
@@ -82,7 +82,7 @@ export const modules: Module[] = [
   },
   {
     id: 7,
-    title: 'Pre-loading & Loading Operations',
+    title: 'Pre-loading & loading operations',
     course: 'chartering',
     objectives: [
       'Build the pre-loading file: SIRE/CDI vetting, recap vs charter parties, port and terminal clearance, and the stowage plan (segregations, pump stack, slops, reducers)',
@@ -94,7 +94,7 @@ export const modules: Module[] = [
   },
   {
     id: 8,
-    title: 'Laden Passage & Discharge Operations',
+    title: 'Laden passage & discharge operations',
     course: 'chartering',
     objectives: [
       'Track the laden voyage: positions and ETAs, onward orders, heating, weather routing — and the law of deviation',
@@ -106,7 +106,7 @@ export const modules: Module[] = [
   },
   {
     id: 9,
-    title: 'Demurrage, the Time Charter & Disputes',
+    title: 'Demurrage, the time charter & disputes',
     course: 'chartering',
     objectives: [
       'Write the claims file: demurrage (and why tankers pay no despatch), freight, deadfreight, detention, deviation and the smaller heads — inside their time bars, with the full document bundle',

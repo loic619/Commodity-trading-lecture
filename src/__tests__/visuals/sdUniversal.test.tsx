@@ -110,6 +110,6 @@ test('the skeleton opens the supply & demand topic, before the coffee instance',
   expect(sd.sections![0].visual).toBe('sd-universal')
   // and the coffee sections now present themselves as one instance of it
   const titles = sd.sections!.map(s => s.title)
-  expect(titles).toContain('The Supply Side — Working It in Coffee')
-  expect(titles).toContain('The Demand Side — Working It in Coffee')
+  expect(titles).toContain('The supply side — working it in coffee')
+  expect(titles).toContain('The demand side — working it in coffee')
 })

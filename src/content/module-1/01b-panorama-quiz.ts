@@ -2,7 +2,7 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '01b-panorama-quiz',
-  title: 'Checkpoint: Markets, Instruments, Structure & S&D',
+  title: 'Checkpoint: markets, instruments, structure & S&D',
   type: 'quiz',
   estimatedMinutes: 15,
   quiz: {

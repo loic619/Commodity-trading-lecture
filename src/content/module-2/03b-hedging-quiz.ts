@@ -2,7 +2,7 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '03b-hedging-quiz',
-  title: 'Quiz: Hedging, Basis & Incoterms',
+  title: 'Quiz: hedging, basis & Incoterms',
   type: 'quiz',
   estimatedMinutes: 8,
   quiz: {
