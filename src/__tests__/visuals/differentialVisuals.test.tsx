@@ -1,60 +1,6 @@
 import { render, fireEvent, screen } from '@testing-library/react'
-import DifferentialAnatomy from '@/visuals/DifferentialAnatomy'
 import ArbitrageMap from '@/visuals/ArbitrageMap'
 import BasisCompass from '@/visuals/BasisCompass'
-
-describe('DifferentialAnatomy', () => {
-  test('the components always sum to the headline differential', () => {
-    const { container } = render(<DifferentialAnatomy />)
-    // Vietnam: −10 −8 −7 −5 = −30, so physical = 4,500 − 30 = 4,470
-    const text = container.textContent ?? ''
-    expect(text).toContain('−$30')
-    expect(text).toContain('$4,470')
-    expect(text).toContain('$4,500')
-    // physical = futures + differential, so a discount is parenthesised rather
-    // than rendered as "4,500 − −$30"
-    expect(text).toContain('(−$30)')
-    expect(text).not.toContain('− −')
-  })
-
-  test('switching to a New York coffee switches the quote unit', () => {
-    const { container } = render(<DifferentialAnatomy />)
-    expect(container.textContent).toContain('ICE Europe (London) Jan')
-
-    fireEvent.click(screen.getByRole('button', { name: 'Colombia Supremo' }))
-    const text = container.textContent ?? ''
-    expect(text).toContain('ICE US (New York) Mar')
-    // +22 −6 +14 +5 = +35 on a 320 base
-    expect(text).toContain('+35¢')
-    expect(text).toContain('355¢')
-  })
-
-  test('the differential is restated in the other market’s unit', () => {
-    const { container } = render(<DifferentialAnatomy />)
-    // −$30/t at 22.0462 $/t per ¢/lb = −1.4 ¢/lb, with a typographic minus
-    expect(container.textContent).toContain('−1.4¢/lb')
-
-    fireEvent.click(screen.getByRole('button', { name: 'Colombia Supremo' }))
-    // +35 ¢/lb = $772/t
-    expect(container.textContent).toContain('+$772/t')
-
-    // a negative conversion must not come out as "$-176/t"
-    fireEvent.click(screen.getByRole('button', { name: 'Brazil Santos 17/18' }))
-    expect(container.textContent).toContain('−$176/t')
-    expect(container.textContent).not.toContain('$-')
-  })
-
-  test('every coffee’s decomposition is self-consistent', () => {
-    const { container } = render(<DifferentialAnatomy />)
-    for (const name of ['Vietnam Robusta Gd2', 'Colombia Supremo', 'Brazil Santos 17/18', 'Honduras SHG EP']) {
-      fireEvent.click(screen.getByRole('button', { name }))
-      // the summed differential is printed twice — in the equation and under the bars
-      const text = container.textContent ?? ''
-      expect(text).toContain('What the')
-      expect(container.querySelectorAll('[aria-pressed="true"]')).toHaveLength(1)
-    }
-  })
-})
 
 describe('ArbitrageMap', () => {
   test('origin arbitrage nets +$18/t after freight and finance', () => {

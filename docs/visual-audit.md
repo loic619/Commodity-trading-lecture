@@ -46,6 +46,7 @@ Three verdicts are used below:
 | M2 · Exposure · The MVHR | `mvhr-calculator` — the regression scatter, so the slope *is* h\* and the spread *is* ρ |
 | M2 · Hedging · Robusta vs Arabica | `arabica-robusta` — an already-built visual that was sitting unused |
 | M2 · Hedging · Incoterms | `incoterms-ladder` — the chain with two bars, where cost stops and where risk stops |
+| M1 · S&D · The Two Multiplications | `sd-universal` — the same supply and demand skeleton across coffee, wheat, crude and copper; only the nouns in the slots change |
 | M1 · Exercises · Size the Hedge | `ex-sizing-hedge` — the cargo bar against 74 discrete lots, the overshoot lit once it is found |
 | M1 · Exercises · Walk the Margin | `ex-margin-walk` — three days of cash as bars, with the cumulative rule |
 | M1 · Exercises · Price the Carry | `ex-carry-arb` — spot, carry and the quoted forward on one price line |

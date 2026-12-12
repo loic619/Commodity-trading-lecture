@@ -91,7 +91,21 @@ export function EditableText({ id, value, as = 'span', className, multiline, edi
   const Tag = as
   if (!edit) return <Tag className={className}>{val}</Tag>
   const cls = editClassName ?? 'w-full rounded-lg border border-amber-400/40 bg-amber-500/[0.06] px-2 py-1 text-inherit outline-none focus:border-brand-blue'
+  // These fields sit inside clickable containers — a topic card is a <Link>.
+  // Without this, clicking into the field follows the link instead of placing
+  // a caret, and the title becomes the one thing on the page you cannot edit.
+  // preventDefault on CLICK (not mousedown) stops the anchor while still
+  // letting the input take focus.
+  const guard = {
+    onMouseDown: (e: { stopPropagation: () => void }) => e.stopPropagation(),
+    onClick: (e: { stopPropagation: () => void; preventDefault: () => void }) => {
+      e.stopPropagation(); e.preventDefault()
+    },
+    onKeyDown: (e: { stopPropagation: () => void }) => e.stopPropagation(),
+  }
   return multiline
-    ? <textarea value={val} rows={rows} spellCheck={false} aria-label={id} onChange={e => set(id, e.target.value, value)} className={`${cls} resize-y leading-relaxed`} />
-    : <input value={val} spellCheck={false} aria-label={id} onChange={e => set(id, e.target.value, value)} className={cls} />
+    ? <textarea value={val} rows={rows} spellCheck={false} aria-label={id} {...guard}
+        onChange={e => set(id, e.target.value, value)} className={`${cls} resize-y leading-relaxed`} />
+    : <input value={val} spellCheck={false} aria-label={id} {...guard}
+        onChange={e => set(id, e.target.value, value)} className={cls} />
 }

@@ -92,9 +92,22 @@ function collectTextNodes(root: HTMLElement): Text[] {
  * in document order. Idempotent: a node already showing its replacement is
  * recognised through the reverse map and left alone.
  */
-function applyAndCollect(root: HTMLElement, overrides: Record<string, string>): string[] {
-  const reverse = new Map<string, string>()
-  for (const [orig, repl] of Object.entries(overrides)) reverse.set(repl, orig)
+function applyAndCollect(
+  root: HTMLElement,
+  overrides: Record<string, string>,
+  history: Map<string, string>,
+): string[] {
+  // `history` maps EVERY string this visual has ever shown back to the label
+  // it came from — not just the current replacement.
+  //
+  // Why it has to: the panel keys its inputs on the original label, and the
+  // DOM is rewritten a frame AFTER an edit is stored. On the second keystroke
+  // the node still shows the first keystroke's text, which is no longer the
+  // current replacement; resolving by the current replacement alone made that
+  // intermediate string look like a brand-new label, the key changed, React
+  // unmounted the focused input and the field stopped accepting input after
+  // exactly one character.
+  for (const [orig, repl] of Object.entries(overrides)) history.set(repl, orig)
 
   const seen: string[] = []
   const known = new Set<string>()
@@ -103,12 +116,10 @@ function applyAndCollect(root: HTMLElement, overrides: Record<string, string>): 
     const trimmed = raw.trim()
     if (!trimmed) continue
 
-    const alreadyApplied = reverse.get(trimmed)
-    const original = alreadyApplied ?? trimmed
+    const original = history.get(trimmed) ?? trimmed
     if (!known.has(original)) { known.add(original); seen.push(original) }
-    if (alreadyApplied) continue
 
-    const repl = overrides[trimmed]
+    const repl = overrides[original]
     if (repl != null && repl !== trimmed) node.textContent = raw.replace(trimmed, repl)
   }
   return seen
@@ -124,9 +135,12 @@ export function useLiveVisualText(visualKey: string | undefined, enabled: boolea
   const [labels, setLabels] = useState<string[]>([])
   const [overrides, setOverrides] = useState<Record<string, string>>({})
   const applying = useRef(false)
+  /** Every text this visual has shown → the label it came from. */
+  const history = useRef(new Map<string, string>())
 
   useEffect(() => {
     if (!visualKey) return
+    history.current = new Map()
     setOverrides(loadLiveText()[visualKey] ?? {})
   }, [visualKey])
 
@@ -135,7 +149,7 @@ export function useLiveVisualText(visualKey: string | undefined, enabled: boolea
     if (!root || !visualKey || applying.current) return
     applying.current = true
     try {
-      const found = applyAndCollect(root, overrides)
+      const found = applyAndCollect(root, overrides, history.current)
       setLabels(prev => (prev.length === found.length && prev.every((v, i) => v === found[i]) ? prev : found))
     } finally {
       applying.current = false
@@ -158,6 +172,9 @@ export function useLiveVisualText(visualKey: string | undefined, enabled: boolea
 
   const update = useCallback((original: string, replacement: string) => {
     if (!visualKey) return
+    // Record the new text BEFORE the DOM is rewritten, so the scan that runs
+    // in between still resolves it to this label rather than inventing one.
+    history.current.set(replacement, original)
     const map = setLiveText(visualKey, original, replacement)
     setOverrides(map[visualKey] ?? {})
   }, [visualKey])

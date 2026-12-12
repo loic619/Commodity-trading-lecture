@@ -75,6 +75,7 @@ import PhysicalFlow, { textDef as physicalFlowText } from './PhysicalFlow'
 import TraderPillars, { textDef as traderPillarsText } from './TraderPillars'
 import EveryoneIsATrader from './EveryoneIsATrader'
 import PtbfInvention from './PtbfInvention'
+import SdUniversal from './SdUniversal'
 import SupplyTons from './SupplyTons'
 import DemandTons from './DemandTons'
 import ExposureBook from './ExposureBook'
@@ -235,6 +236,7 @@ export const visualRegistry: Record<string, ComponentType> = {
   'trader-pillars': TraderPillars,
   'everyone-is-a-trader': EveryoneIsATrader,
   'ptbf-invention': PtbfInvention,
+  'sd-universal': SdUniversal,
   'supply-tons': SupplyTons,
   'demand-tons': DemandTons,
   'exposure-book': ExposureBook,

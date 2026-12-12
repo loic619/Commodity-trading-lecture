@@ -2,31 +2,31 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '02-keyconcept',
-  title: 'Key Instruments: Futures, Margin & Swaps',
+  title: 'Key instruments: futures, margin & swaps',
   type: 'lecture',
   estimatedMinutes: 24,
   sections: [
     {
       id: 'futures',
-      title: 'Futures Contracts',
+      title: 'Futures contracts',
       body: `A **futures contract** is a standardized, exchange-traded agreement to buy or sell a specific commodity at a predetermined price on a future date.\n\nKey characteristics:\n- **Standardized:** lot size, quality, delivery location defined by the exchange\n- **Marked to market daily:** gains/losses settled each day (variation margin)\n- **Clearinghouse guarantee:** counterparty risk is *mutualised and collateralised* (initial + variation margin, default fund) — mitigated, not abolished; the 2018 Nasdaq Clearing power-market default is the standard counterexample\n\n**Arabica Coffee (ICE-US):** 37,500 lbs per lot, quoted in cents/lb\n**Robusta Coffee (ICE-EU):** 10 metric tonnes per lot, quoted in $/MT\n**Brent Crude (ICE):** 1,000 barrels per lot, quoted in $/barrel\n\nMost futures contracts are **never delivered** — they are offset before expiry by an opposing trade.\n\nThe document below is the whole idea: **one public, pre-printed page**. Volume, delivery months, delivery terms — all standardized by the exchange; the *only* blank line is the price. And the stamp explains why strangers can sign it: the **clearing house guarantees** both sides of every matched trade.\n\n*"Futures contract" is one legal form wrapped around very different physical realities: origin specs run from US-grown-only (Cotton) to none at all (Brent); delivery from a warehouse warrant to a cash difference. The full spec cards — two dozen real contracts, from Arabica to LME aluminium to Class III milk — live behind the ticker chips in the **Commodity Universe chart** of the first lecture: go back and click through them with these mechanics in mind.*`,
       visual: 'futures-contract-doc',
     },
     {
       id: 'order-book',
-      title: 'Where the Price Comes From: The Order Book',
+      title: 'Where the price comes from: the order book',
       body: `Every simulator in this course quotes you "the market" as a single number. Here is where that number lives: the **central limit order book** \u2014 resting bids on one side, resting offers on the other, and a trade printed every time somebody crosses the spread.\n\nThree orders to try:\n\n1. A small **market buy** \u2014 instant fill at the offer: you paid the spread, the price of immediacy\n2. A **40-lot market buy** \u2014 your size eats through several levels: the fill *walks the book* and your average slips. Size moves markets\n3. A **limit buy below the market** \u2014 nothing happens\u2026 yet. You now REST in the book, *making* the liquidity that market orders take \u2014 a better price, if the market ever comes to you\n\nThe "one transparent price" from the opening lecture is nothing more mystical than the top of this book.`,
       visual: 'order-book',
     },
     {
       id: 'volume-open-interest',
-      title: 'Volume & Open Interest: Reading the Screen\u2019s Two Counters',
+      title: 'Volume & open interest: reading the screen\u2019s two counters',
       body: `Next to every futures price the screen shows two numbers that beginners constantly confuse \u2014 and professionals read like a heartbeat.\n\n**Volume** counts every lot that TRADED today. It measures **activity**, and it resets to zero each morning.\n\n**Open interest (OI)** counts every lot still OUTSTANDING \u2014 open promises registered with the clearing house, carried overnight until they are closed, rolled or delivered. It measures **positions**.\n\nThe mechanics fit in two trades \u2014 step through them below:\n\n1. **A buys 1 lot, B sells 1 lot.** One lot traded: volume +1. Both parties now hold an open position against the clearing house: **OI +1**. New risk was CREATED.\n2. **A sells its lot to C.** One more lot traded: volume +1 again. But the promise merely **changed hands** \u2014 A is out, C is the new long, B never moved: **OI unchanged**. No new risk, just a new owner.\n\n(The missing third case: A buys back from B directly \u2014 both sides CLOSE, volume +1, **OI \u22121**. Risk destroyed.)\n\nWhy the pair matters:\n\n- **Volume high, OI rising** \u2014 new money is entering: fresh longs meeting fresh shorts. Conviction behind the move.\n- **Volume high, OI flat** \u2014 positions are churning hands: day-traders passing the same risk around.\n- **Volume high, OI falling** \u2014 holders are LEAVING: longs and shorts closing against each other. A rally on falling OI is shorts covering, not buyers arriving.\n- **OI draining from the nearby contract** \u2014 the roll: holders who want no part of physical delivery migrate to the next month. You will see exactly this on the desk screen later in this module \u2014 a nearby with almost no OI left is a contract whose remaining holders all have a delivery plan (do you?).`,
       visual: 'volume-oi-flow',
     },
     {
       id: 'margin-mechanics',
-      title: 'Margin: the Cash Reality of a Hedge',
+      title: 'Margin: the cash reality of a hedge',
       body: `"Marked to market daily" is not an abstraction — it is **cash leaving or entering your account every day**. Run the week yourself in the simulator: you are an exporter **short 10 lots of Robusta (100 t), sold at \\$4,500/t** to hedge unsold physical, with **\\$60,000 of initial margin** posted via your clearing member. Each \\$1/t move = \\$100 on the position.\n\nSet each day's settlement on the chart — move the price point, **fix it**, and move to the next day, four times. The **daily variation margin** and the **cumulative cash line** compute as you go.\n\nTwo experiments:\n\n1. **Rally week** — settle the market up day after day (try 4,520 → 4,610 → 4,580 → 4,700): watch \\$20,000 wire out of the account in four days, while the physical coffee that "backs" the hedge sits in the warehouse, unsold and unfinanceable. The hedge is *economically* perfect and *cash-flow* brutal.\n2. **Break week** — settle it down instead: the hedge now *pays you* daily while the stock loses the same on paper. Symmetric — and just as misleading if the cash gets spent.\n3. **Bust the line** — the desk has a **\\$60,000 VM funding line** (the gauge on the right) that funds each losing day's **margin call**. Watch the daily table: every red day shows its call being **funded** and the line draining. Settle the market up hard enough and a call lands that the line cannot fund — it goes **UNMET**, and *that* is the moment your clearing member closes the position for you, at the top. A margin call is never itself a liquidation; the first unfunded one is. Try it once, on purpose.\n\nThis **margin-funding risk** is what broke Ashanti's gold hedges in 1999 and squeezed European utilities in 2022. A hedging program without a liquidity line is a speculation on your own funding.`,
       visual: 'margin-simulator',
     },
@@ -38,7 +38,7 @@ const topic: Topic = {
     },
     {
       id: 'swap-real-life',
-      title: 'A Swap in Real Life: Gasoline, a Major & a London Broker',
+      title: 'A swap in real life: gasoline, a major & a London broker',
       body: `How does a swap actually get done? Not on a screen with a central order book — **by voice and instant message, through a broker**.\n\nBelow is the anatomy of a typical North-West-Europe gasoline swap: a refiner's trading desk (here **TotalEnergies' TOTSA** in Geneva) wants to lock the selling value of next month's production; a **London OTC broker** (here **PVM**, the classic name in oil brokerage) shouts the offer to the market; a fuel distributor who needs the opposite hedge lifts it. The broker matches, earns a commission from each side, and steps away — the swap itself is **bilateral between the two principals**, papered under their ISDA master agreement and settled in cash against the published monthly average.`,
       visual: 'gasoline-swap',
     },

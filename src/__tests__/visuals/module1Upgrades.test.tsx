@@ -369,7 +369,9 @@ test('Module 1 opens on the introduction, and the taught part still runs exactly
   expect(m1.topics[0].id).toBe('00-introduction')
   const intro = m1.topics[0]
   const ids = intro.sections?.map(s => s.id) ?? []
-  expect(ids).toEqual(['three-aspects', 'what-we-trade', 'inventing-ptbf', 'the-other-end'])
+  // 'the-other-end' was cut; the topic keeps its 15 minutes, which is what
+  // holds the taught total at exactly three hours below.
+  expect(ids).toEqual(['three-aspects', 'what-we-trade', 'inventing-ptbf'])
   expect(intro.sections?.[0].visual).toBe('trader-pillars')
 
   // The three-hour figure is the CLASS slot, so the guard sits on the taught
