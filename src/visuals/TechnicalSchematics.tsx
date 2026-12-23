@@ -45,10 +45,10 @@ export default function TechnicalSchematics() {
   const levelY = 80
   const srPath: [number, number][] = [
     [20, 150],   // start low
-    [60, 80],    // touch 1 — hits resistance
+    [60, 80],    // touch 1, hits resistance
     [90, 120],   // pull back
     [135, 45],   // break ABOVE to higher peak (2)
-    [170, 80],   // pull back DOWN to the line (3) — now support
+    [170, 80],   // pull back DOWN to the line (3), now support
     [210, 50],   // bounce up
     [245, 95],   // (4) retest support from above
     [280, 55],   // continue up
@@ -65,7 +65,7 @@ export default function TechnicalSchematics() {
       <div className="eyebrow text-cyan-300 mb-4">{t('heading')}</div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {/* Panel A — Trend line */}
+        {/* Panel A, Trend line */}
         <div>
           <div className="eyebrow text-amber-400 mb-2">{t('trendTitle')}</div>
           <div className="rounded-xl bg-white/[0.02] border border-white/[0.07] p-3">
@@ -94,7 +94,7 @@ export default function TechnicalSchematics() {
           <p className="text-slate-400 text-xs mt-3 leading-relaxed">{t('trendCaption')}</p>
         </div>
 
-        {/* Panel B — Support & resistance */}
+        {/* Panel B, Support & resistance */}
         <div>
           <div className="eyebrow text-amber-400 mb-2">{t('srTitle')}</div>
           <div className="rounded-xl bg-white/[0.02] border border-white/[0.07] p-3">

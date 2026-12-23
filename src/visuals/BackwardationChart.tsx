@@ -7,7 +7,7 @@ const CONTRACTS = [
 const CAUSES = [
   {
     title: 'Supply shortage',
-    desc: 'Bad harvest, port strike, pipeline outage — nearby barrels suddenly cannot be found, and the prompt price pays whatever it takes.',
+    desc: 'Bad harvest, port strike, pipeline outage, nearby barrels suddenly cannot be found, and the prompt price pays whatever it takes.',
     example: 'Brazilian frost · HCM port congestion · 2022 gasoil',
     hex: '#f43f5e',
     icon: (
@@ -21,7 +21,7 @@ const CAUSES = [
   },
   {
     title: 'Seasonal demand peak',
-    desc: 'Heating oil in winter, gasoline in driving season, power in a cold snap — demand spikes NOW while later months stay calm.',
+    desc: 'Heating oil in winter, gasoline in driving season, power in a cold snap, demand spikes NOW while later months stay calm.',
     example: 'Henry Hub’s Jan premium · RBOB’s summer',
     hex: '#f59e0b',
     icon: (
@@ -155,7 +155,7 @@ export default function BackwardationChart() {
           ))}
         </div>
         <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-          All three are the same message in different clothes: <span className="text-slate-300">someone needs the physical NOW</span> and there is not enough of it nearby — so the prompt price carries a premium the deferred months refuse to pay.
+          All three are the same message in different clothes: <span className="text-slate-300">someone needs the physical NOW</span> and there is not enough of it nearby, so the prompt price carries a premium the deferred months refuse to pay.
         </p>
       </div>
     </div>

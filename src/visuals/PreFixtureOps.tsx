@@ -14,10 +14,10 @@ const LAYCAN_TO = 14
 
 const FEED = [
   { day: 'Day 1', eta: 12.5, note: 'First position report after fixing. Comfortably inside the laycan, with half a day of slack.' },
-  { day: 'Day 3', eta: 13.0, note: 'Half a day lost to weather on passage. Still inside, and still nothing to do — but the slack is gone.' },
+  { day: 'Day 3', eta: 13.0, note: 'Half a day lost to weather on passage. Still inside, and still nothing to do. But the slack is gone.' },
   { day: 'Day 5', eta: 13.8, note: 'The previous discharge ran long. Now inside by hours, not days. THIS is the message to act on: the laycan is at risk while options still exist.' },
   { day: 'Day 7', eta: 14.6, note: 'She misses. The charterer now holds the cancellation option, and you are negotiating from a position where they know it.' },
-  { day: 'Day 8', eta: 14.2, note: 'She makes it up — but only because you asked for the speed-up on Day 5. Had you waited, the extension request would now be a concession, not a courtesy.' },
+  { day: 'Day 8', eta: 14.2, note: 'She makes it up, but only because you asked for the speed-up on Day 5. Had you waited, the extension request would now be a concession, not a courtesy.' },
 ]
 
 export function LaycanWatch() {
@@ -32,7 +32,7 @@ export function LaycanWatch() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Every ETA message re-tests the laycan</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        From fixture to arrival the Master sends a daily position and ETA — a charter-party obligation, and the operator&apos;s
+        From fixture to arrival the Master sends a daily position and ETA: a charter-party obligation, and the operator&apos;s
         early-warning system. The craft is <strong className="text-slate-200">refusing surprises</strong>: a laycan at risk is
         renegotiated now, while options exist, not discovered on the morning she misses it.
       </p>
@@ -77,7 +77,7 @@ export function LaycanWatch() {
 
       <div className={`mt-3 rounded-xl border p-3.5 ${misses ? 'border-rose-500/50 bg-rose-500/[0.10]' : 'border-white/10 bg-white/[0.03]'}`}>
         <div className={`font-mono text-sm font-bold ${misses ? 'text-rose-300' : 'text-cyan-300'}`}>
-          {f.day} — ETA {f.eta.toFixed(1)} March {misses ? '· MISSES the cancelling date' : '· inside the laycan'}
+          {f.day}, ETA {f.eta.toFixed(1)} March {misses ? '· MISSES the cancelling date' : '· inside the laycan'}
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{f.note}</p>
       </div>
@@ -86,17 +86,17 @@ export function LaycanWatch() {
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="mb-1.5 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">The standing rhythm</div>
           <ul className="space-y-1.5 text-xs leading-relaxed text-slate-300">
-            <li><strong className="text-slate-100">Itinerary</strong> — daily position and ETA from the Master, every revision re-testing the laycan.</li>
-            <li><strong className="text-slate-100">Nominations</strong> — load port confirmed, discharge orders declared, quantity narrowed inside the tolerance, all within the CP&apos;s notice periods.</li>
-            <li><strong className="text-slate-100">Counterparties</strong> — supplier&apos;s terminal, receivers, agents both ends, inspectors appointed.</li>
-            <li><strong className="text-slate-100">The paper trail</strong> — every update in writing, every instruction acknowledged.</li>
+            <li><strong className="text-slate-100">Itinerary</strong>: daily position and ETA from the Master, every revision re-testing the laycan.</li>
+            <li><strong className="text-slate-100">Nominations</strong>: load port confirmed, discharge orders declared, quantity narrowed inside the tolerance, all within the CP&apos;s notice periods.</li>
+            <li><strong className="text-slate-100">Counterparties</strong>, supplier&apos;s terminal, receivers, agents both ends, inspectors appointed.</li>
+            <li><strong className="text-slate-100">The paper trail</strong>: every update in writing, every instruction acknowledged.</li>
           </ul>
         </div>
         <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3.5">
           <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-amber-300">Why the file matters</div>
           <p className="text-xs leading-relaxed text-slate-300">
             This correspondence <strong className="text-white">is the evidence</strong> when the claim comes, three months later.
-            An ETA warning given and acknowledged in writing is a different conversation from one that was had on the phone —
+            An ETA warning given and acknowledged in writing is a different conversation from one that was had on the phone.
             and the difference is usually the claim.
           </p>
         </div>
@@ -118,7 +118,7 @@ const AXES: Axis[] = [
   {
     key: 'tech', name: 'Technical',
     items: ['LOA, beam, draft, displacement against berth limits', 'Manifold setup and height', 'WLTHC in ballast', 'Air draft under the loading gantries'],
-    fail: 'The numbers from the fixture module, now with consequences. A ship that cannot physically take the berth was never a candidate — and discovering it after fixing is an expensive way to learn the terminal’s limits.',
+    fail: 'The numbers from the fixture module, now with consequences. A ship that cannot physically take the berth was never a candidate, and discovering it after fixing is an expensive way to learn the terminal’s limits.',
   },
   {
     key: 'comm', name: 'Commercial',
@@ -128,7 +128,7 @@ const AXES: Axis[] = [
   {
     key: 'policy', name: 'Age & policy',
     items: ['Terminal age limits', 'Flag and sanctions screening', 'P&I cover and insurance checks'],
-    fail: 'A policy, not a judgement, so there is nothing to argue. And a sanctions failure discovered at the berth is not a delay — it is a catastrophe with regulators attached.',
+    fail: 'A policy, not a judgement, so there is nothing to argue. And a sanctions failure discovered at the berth is not a delay. It is a catastrophe with regulators attached.',
   },
 ]
 
@@ -148,9 +148,9 @@ export function PortClearance() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Cleared on three axes — then checked again at the rail</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Cleared on three axes: then checked again at the rail</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Parallel to the voyage, the ship must be cleared for the berth. Three separate axes, decided by three different parties —
+        Parallel to the voyage, the ship must be cleared for the berth. Three separate axes, decided by three different parties,
         and passing one says nothing about the others.
       </p>
 
@@ -209,11 +209,11 @@ export function PortClearance() {
 
         {stopped && (
           <div className="mt-2.5 rounded-lg border border-rose-500/50 bg-rose-500/[0.10] px-3 py-2.5">
-            <div className="font-mono text-sm font-bold text-rose-300">Operations stop — and the clock does what?</div>
+            <div className="font-mono text-sm font-bold text-rose-300">Operations stop. And the clock does what?</div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               The SSSCL can legitimately halt the operation, and the resulting delay lands in a laytime grey zone: is time lost to
               a safety stoppage the ship&apos;s fault, the terminal&apos;s, or &ldquo;time not counting&rdquo;? The answer lives in
-              the CP&apos;s exceptions clause — and, just as much, in whether your operator{' '}
+              the CP&apos;s exceptions clause, and, just as much, in whether your operator{' '}
               <strong className="text-white">documented who failed which item</strong>. A stoppage with no recorded cause becomes
               whichever story is told best in three months.
             </p>

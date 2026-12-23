@@ -33,7 +33,7 @@ export default function BackToBackGap() {
   const CHECKS = [
     {
       k: 'The laytime clause',
-      v: 'A rider that quietly switches SHINC to SHEX — or back. The printed Asbatankvoy form is a 1977 skeleton; the amendments and rider clauses override it, and the recap overrides both.',
+      v: 'A rider that quietly switches SHINC to SHEX, or back. The printed Asbatankvoy form is a 1977 skeleton; the amendments and rider clauses override it, and the recap overrides both.',
     },
     {
       k: 'The demurrage time bar',
@@ -48,10 +48,10 @@ export default function BackToBackGap() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Three documents, negotiated separately — every gap is yours</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Three documents, negotiated separately: every gap is yours</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         A trader often sits in the middle: bought FOB on one contract, sold CIF on another, chartered on a third. Nobody
-        co-ordinated them, so the mismatches are <strong className="text-slate-200">structural</strong> — they exist from
+        co-ordinated them, so the mismatches are <strong className="text-slate-200">structural</strong>: they exist from
         signature, with nobody at fault, and they can only be closed before the vessel sails.
       </p>
 
@@ -80,7 +80,7 @@ export default function BackToBackGap() {
               <span className={`font-mono text-xs font-bold ${laytimeGap > 0 ? 'text-rose-300' : 'text-emerald-300'}`}>
                 {laytimeGap > 0
                   ? `${laytimeGap} hrs of demurrage risk is structurally yours`
-                  : laytimeGap === 0 ? 'Aligned — the clocks allow the same time' : `${Math.abs(laytimeGap)} hrs of cushion in your favour`}
+                  : laytimeGap === 0 ? 'Aligned: the clocks allow the same time' : `${Math.abs(laytimeGap)} hrs of cushion in your favour`}
               </span>
             </div>
           </div>
@@ -116,7 +116,7 @@ export default function BackToBackGap() {
               <span className="mt-0.5 block font-mono text-[10px] text-slate-500">
                 {norAligned
                   ? 'The clocks at least START together.'
-                  : 'They do not — so the two clocks begin at different moments, and the gap is live before anyone has lost an hour.'}
+                  : 'They do not, so the two clocks begin at different moments, and the gap is live before anyone has lost an hour.'}
               </span>
             </span>
           </label>
@@ -137,7 +137,7 @@ export default function BackToBackGap() {
             </div>
             <p className="mt-2 leading-relaxed text-slate-400">
               {net < 0
-                ? 'Nobody breached anything. The ship was slow, both contracts worked exactly as written, and the difference landed on you — because you signed three documents that were never compared.'
+                ? 'Nobody breached anything. The ship was slow, both contracts worked exactly as written, and the difference landed on you, because you signed three documents that were never compared.'
                 : 'Aligned enough that the overrun passes through. This is what the pre-loading check is for.'}
             </p>
           </div>
@@ -161,7 +161,7 @@ export default function BackToBackGap() {
           <div className="rounded-xl border border-amber-500/40 bg-amber-500/[0.08] p-3">
             <p className="text-xs leading-relaxed text-slate-300">
               <strong className="text-amber-200">The pre-loading discipline:</strong> put the three laytime and demurrage regimes
-              side by side in one table <strong className="text-white">before the vessel sails</strong> — while alignment can
+              side by side in one table <strong className="text-white">before the vessel sails</strong>, while alignment can
               still be negotiated. Afterwards it is simply what you agreed to.
             </p>
           </div>

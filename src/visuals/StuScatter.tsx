@@ -178,16 +178,16 @@ export default function StuScatter() {
         <span className="font-bold">
           STU {stu.toFixed(1)}% → implied index ≈ {implied.toFixed(0)}, band ±{band.toFixed(0)}%
         </span>
-        {' — '}
+        {', '}
         {zone === 'tight'
           ? 'in the zone where one more Brazilian frost is not additive, it is multiplicative.'
           : zone === 'ample'
-            ? 'buffers are deep — supply shocks get absorbed by inventory, and price sits near the cost floor.'
-            : 'the balanced middle — price still responds to tightness, but roughly one for one.'}
+            ? 'buffers are deep, supply shocks get absorbed by inventory, and price sits near the cost floor.'
+            : 'the balanced middle: price still responds to tightness, but roughly one for one.'}
       </div>
 
       <p className="text-slate-500 text-xs font-mono mt-3">
-        Illustrative curve and points — the shape, not the values, is the lesson. Calibrate per commodity against its own history.
+        Illustrative curve and points. The shape, not the values, is the lesson. Calibrate per commodity against its own history.
       </p>
     </div>
   )

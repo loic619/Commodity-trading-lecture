@@ -47,10 +47,10 @@ export default function ExposureBook() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The net-exposure book — do this before any hedge decision</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The net-exposure book, do this before any hedge decision</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Exposure is the tonnage whose price you have <strong className="text-slate-200">not yet locked in</strong>. Switch lines in and out
-        to see how the book nets — then shock it, and watch why the net alone is not an answer.
+        to see how the book nets, then shock it, and watch why the net alone is not an answer.
       </p>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
@@ -117,7 +117,7 @@ export default function ExposureBook() {
           </div>
           <p className="mt-3 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-slate-400">
             This book is <strong className="text-slate-200">long spot, short Jan, long Mar</strong>. Measure{' '}
-            <strong className="text-slate-200">per bucket first, net second</strong> — the net is a summary, not a risk report.
+            <strong className="text-slate-200">per bucket first, net second</strong>. The net is a summary, not a risk report.
           </p>
         </div>
       </div>
@@ -138,14 +138,14 @@ export default function ExposureBook() {
         />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-white/10 bg-white/[0.02] p-3">
-            <div className="font-mono text-[11px] uppercase tracking-wide text-slate-400">Flat move — every bucket together</div>
+            <div className="font-mono text-[11px] uppercase tracking-wide text-slate-400">Flat move, every bucket together</div>
             <div className={`mt-1 font-mono text-2xl font-bold tabular-nums ${flatPnl >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
               {usd(flatPnl)}
             </div>
             <div className="font-mono text-[11px] text-slate-500">net {tons(net)} × ${shock}</div>
           </div>
           <div className="rounded-lg border border-amber-500/40 bg-amber-500/[0.08] p-3">
-            <div className="font-mono text-[11px] uppercase tracking-wide text-amber-300">Calendar spread — only spot moves</div>
+            <div className="font-mono text-[11px] uppercase tracking-wide text-amber-300">Calendar spread, only spot moves</div>
             <div className={`mt-1 font-mono text-2xl font-bold tabular-nums ${spreadPnl >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
               {usd(spreadPnl)}
             </div>
@@ -159,7 +159,7 @@ export default function ExposureBook() {
               <strong className="text-amber-300">
                 {(Math.abs(spreadPnl) / Math.max(Math.abs(flatPnl), 1)).toFixed(1)}×
               </strong>{' '}
-              the flat move. A book can be nearly flat on net and still be carrying a large position — drop the hedge line and the
+              the flat move. A book can be nearly flat on net and still be carrying a large position: drop the hedge line and the
               net changes, but the <em>spread</em> risk barely notices.
             </>
           ) : (

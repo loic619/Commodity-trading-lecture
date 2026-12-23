@@ -167,7 +167,7 @@ export default function BasisPnl() {
       <div className="eyebrow mb-1">Hedged Trade P&amp;L · long the basis (100 t Robusta, $/t)</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Drag the three hollow handles on the graph. The <strong className="text-slate-200">vertical gap</strong> between the physical and
-        futures paths <em>is</em> the differential — and your P&amp;L is nothing but the change in that gap.
+        futures paths <em>is</em> the differential, and your P&amp;L is nothing but the change in that gap.
       </p>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -186,7 +186,7 @@ export default function BasisPnl() {
           >
             {/* ── Panel 1: the two price paths ── */}
             <text x={24} y={P_TOP - 10} fill="#94a3b8" fontSize={11} className="font-mono">
-              PRICE $/t — the flat market
+              PRICE $/t, the flat market
             </text>
             {/* legend */}
             <g>
@@ -221,12 +221,12 @@ export default function BasisPnl() {
 
             {/* the two paths sit almost on top of each other, and that is the point */}
             <text x={VB_W / 2} y={P_BOT + 34} textAnchor="middle" fill="#64748b" fontSize={10} className="font-mono">
-              the two lines almost coincide — that is the point
+              the two lines almost coincide: that is the point
             </text>
 
             {/* ── Panel 2: the differential, on its own scale ── */}
             <text x={24} y={D_TOP - 14} fill="#67e8f9" fontSize={11} className="font-mono">
-              DIFFERENTIAL $/t — the gap between those two lines, magnified
+              DIFFERENTIAL $/t: the gap between those two lines, magnified
             </text>
 
             {[D_MAX, 50, 0, -50, D_MIN].map(d => (
@@ -267,7 +267,7 @@ export default function BasisPnl() {
           <div className="mt-2 space-y-2.5 border-t border-white/10 pt-3">
             <Slider label="Entry differential ($/t)" value={dEntry} min={D_MIN} max={D_MAX} step={D_STEP} onChange={setDEntry} display={signed(dEntry)} />
             <Slider label="Exit differential ($/t)" value={dExit} min={D_MIN} max={D_MAX} step={D_STEP} onChange={setDExit} display={signed(dExit)} />
-            <Slider label="Futures at exit ($/t) — drag it anywhere" value={fExit} min={F_MIN} max={F_MAX} step={F_STEP} onChange={setFExit} display={flat(fExit)} amber />
+            <Slider label="Futures at exit ($/t): drag it anywhere" value={fExit} min={F_MIN} max={F_MAX} step={F_STEP} onChange={setFExit} display={flat(fExit)} amber />
           </div>
         </div>
 
@@ -305,14 +305,14 @@ export default function BasisPnl() {
               {usd(net * TONNES)}
             </div>
             <p className="mt-1.5 leading-relaxed text-slate-400">
-              on {TONNES} t — exactly (exit diff {signed(dExit)}) − (entry diff {signed(dEntry)}), whatever the flat price did. The hedged
+              on {TONNES} t, exactly (exit diff {signed(dExit)}) − (entry diff {signed(dEntry)}), whatever the flat price did. The hedged
               trader&apos;s whole P&amp;L <em>is</em> the differential.
             </p>
           </div>
 
           <p className="text-xs leading-relaxed text-slate-400">
             Drag the <span className="font-bold text-amber-300">amber</span> handle and watch both paths fall together: the two big legs
-            swing violently and their sum never moves. Drag either <span className="font-bold text-cyan-300">cyan</span> handle — the gap
+            swing violently and their sum never moves. Drag either <span className="font-bold text-cyan-300">cyan</span> handle, the gap
             changes, and the P&amp;L moves one-for-one. That asymmetry is the entire business model of a physical desk.
           </p>
         </div>

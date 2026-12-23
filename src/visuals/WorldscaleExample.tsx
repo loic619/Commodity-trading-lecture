@@ -29,9 +29,9 @@ export const textDef = defineVisualText({
 
   keyTermsTitle: { label: 'Key terms · title', value: 'Key terms' },
   laytimeTerm: { label: 'Key terms · laytime', value: 'Laytime' },
-  laytimeDef: { label: 'Key terms · laytime definition', multiline: true, value: ' — agreed time to load/discharge. Lay-can = layday + cancellation date.' },
+  laytimeDef: { label: 'Key terms · laytime definition', multiline: true, value: ', agreed time to load/discharge. Lay-can = layday + cancellation date.' },
   demurrageTerm: { label: 'Key terms · demurrage', value: 'Demurrage' },
-  demurrageDef: { label: 'Key terms · demurrage definition', multiline: true, value: ' — penalty rate per day when laytime is exceeded during loading or discharge.' },
+  demurrageDef: { label: 'Key terms · demurrage definition', multiline: true, value: ', penalty rate per day when laytime is exceeded during loading or discharge.' },
 })
 
 export default function WorldscaleExample() {

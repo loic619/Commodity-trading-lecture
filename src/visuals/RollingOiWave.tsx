@@ -4,21 +4,21 @@ import { useEffect, useState } from 'react'
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'The life of open interest — one real year of Robusta, replayed' },
+  heading: { label: 'Heading', value: 'The life of open interest: one real year of Robusta, replayed' },
   caption: {
     label: 'Caption',
     multiline: true,
-    value: 'Six contracts, six different death dates. The open interest never dies with them: as each front month approaches expiry, its holders ROLL — closing the dying contract, reopening the next. Read the THICKNESS of each price line (the fat line is where the market lives) and the coloured bands underneath (the same open interest, stacked): the crowd hands over contract by contract, and only a handful of lots ride into delivery on purpose.',
+    value: 'Six contracts, six different death dates. The open interest never dies with them: as each front month approaches expiry, its holders ROLL: closing the dying contract, reopening the next. Read the THICKNESS of each price line (the fat line is where the market lives) and the coloured bands underneath (the same open interest, stacked): the crowd hands over contract by contract, and only a handful of lots ride into delivery on purpose.',
   },
   bwNote: {
     label: 'Structure note',
     multiline: true,
-    value: 'Read the price axis while it plays. Through the winter the market is deeply BACKWARDATED — every deferred trades under the front, and each contract CLIMBS toward the front price as its expiry approaches: the pull to spot, the roll yield of the previous section. Then watch mid-year: the record crop arrives, the front collapses hardest, and by autumn the curve has quietly flipped into a mild CONTANGO — structure is a live thing, not a diagram.',
+    value: 'Read the price axis while it plays. Through the winter the market is deeply BACKWARDATED: every deferred trades under the front, and each contract CLIMBS toward the front price as its expiry approaches: the pull to spot, the roll yield of the previous section. Then watch mid-year: the record crop arrives, the front collapses hardest, and by autumn the curve has quietly flipped into a mild CONTANGO, structure is a live thing, not a diagram.',
   },
   rollNote: {
     label: 'Roll-window note',
     multiline: true,
-    value: 'During each roll window, VOLUME spikes (every migrating lot trades twice — one close, one open) while total OI barely moves: it only changes address. Prices and open interest here replay the last 12 months of the real London Robusta market (indicative, reconstructed from settlement history).',
+    value: 'During each roll window, VOLUME spikes (every migrating lot trades twice, one close, one open) while total OI barely moves: it only changes address. Prices and open interest here replay the last 12 months of the real London Robusta market (indicative, reconstructed from settlement history).',
   },
 })
 
@@ -212,7 +212,7 @@ export default function RollingOiWave() {
 
   const W = 560, H = 412, ml = 56, mr = 40, mt = 14
   const pw = W - ml - mr
-  const ph = 270 // price panel height — tall, so the contract gaps read
+  const ph = 270 // price panel height, tall, so the contract gaps read
   const PMIN = 3400, PMAX = 5800
   const OTOP = 306, OH = 82, OI_MAX = 140 // the OI band panel underneath
   const x = (months: number) => ml + (months / TOTAL_MONTHS) * pw
@@ -261,7 +261,7 @@ export default function RollingOiWave() {
         </div>
       </div>
 
-      {/* legend — the six contracts by code, month and colour */}
+      {/* legend: the six contracts by code, month and colour */}
       <div className="mb-2 flex flex-wrap gap-1.5">
         {CONTRACTS.map((c, i) => {
           const expired = now >= c.exp
@@ -278,14 +278,14 @@ export default function RollingOiWave() {
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_230px]">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: '420px' }}>
-        {/* price grid — the y-axis IS the price */}
+        {/* price grid: the y-axis IS the price */}
         {[3500, 4000, 4500, 5000, 5500].map(p => (
           <g key={p}>
             <line x1={ml} y1={y(p)} x2={ml + pw} y2={y(p)} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
             <text x={ml - 6} y={y(p) + 3} textAnchor="end" fill="#64748b" fontSize="9" fontFamily="monospace">{p.toLocaleString('en-US')}</text>
           </g>
         ))}
-        {/* month grid — through the price panel and the OI panel */}
+        {/* month grid: through the price panel and the OI panel */}
         {Array.from({ length: TOTAL_MONTHS + 1 }, (_, m) => (
           <g key={m}>
             <line x1={x(m)} y1={mt} x2={x(m)} y2={OTOP + OH} stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
@@ -319,7 +319,7 @@ export default function RollingOiWave() {
             return <path key={`band-${c.code}`} d={d} fill={`${c.color}55`} stroke={c.color} strokeWidth="0.6" />
           })
         })()}
-        {/* band labels at NOW — codes for whoever holds a visible share */}
+        {/* band labels at NOW, codes for whoever holds a visible share */}
         {(() => {
           const vals = oiAt(now)
           let acc = 0
@@ -334,19 +334,19 @@ export default function RollingOiWave() {
           })
         })()}
 
-        {/* the six price paths — each dies at ITS expiry */}
+        {/* the six price paths: each dies at ITS expiry */}
         {CONTRACTS.map((c, i) => {
           const expired = now >= c.exp
           const endT = Math.max(0, Math.min(now, c.exp))
           const endX = x(endT), endY = y(priceAt(endT, i))
           return (
             <g key={c.code}>
-              {/* the line's THICKNESS is its open interest — the fat line is where the market lives */}
+              {/* the line's THICKNESS is its open interest. The fat line is where the market lives */}
               <path d={pathOf(i)} fill="none" stroke={c.color}
                 strokeWidth={expired ? 1 : Math.max(1, 0.8 + oi[i] * 0.075)}
                 opacity={expired ? 0.3 : i === k ? 0.95 : 0.75}
                 strokeDasharray={expired ? '3 3' : undefined} strokeLinejoin="round" strokeLinecap="round" />
-              {/* the contract's code rides the end of its own line — the on-chart legend */}
+              {/* the contract's code rides the end of its own line, the on-chart legend */}
               <text x={endX + 5} y={endY + 3} fill={expired ? '#64748b' : c.color} fontSize="9.5" fontFamily="monospace" fontWeight="bold">
                 {c.code}{expired ? ' ✕' : ''}
               </text>
@@ -354,7 +354,7 @@ export default function RollingOiWave() {
           )
         })}
 
-        {/* the migration — lots streaming from the dying front to the next contract */}
+        {/* the migration: lots streaming from the dying front to the next contract */}
         {rolling && k < CONTRACTS.length - 1 && (
           <g>
             {[0.25, 0.55, 0.85].map((f, j) => {
@@ -363,12 +363,12 @@ export default function RollingOiWave() {
               return <circle key={j} cx={x(now) + 6 + j * 4} cy={yy} r="2.2" fill="#f59e0b" opacity="0.9" />
             })}
             <text x={x(now) + 14} y={(y(priceAt(now, k)) + y(priceAt(now, k + 1))) / 2 + 3} fill="#f59e0b" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
-              ROLL — volume spikes, OI migrates
+              ROLL, volume spikes, OI migrates
             </text>
           </g>
         )}
 
-        {/* NOW — the vertical line of time passing */}
+        {/* NOW: the vertical line of time passing */}
         <line x1={x(now)} y1={mt} x2={x(now)} y2={OTOP + OH} stroke="#f59e0b" strokeWidth="1.5" opacity="0.9" />
         <text x={x(now)} y={mt - 3} textAnchor="middle" fill="#fbbf24" fontSize="9" fontFamily="monospace" fontWeight="bold">NOW</text>
       </svg>
@@ -400,7 +400,7 @@ export default function RollingOiWave() {
                       {dead ? 'expired' : px.toLocaleString('en-US')}
                     </span>
                     <span className={`w-12 text-right text-[9px] ${diff === null ? 'text-slate-700' : diff < 0 ? 'text-cyan-300' : 'text-rose-300'}`}>
-                      {dead || diff === null ? '—' : `${diff > 0 ? '+' : '−'}${Math.abs(diff)}`}
+                      {dead || diff === null ? '·' : `${diff > 0 ? '+' : '−'}${Math.abs(diff)}`}
                     </span>
                   </div>
                 )
@@ -428,7 +428,7 @@ export default function RollingOiWave() {
             <div className="flex justify-between"><span className="text-slate-500">Rolls executed</span><span className="text-slate-200">{rl.rolls}</span></div>
           </div>
 
-          {/* The roll log — WHEN each roll happened and at what two prices.
+          {/* The roll log: WHEN each roll happened and at what two prices.
               Without it the P&L looks wrong: the entry price belongs to a
               contract the position no longer holds. */}
           {rl.legs.length > 0 && (
@@ -484,7 +484,7 @@ export default function RollingOiWave() {
             <div className="mt-1.5 flex justify-between border-t border-white/10 pt-1.5">
               <span className="text-slate-500">NEXT roll {rl.nextTo ? `${holdingC.code}→${rl.nextTo}` : ''} · today&rsquo;s spread</span>
               {rl.nextSpread === null ? (
-                <span className="text-slate-500">— no roll left</span>
+                <span className="text-slate-500">no roll left</span>
               ) : (
                 <span className={`font-bold ${rl.nextSpread >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                   {rl.nextSpread < 0 ? '−' : '+'}${Math.abs(rl.nextSpread).toLocaleString('en-US')}
@@ -492,13 +492,13 @@ export default function RollingOiWave() {
               )}
             </div>
             <div className="text-[9px] leading-relaxed text-slate-600">
-              floating — not executed yet, and it moves with the curve every day
+              floating, not executed yet, and it moves with the curve every day
             </div>
           </div>
 
         </div>
 
-        {/* Right column — the explanations */}
+        {/* Right column, the explanations */}
         <div className="space-y-2">
           {/* Full transparency: the leg-by-leg ledger that sums EXACTLY to
               the total, and the bridge from the read students do first. */}
@@ -549,7 +549,7 @@ export default function RollingOiWave() {
                   </div>
                   <p className="mt-1 text-[9px] leading-relaxed text-slate-600">
                     The subtraction compares the entry price of a contract you no longer hold with the price of a
-                    different one. Every roll sold one and bought the other at two DIFFERENT prices — the roll log
+                    different one. Every roll sold one and bought the other at two DIFFERENT prices, the roll log
                     above has both.
                   </p>
                 </div>
@@ -558,12 +558,12 @@ export default function RollingOiWave() {
           </div>
 
           <p className="text-[9.5px] leading-relaxed text-slate-500">
-            The roll books no cash by itself: at each one you LOCK a spread — buying the deferred CHEAP in backwardation — and it turns into P&amp;L as that contract pulls to spot. So the DONE line only moves at a roll; only the NEXT line floats. Scrub into the autumn and watch the next-roll spread turn NEGATIVE as the curve flips to contango: from then on, rolling costs the long money.
+            The roll books no cash by itself: at each one you LOCK a spread, buying the deferred CHEAP in backwardation, and it turns into P&amp;L as that contract pulls to spot. So the DONE line only moves at a roll; only the NEXT line floats. Scrub into the autumn and watch the next-roll spread turn NEGATIVE as the curve flips to contango: from then on, rolling costs the long money.
           </p>
         </div>
       </div>
 
-      {/* scrub the timeline by hand — same state the animation drives */}
+      {/* scrub the timeline by hand: same state the animation drives */}
       <div className="mt-1 flex items-center gap-3">
         <input type="range" min={0} max={TOTAL_MONTHS} step={0.05} value={now} aria-label="Timeline (months)"
           onChange={e => { setPlaying(false); setNow(parseFloat(e.target.value)) }}

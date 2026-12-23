@@ -22,7 +22,7 @@ const DOCS: DocGroup[] = [
   {
     key: 'cargo', name: 'Cargo', color: '#22d3ee',
     docs: [
-      { k: 'Bill of lading', v: 'Receipt, contract of carriage and document of title in one sheet — the trader’s key document, and the subject of its own section.', critical: true },
+      { k: 'Bill of lading', v: 'Receipt, contract of carriage and document of title in one sheet, the trader’s key document, and the subject of its own section.', critical: true },
       { k: 'Cargo manifest', v: 'What is on board, for customs and for the receiver.' },
       { k: 'Certificates of quantity and quality', v: 'Issued by the independent inspector. These drive the invoice and the spec compliance on the sale.', critical: true },
       { k: 'Certificate of origin', v: 'Often a letter-of-credit requirement, and in sanctioned trades a scrutinised one.' },
@@ -33,7 +33,7 @@ const DOCS: DocGroup[] = [
     key: 'customs', name: 'Customs', color: '#34d399',
     docs: [
       { k: 'Export declaration or permit', v: 'The authorisation to take the cargo out of the country.' },
-      { k: 'Customs release', v: 'A cargo can be fully loaded and still not sail if the export paperwork lags — a classic in sanctioned or quota trades.', critical: true },
+      { k: 'Customs release', v: 'A cargo can be fully loaded and still not sail if the export paperwork lags: a classic in sanctioned or quota trades.', critical: true },
     ],
   },
   {
@@ -47,7 +47,7 @@ const DOCS: DocGroup[] = [
   {
     key: 'protest', name: 'Protests & letters', color: '#f43f5e',
     docs: [
-      { k: 'Note of protest', v: 'Any disagreement — a quantity difference, a delay, a quality reservation — recorded AT THE TIME, not remembered later.', critical: true },
+      { k: 'Note of protest', v: 'Any disagreement (a quantity difference, a delay, a quality reservation) recorded AT THE TIME, not remembered later.', critical: true },
       { k: 'Letters of protest, both ways', v: 'The ship protests the terminal, the terminal protests the ship. Both belong in the file.' },
     ],
   },
@@ -65,7 +65,7 @@ export function LoadingDocuments() {
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Know the documents a loading will generate before the first one is drafted. The operator&apos;s rule is unforgiving:{' '}
         <strong className="text-slate-200">a document not obtained at the load port is usually unobtainable three months
-        later</strong> — and three months later is exactly when you will want it.
+        later</strong>, and three months later is exactly when you will want it.
       </p>
 
       <div className="mb-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
@@ -113,13 +113,13 @@ export function LoadingDocuments() {
 type Event = { t: string; label: string; why: string }
 
 const LOG: Event[] = [
-  { t: '04:12', label: 'NOR tendered', why: 'The single most contested timestamp in the whole port call — everything downstream is measured from it, and its validity depends on where she was, whether she was ready, and whether pratique had been granted.' },
+  { t: '04:12', label: 'NOR tendered', why: 'The single most contested timestamp in the whole port call, everything downstream is measured from it, and its validity depends on where she was, whether she was ready, and whether pratique had been granted.' },
   { t: '07:40', label: 'Pilot on board', why: 'The start of the berthing sequence. Time from here to "all fast" is a classic laytime battleground: tug shortage and a missed tide window both live in this gap.' },
   { t: '09:55', label: 'All fast', why: 'Moored per the terminal’s plan. Only now can the Ship/Shore Safety Check List be worked through.' },
-  { t: '11:30', label: 'Hoses connected', why: 'The physical connection. Note how long after "all fast" — the SSSCL and the line-up sit in between, and they take real time.' },
+  { t: '11:30', label: 'Hoses connected', why: 'The physical connection. Note how long after "all fast". The SSSCL and the line-up sit in between, and they take real time.' },
   { t: '12:05', label: 'Loading commenced', why: 'Slow rate first, while both sides verify the cargo is going where it should. The first ten minutes catch the misaligned valve.' },
   { t: '23:40', label: 'Loading completed', why: 'Topping off finished, lines drained and blown, quantities tallied before hoses come off.' },
-  { t: '01:15', label: 'Hoses off', why: 'The operation is over but the port call is not — and in many charter parties the clock is still running.' },
+  { t: '01:15', label: 'Hoses off', why: 'The operation is over but the port call is not, and in many charter parties the clock is still running.' },
   { t: '03:50', label: 'Documents on board', why: 'The bill of lading and the certificates. A ship waiting on paperwork is a ship on demurrage, and this gap is where a slow agent becomes a real number.' },
   { t: '05:20', label: 'Sailed', why: 'The port call closes. Now reconcile your log against the terminal’s and the agent’s, line by line, before anybody goes home.' },
 ]
@@ -127,7 +127,7 @@ const LOG: Event[] = [
 const CLOCKS = [
   { k: 'The port log', v: 'A timestamped statement of facts in the making. Every entry is future laytime evidence, and the ones you did not record are the ones that will be disputed.' },
   { k: 'The commercial schedule', v: 'Laycan met? Loading rate against the CP allowance? Projected sailing against the discharge-port programme and any sale-contract delivery window?' },
-  { k: 'The onward itinerary', v: 'Updated ETAs to the discharge range, fed to receivers, agents and the trading desk — because the trader may be timing a sale, a hedge roll or a re-let on that ETA.' },
+  { k: 'The onward itinerary', v: 'Updated ETAs to the discharge range, fed to receivers, agents and the trading desk, because the trader may be timing a sale, a hedge roll or a re-let on that ETA.' },
 ]
 
 export function PortLog() {
@@ -184,7 +184,7 @@ export function PortLog() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         The demurrage module&apos;s calculations are only as good as this document. A Statement of Facts that disagrees with the
-        terminal&apos;s by two hours is not a paperwork problem — at $45,000 a day it is{' '}
+        terminal&apos;s by two hours is not a paperwork problem, at $45,000 a day it is{' '}
         <strong className="text-slate-200">$3,750</strong>, and it will be argued over for months.
       </p>
     </div>

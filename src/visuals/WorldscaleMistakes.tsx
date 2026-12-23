@@ -25,7 +25,7 @@ const MISTAKES: Mistake[] = [
     setup: 'A colleague tells you the same route went at WS60 in December. The market is quoted WS60 today, in January. Same level, same money?',
     wrong: { label: 'Assume WS60 = WS60', sum: 'last done 7.60 × 0.60 × 80,000', value: 364_800 },
     right: { label: 'Use this year’s flat rate', sum: 'new flat 8.95 × 0.60 × 80,000', value: 429_600 },
-    why: 'Flat rates are republished every 1 January to reflect the year’s bunker prices, port costs and canal tolls. A WS60 done in December and a WS60 done in January are different amounts of money — and in a year when bunkers rose, materially so. Any WS level quoted without its year is incomplete.',
+    why: 'Flat rates are republished every 1 January to reflect the year’s bunker prices, port costs and canal tolls. A WS60 done in December and a WS60 done in January are different amounts of money, and in a year when bunkers rose, materially so. Any WS level quoted without its year is incomplete.',
   },
   {
     key: 'route',
@@ -33,7 +33,7 @@ const MISTAKES: Mistake[] = [
     setup: 'You have the flat rate for Bonny → Rotterdam in front of you. The cargo is actually going to Houston, also fixed at WS95.',
     wrong: { label: 'Use the flat you had open', sum: 'Rotterdam flat 7.60 × 0.95 × 80,000', value: 577_600 },
     right: { label: 'Use the flat for THIS load/discharge pair', sum: 'Houston flat 9.85 × 0.95 × 80,000', value: 748_600 },
-    why: 'Every load port / discharge port pair has its own flat rate in the book — thousands of them. The WS percentage is a market level; the flat rate carries the voyage. Pairing a percentage with the wrong flat is the commonest way a freight number comes out confidently wrong.',
+    why: 'Every load port / discharge port pair has its own flat rate in the book, thousands of them. The WS percentage is a market level; the flat rate carries the voyage. Pairing a percentage with the wrong flat is the commonest way a freight number comes out confidently wrong.',
   },
   {
     key: 'order',
@@ -41,7 +41,7 @@ const MISTAKES: Mistake[] = [
     setup: 'The fixture carries a $0.45/t variable differential (an extra load port) and a $0.30/t fixed differential (a port surcharge). Market WS95.',
     wrong: { label: 'Add both, then apply the percentage', sum: '(7.60 + 0.45 + 0.30) × 0.95 × 80,000', value: 634_600 },
     right: { label: 'Variable before, fixed after', sum: '((7.60 + 0.45) × 0.95 + 0.30) × 80,000', value: 635_800 },
-    why: 'Variable differentials go INTO the flat rate and are therefore scaled by the WS percentage. Fixed differentials are added AFTER, at face value, unscaled. Note where the error vanishes: at exactly WS100, where scaling by 100% changes nothing. Below WS100 the wrong order UNDERSTATES the fixed differential; above it, it OVERSTATES it — and the gap opens in both directions the further the market is from 100.',
+    why: 'Variable differentials go INTO the flat rate and are therefore scaled by the WS percentage. Fixed differentials are added AFTER, at face value, unscaled. Note where the error vanishes: at exactly WS100, where scaling by 100% changes nothing. Below WS100 the wrong order UNDERSTATES the fixed differential; above it, it OVERSTATES it, and the gap opens in both directions the further the market is from 100.',
   },
 ]
 
@@ -64,7 +64,7 @@ export default function WorldscaleMistakes() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Three ways a confident freight number comes out wrong</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        The arithmetic is trivial — freight = flat × WS% × tonnes. Every mistake below is about{' '}
+        The arithmetic is trivial: freight = flat × WS% × tonnes. Every mistake below is about{' '}
         <strong className="text-slate-200">which number you reached for</strong>, which is why they survive so well in practice:
         nothing about the result looks wrong.
       </p>
@@ -123,10 +123,10 @@ export default function WorldscaleMistakes() {
               At WS{ws} the wrong order is out by{' '}
               <strong className="text-amber-200">{usd(Math.abs(orderGapAt(ws)))}</strong>
               {Math.abs(ws - 100) < 1
-                ? ' — nothing at all, because scaling a fixed differential by 100% leaves it alone. This is the one market level where the mistake is free.'
+                ? ', nothing at all, because scaling a fixed differential by 100% leaves it alone. This is the one market level where the mistake is free.'
                 : ws < 100
                   ? ', understating the fixed differential. Slide past WS100 and the error changes sign.'
-                  : ', now OVERSTATING it. The error is zero at WS100 and opens in both directions from there — so it is invisible in a flat market and expensive in a moving one.'}
+                  : ', now OVERSTATING it. The error is zero at WS100 and opens in both directions from there. So it is invisible in a flat market and expensive in a moving one.'}
             </p>
           </div>
         )}
@@ -135,7 +135,7 @@ export default function WorldscaleMistakes() {
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         One habit prevents all three: when you write a freight number down, write the{' '}
         <strong className="text-slate-200">year, the load/discharge pair and the differentials</strong> beside it. A WS level on
-        its own is not a price — it is a percentage waiting for the right flat rate.
+        its own is not a price. It is a percentage waiting for the right flat rate.
       </p>
     </div>
   )

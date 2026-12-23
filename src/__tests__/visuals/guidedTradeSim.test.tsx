@@ -21,7 +21,7 @@ test('optimal path nets +$8/t (+$1,600) and grades desk-ready', () => {
 
 test('worst path loses −$123/t (−$24,600)', () => {
   const { container } = render(<GuidedTradeSim />)
-  choose(/Wait — the chart looks bullish/)
+  choose(/Wait: the chart looks bullish/)
   choose(/Float it/)
   choose(/Hold out for \+135/)
   choose(/Leg it on screen/)

@@ -58,7 +58,7 @@ describe('BackToBackGap', () => {
     fireEvent.change(screen.getByLabelText('Your charter party gives the ship'), { target: { value: '96' } })
     fireEvent.change(screen.getByLabelText('You pay the owner'), { target: { value: '40000' } })
     const text = container.textContent ?? ''
-    expect(text).toContain('Aligned — the clocks allow the same time')
+    expect(text).toContain('Aligned: the clocks allow the same time')
     expect(text).toContain('No rate leak')
   })
 })

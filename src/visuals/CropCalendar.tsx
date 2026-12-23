@@ -5,14 +5,14 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
   heading: { label: 'Heading', value: 'Coffee crop calendar' },
-  o1: { label: 'Coffee · origin 1', value: 'Brazil (arabica) — May–Sep' },
-  o2: { label: 'Coffee · origin 2', value: 'Vietnam (robusta) — Nov–Feb' },
-  o3: { label: 'Coffee · origin 3', value: 'Colombia — Oct–Jan main crop, Apr–Jun mitaca' },
-  o4: { label: 'Coffee · origin 4', value: 'Indonesia (Sumatra) — Oct–Mar' },
+  o1: { label: 'Coffee · origin 1', value: 'Brazil (arabica), May–Sep' },
+  o2: { label: 'Coffee · origin 2', value: 'Vietnam (robusta), Nov–Feb' },
+  o3: { label: 'Coffee · origin 3', value: 'Colombia: Oct–Jan main crop, Apr–Jun mitaca' },
+  o4: { label: 'Coffee · origin 4', value: 'Indonesia (Sumatra), Oct–Mar' },
   caption: {
     label: 'Coffee · caption',
     multiline: true,
-    value: 'Somewhere, it is always harvest: supply pressure rotates through the year, which is why softs curves carry crop-year structure (remember wheat’s September break) and why differentials have seasons. And note the needle: on the course’s trading date, Vietnam’s harvest is just beginning — exactly the backdrop of the Y1 Nov round in the live-market exercise.',
+    value: 'Somewhere, it is always harvest: supply pressure rotates through the year, which is why softs curves carry crop-year structure (remember wheat’s September break) and why differentials have seasons. And note the needle: on the course’s trading date, Vietnam’s harvest is just beginning: exactly the backdrop of the Y1 Nov round in the live-market exercise.',
   },
 })
 
@@ -89,92 +89,92 @@ const CROPS: Crop[] = [
       {
         key: 'arabica', name: 'Arabica',
         rings: [
-          { label: 'Brazil (Minas, Sul de Minas) — May–Sep', arcs: [{ start: 4, end: 8 }] },
-          { label: 'Colombia — Oct–Jan main crop, Apr–Jun mitaca', arcs: [{ start: 9, end: 0 }, { start: 3, end: 5, thin: true }] },
-          { label: 'Ethiopia — Oct–Jan', arcs: [{ start: 9, end: 0 }] },
-          { label: 'Honduras & Central America — Nov–Mar', arcs: [{ start: 10, end: 2 }] },
-          { label: 'Peru — Apr–Sep', arcs: [{ start: 3, end: 8 }] },
+          { label: 'Brazil (Minas, Sul de Minas), May–Sep', arcs: [{ start: 4, end: 8 }] },
+          { label: 'Colombia, Oct–Jan main crop, Apr–Jun mitaca', arcs: [{ start: 9, end: 0 }, { start: 3, end: 5, thin: true }] },
+          { label: 'Ethiopia, Oct–Jan', arcs: [{ start: 9, end: 0 }] },
+          { label: 'Honduras & Central America, Nov–Mar', arcs: [{ start: 10, end: 2 }] },
+          { label: 'Peru, Apr–Sep', arcs: [{ start: 3, end: 8 }] },
         ],
         caption: 'Arabica is the high-altitude, mostly hand-picked crop, and its calendar is dominated by one origin: Brazil’s May–September window alone is around a third of world arabica. Colombia runs two crops (the main one from October, the smaller mitaca from April), Ethiopia and Central America harvest through the northern winter, and Peru fills the middle of the year. That shape is why the ICE New York board carries a different seasonality from London’s.',
       },
       {
         key: 'robusta', name: 'Robusta',
         rings: [
-          { label: 'Vietnam (Dak Lak, Central Highlands) — Nov–Feb', arcs: [{ start: 10, end: 1 }] },
-          { label: 'Indonesia (Lampung, South Sumatra) — Apr–Sep', arcs: [{ start: 3, end: 8 }] },
-          { label: 'Brazil conilon (Espírito Santo, Bahia) — Apr–Jul', arcs: [{ start: 3, end: 6 }] },
-          { label: 'India (Karnataka, Kerala) — Jan–Mar', arcs: [{ start: 0, end: 2 }] },
-          { label: 'Uganda — Nov–Feb main crop, May–Jul fly crop', arcs: [{ start: 10, end: 1 }, { start: 4, end: 6, thin: true }] },
+          { label: 'Vietnam (Dak Lak, Central Highlands), Nov–Feb', arcs: [{ start: 10, end: 1 }] },
+          { label: 'Indonesia (Lampung, South Sumatra), Apr–Sep', arcs: [{ start: 3, end: 8 }] },
+          { label: 'Brazil conilon (Espírito Santo, Bahia), Apr–Jul', arcs: [{ start: 3, end: 6 }] },
+          { label: 'India (Karnataka, Kerala), Jan–Mar', arcs: [{ start: 0, end: 2 }] },
+          { label: 'Uganda, Nov–Feb main crop, May–Jul fly crop', arcs: [{ start: 10, end: 1 }, { start: 4, end: 6, thin: true }] },
         ],
-        caption: 'Robusta’s year has two halves. Vietnam’s November–February harvest is the single biggest supply event in the whole coffee calendar — roughly a third of all the coffee on earth moves in those four months — and it is what sets the London differential. Then the April origins take over: Brazilian conilon and Indonesian Lampung through the middle of the year, with India in the northern winter and Uganda running two crops. Note where the needle sits: on the course’s trading date Vietnam is just starting to pick.',
+        caption: 'Robusta’s year has two halves. Vietnam’s November–February harvest is the single biggest supply event in the whole coffee calendar, roughly a third of all the coffee on earth moves in those four months, and it is what sets the London differential. Then the April origins take over: Brazilian conilon and Indonesian Lampung through the middle of the year, with India in the northern winter and Uganda running two crops. Note where the needle sits: on the course’s trading date Vietnam is just starting to pick.',
       },
     ],
   },
   {
     key: 'corn', name: 'Corn',
     rings: [
-      { label: 'US Corn Belt — Sep–Nov', arcs: [{ start: 8, end: 10 }] },
-      { label: 'Brazil safrinha (2nd crop) — Jun–Sep', arcs: [{ start: 5, end: 8 }] },
-      { label: 'Argentina — Mar–Jun', arcs: [{ start: 2, end: 5 }] },
-      { label: 'Ukraine — Sep–Nov', arcs: [{ start: 8, end: 10 }] },
+      { label: 'US Corn Belt, Sep–Nov', arcs: [{ start: 8, end: 10 }] },
+      { label: 'Brazil safrinha (2nd crop), Jun–Sep', arcs: [{ start: 5, end: 8 }] },
+      { label: 'Argentina, Mar–Jun', arcs: [{ start: 2, end: 5 }] },
+      { label: 'Ukraine, Sep–Nov', arcs: [{ start: 8, end: 10 }] },
     ],
-    caption: 'The world’s biggest crop harvests twice: the northern autumn (US, Ukraine) and the South American winter — Brazil’s safrinha, planted AFTER the soybean harvest on the same fields, now swings the export market. When the US market wants to rally, it must do it before September; when it breaks, it is usually a safrinha surprise.',
+    caption: 'The world’s biggest crop harvests twice: the northern autumn (US, Ukraine) and the South American winter: Brazil’s safrinha, planted AFTER the soybean harvest on the same fields, now swings the export market. When the US market wants to rally, it must do it before September; when it breaks, it is usually a safrinha surprise.',
   },
   {
     key: 'wheat', name: 'Wheat',
     rings: [
-      { label: 'US winter wheat (HRW/SRW) — May–Jul', arcs: [{ start: 4, end: 6 }] },
-      { label: 'EU & Black Sea — Jul–Aug', arcs: [{ start: 6, end: 7 }] },
-      { label: 'US & Canada spring wheat — Aug–Sep', arcs: [{ start: 7, end: 8 }] },
-      { label: 'Australia & Argentina — Nov–Jan', arcs: [{ start: 10, end: 0 }] },
+      { label: 'US winter wheat (HRW/SRW), May–Jul', arcs: [{ start: 4, end: 6 }] },
+      { label: 'EU & Black Sea, Jul–Aug', arcs: [{ start: 6, end: 7 }] },
+      { label: 'US & Canada spring wheat, Aug–Sep', arcs: [{ start: 7, end: 8 }] },
+      { label: 'Australia & Argentina, Nov–Jan', arcs: [{ start: 10, end: 0 }] },
     ],
-    caption: 'Wheat is harvested somewhere in EVERY quarter — winter wheats in early northern summer, spring wheats behind them, then the southern hemisphere from November. The July–September supply wave is why the Chicago curve so often carries its post-harvest break — the September structure the market-structure topic mentioned.',
+    caption: 'Wheat is harvested somewhere in EVERY quarter: winter wheats in early northern summer, spring wheats behind them, then the southern hemisphere from November. The July–September supply wave is why the Chicago curve so often carries its post-harvest break: the September structure the market-structure topic mentioned.',
   },
   {
     key: 'soy', name: 'Soy',
     rings: [
-      { label: 'United States — Sep–Nov', arcs: [{ start: 8, end: 10 }] },
-      { label: 'Brazil — Jan–Apr', arcs: [{ start: 0, end: 3 }] },
-      { label: 'Argentina — Mar–Jun', arcs: [{ start: 2, end: 5 }] },
+      { label: 'United States, Sep–Nov', arcs: [{ start: 8, end: 10 }] },
+      { label: 'Brazil, Jan–Apr', arcs: [{ start: 0, end: 3 }] },
+      { label: 'Argentina, Mar–Jun', arcs: [{ start: 2, end: 5 }] },
     ],
-    caption: 'Two hemispheres, two harvests, six months apart: the US crop lands in autumn, Brazil answers in January–April with Argentina behind it. The market flips its attention (and its weather premium) between hemispheres twice a year — and the Brazilian harvest sets up the safrinha corn planted right behind it.',
+    caption: 'Two hemispheres, two harvests, six months apart: the US crop lands in autumn, Brazil answers in January–April with Argentina behind it. The market flips its attention (and its weather premium) between hemispheres twice a year, and the Brazilian harvest sets up the safrinha corn planted right behind it.',
   },
   {
     key: 'sugar', name: 'Sugar',
     rings: [
-      { label: 'Brazil Centre-South crush — Apr–Nov', arcs: [{ start: 3, end: 10 }] },
-      { label: 'India — Nov–Apr', arcs: [{ start: 10, end: 3 }] },
-      { label: 'Thailand — Dec–Apr', arcs: [{ start: 11, end: 3 }] },
-      { label: 'EU beet campaign — Sep–Jan', arcs: [{ start: 8, end: 0 }] },
+      { label: 'Brazil Centre-South crush, Apr–Nov', arcs: [{ start: 3, end: 10 }] },
+      { label: 'India, Nov–Apr', arcs: [{ start: 10, end: 3 }] },
+      { label: 'Thailand, Dec–Apr', arcs: [{ start: 11, end: 3 }] },
+      { label: 'EU beet campaign, Sep–Jan', arcs: [{ start: 8, end: 0 }] },
     ],
     caption: 'Sugar is a cane CRUSH more than a harvest: Brazil’s Centre-South runs April to November, then Asia takes over through the northern winter, with the EU beet campaign overlapping. The inter-crop gap (Brazil’s December–March) is when the market is most sensitive to a monsoon or an ethanol-parity surprise.',
   },
   {
     key: 'cocoa', name: 'Cocoa',
     rings: [
-      { label: 'Côte d’Ivoire & Ghana main crop — Oct–Mar', arcs: [{ start: 9, end: 2 }] },
-      { label: 'West Africa mid-crop — May–Aug', arcs: [{ start: 4, end: 7 }] },
-      { label: 'Ecuador — Mar–Jun', arcs: [{ start: 2, end: 5 }] },
-      { label: 'Indonesia — May–Jul', arcs: [{ start: 4, end: 6 }] },
+      { label: 'Côte d’Ivoire & Ghana main crop, Oct–Mar', arcs: [{ start: 9, end: 2 }] },
+      { label: 'West Africa mid-crop, May–Aug', arcs: [{ start: 4, end: 7 }] },
+      { label: 'Ecuador, Mar–Jun', arcs: [{ start: 2, end: 5 }] },
+      { label: 'Indonesia, May–Jul', arcs: [{ start: 4, end: 6 }] },
     ],
     caption: 'Two-thirds of the world’s cocoa comes from two neighbouring countries, so the calendar is really West Africa’s: the main crop from October, the smaller mid-crop from May. That concentration is why one bad Harmattan season (2023–24) could triple the price of the entire world market.',
   },
   {
     key: 'cotton', name: 'Cotton',
     rings: [
-      { label: 'United States — Sep–Dec', arcs: [{ start: 8, end: 11 }] },
-      { label: 'India — Oct–Jan', arcs: [{ start: 9, end: 0 }] },
-      { label: 'Brazil — Jun–Aug', arcs: [{ start: 5, end: 7 }] },
-      { label: 'Australia — Mar–May', arcs: [{ start: 2, end: 4 }] },
+      { label: 'United States, Sep–Dec', arcs: [{ start: 8, end: 11 }] },
+      { label: 'India, Oct–Jan', arcs: [{ start: 9, end: 0 }] },
+      { label: 'Brazil, Jun–Aug', arcs: [{ start: 5, end: 7 }] },
+      { label: 'Australia, Mar–May', arcs: [{ start: 2, end: 4 }] },
     ],
-    caption: 'The northern pickers (US, India) work the autumn; Brazil — grown as a second crop behind soybeans, like safrinha corn — fills the mid-year; Australia the southern autumn. Cotton’s ICE contract is US-delivery only, so the US window carries the futures even when Brazil now exports more.',
+    caption: 'The northern pickers (US, India) work the autumn; Brazil (grown as a second crop behind soybeans, like safrinha corn) fills the mid-year; Australia the southern autumn. Cotton’s ICE contract is US-delivery only, so the US window carries the futures even when Brazil now exports more.',
   },
   {
     key: 'oj', name: 'Orange juice',
     rings: [
-      { label: 'Brazil (São Paulo) crush — Jul–Dec', arcs: [{ start: 6, end: 11 }] },
-      { label: 'Florida early & mid-season — Nov–Mar', arcs: [{ start: 10, end: 2 }] },
-      { label: 'Florida Valencia — Mar–Jun', arcs: [{ start: 2, end: 5, thin: true }] },
+      { label: 'Brazil (São Paulo) crush, Jul–Dec', arcs: [{ start: 6, end: 11 }] },
+      { label: 'Florida early & mid-season, Nov–Mar', arcs: [{ start: 10, end: 2 }] },
+      { label: 'Florida Valencia, Mar–Jun', arcs: [{ start: 2, end: 5, thin: true }] },
     ],
     caption: 'Brazil crushes ~three-quarters of the world’s juice from July; Florida’s season answers through the northern winter into the Valencia spring. The FCOJ contract’s famous January frost spikes live exactly where the needle points: the Florida crop is on the tree, and one cold night can reprice the whole board.',
   },
@@ -286,7 +286,7 @@ export default function CropCalendar() {
             )
           })}
 
-          {/* "today" needle — the course's trading date, 12 November */}
+          {/* "today" needle: the course's trading date, 12 November */}
           {(() => {
             const angle = 10 * 30 + 12; // ~12 Nov
             const [nx0, ny0] = pt(50, angle)

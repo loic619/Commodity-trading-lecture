@@ -12,9 +12,9 @@ describe('a session never reveals the others', () => {
   test('the tab bar shows only what this device has opened', () => {
     const { container } = render(<ModuleTabs activeSlug="cherry" visible={['cherry', 'atlas']} />)
     const text = container.textContent ?? ''
-    expect(text).toContain(modules[0].title)   // cherry — opened
-    expect(text).toContain(modules[2].title)   // atlas  — opened
-    expect(text).not.toContain(modules[1].title) // basis — not opened, invisible
+    expect(text).toContain(modules[0].title)   // cherry, opened
+    expect(text).toContain(modules[2].title)   // atlas , opened
+    expect(text).not.toContain(modules[1].title) // basis, not opened, invisible
     expect(text).not.toContain(modules[4].title)
   })
 

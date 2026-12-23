@@ -8,11 +8,11 @@ export const textDef = defineVisualText({
   nodeFutures: { label: 'Node · bottom-left', value: 'Futures (ICE Brent)' },
   nodeForward: { label: 'Node · bottom-right', value: 'BFOE Forward' },
   dflName: { label: 'Left instrument · name', value: 'DFL' },
-  dflDesc: { label: 'Left instrument · description', multiline: true, value: 'Dated-to-Front-Line — a swap linking the futures contract to Dated Brent. Locks the value of Dated relative to futures before the oil trades.' },
+  dflDesc: { label: 'Left instrument · description', multiline: true, value: 'Dated-to-Front-Line: a swap linking the futures contract to Dated Brent. Locks the value of Dated relative to futures before the oil trades.' },
   cfdName: { label: 'Right instrument · name', value: 'CFD' },
-  cfdDesc: { label: 'Right instrument · description', multiline: true, value: 'Contract for Difference — a swap linking the BFOE forward to Dated Brent. Captures and trades the time / supply-demand value between forward and dated.' },
+  cfdDesc: { label: 'Right instrument · description', multiline: true, value: 'Contract for Difference: a swap linking the BFOE forward to Dated Brent. Captures and trades the time / supply-demand value between forward and dated.' },
   efpName: { label: 'Bottom instrument · name', value: 'EFP' },
-  efpDesc: { label: 'Bottom instrument · description', multiline: true, value: 'Exchange of Futures for Physical — converts a futures position into a forward (BFOE) cargo. The Brent forward is "always EFP" these days.' },
+  efpDesc: { label: 'Bottom instrument · description', multiline: true, value: 'Exchange of Futures for Physical: converts a futures position into a forward (BFOE) cargo. The Brent forward is "always EFP" these days.' },
   caption: { label: 'Caption', multiline: true, value: 'Every leg of the Brent complex trades as a spread. Traders move between futures, forward and dated physical using these three instruments.' },
 })
 

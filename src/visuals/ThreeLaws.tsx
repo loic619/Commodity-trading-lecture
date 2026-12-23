@@ -8,7 +8,7 @@ export const textDef = defineVisualText({
   law1Body: { label: 'Law 1 · body', multiline: true, value: 'No stealing, no pillaging, no extortion. Your gain must be clean and actively contribute to the life of men. Building your fortune on the ruin or predatory usury of others is forbidden.' },
   law2Label: { label: 'Law 2 · number', value: '02' },
   law2Title: { label: 'Law 2 · title', value: 'The Papal Audit' },
-  law2Body: { label: 'Law 2 · body', multiline: true, value: 'At the end of each century, you present yourself before the Pope to have your accounts audited. You must prove that your growth was regular, stable — and that your fortune does not rest on speculative bubbles or ephemeral strokes of luck.' },
+  law2Body: { label: 'Law 2 · body', multiline: true, value: 'At the end of each century, you present yourself before the Pope to have your accounts audited. You must prove that your growth was regular, stable. And that your fortune does not rest on speculative bubbles or ephemeral strokes of luck.' },
   law3Label: { label: 'Law 3 · number', value: '03' },
   law3Title: { label: 'Law 3 · title', value: 'The Anonymity of the Servant' },
   law3Body: { label: 'Law 3 · body', multiline: true, value: 'You must operate in the shadows through the ages. No political power, no taxes, no marriage for money, no inheritances. Your only weapon is the starting quadrans.' },

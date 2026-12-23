@@ -54,12 +54,12 @@ export default function StocksAndSpare() {
   const days = stocks / demand
 
   const read = posPct < 20
-    ? { label: 'Bottom of the range — tight', color: '#f43f5e', note: 'Stocks this low leave no buffer for a disruption, and the curve usually backwardates to bid the last barrels out of storage. Bullish.' }
+    ? { label: 'Bottom of the range, tight', color: '#f43f5e', note: 'Stocks this low leave no buffer for a disruption, and the curve usually backwardates to bid the last barrels out of storage. Bullish.' }
     : posPct < 45
-      ? { label: 'Below the five-year average', color: '#f59e0b', note: 'A modestly tight market. The direction of travel matters more than the level here — three consecutive draws say more than any single week.' }
+      ? { label: 'Below the five-year average', color: '#f59e0b', note: 'A modestly tight market. The direction of travel matters more than the level here: three consecutive draws say more than any single week.' }
       : posPct < 75
-        ? { label: 'Mid-range — balanced', color: '#94a3b8', note: 'Nothing to trade on the stock number alone. Look at the balance, the curve and spare capacity instead.' }
-        : { label: 'Top of the range — surplus', color: '#34d399', note: 'A visible overhang. Contango is likely, storage economics start to work, and rallies tend to be sold. Bearish.' }
+        ? { label: 'Mid-range: balanced', color: '#94a3b8', note: 'Nothing to trade on the stock number alone. Look at the balance, the curve and spare capacity instead.' }
+        : { label: 'Top of the range: surplus', color: '#34d399', note: 'A visible overhang. Contango is likely, storage economics start to work, and rallies tend to be sold. Bearish.' }
 
   // Balance → implied monthly build or draw.
   const impliedMonthly = balance * 30.4
@@ -67,7 +67,7 @@ export default function StocksAndSpare() {
     ? { label: 'Stock build → bearish bias', color: '#34d399' }
     : balance < -0.05
       ? { label: 'Stock draw → bullish bias', color: '#f43f5e' }
-      : { label: 'Balanced — no implied bias', color: '#94a3b8' }
+      : { label: 'Balanced: no implied bias', color: '#94a3b8' }
 
   const bandPath =
     BAND.map((x, i) => `${i ? 'L' : 'M'} ${sx(i).toFixed(1)} ${sy(x.hi).toFixed(1)}`).join(' ') +
@@ -81,7 +81,7 @@ export default function StocksAndSpare() {
       <div className="eyebrow mb-1 text-brand-cyan">Two gauges: inventories against the range, and spare capacity</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         The commonest beginner error in oil is reading a stock number in absolutes. Nobody trades{' '}
-        <em>&ldquo;2,745 million barrels&rdquo;</em> — they trade <strong className="text-slate-200">where that sits in the
+        <em>&ldquo;2,745 million barrels&rdquo;</em>. They trade <strong className="text-slate-200">where that sits in the
         five-year seasonal range</strong>. Drag the level and watch the verdict change without the number changing much at all.
       </p>
 
@@ -166,7 +166,7 @@ export default function StocksAndSpare() {
               className="mt-2 h-1.5 w-full cursor-pointer accent-brand-blue" />
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
               The same pile of barrels is a different cushion depending on how fast the world burns it. Days of cover is the honest
-              version of the stock number — and it is why a demand recovery can tighten the market without a single barrel leaving
+              version of the stock number. And it is why a demand recovery can tighten the market without a single barrel leaving
               storage.
             </p>
           </div>

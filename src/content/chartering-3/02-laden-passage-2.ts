@@ -2,14 +2,14 @@ import type { Topic } from '@/types/content'
 
 const topic: Topic = {
   id: '02-laden-passage-2',
-  title: 'Laden passage operations II — limits, risks & the paper afloat',
+  title: 'Laden passage operations II: limits, risks & the paper afloat',
   type: 'lecture',
   estimatedMinutes: 40,
   sections: [
     {
       id: 'charts-limits',
       title: 'Pilot charts, IWL/INL & SECAs',
-      body: `Route planning has a regulatory and statistical layer on top of the map:\n\n- **Pilot charts**: the classical monthly atlases of prevailing winds, currents, wave heights, ice and cyclone tracks per ocean. They are climatology, not forecast: the reason a winter North Atlantic estimate carries a bigger weather margin than a summer one, and the starting point of every routing decision.\n- **IWL / INL**: Institute Warranty Limits (now formally **International Navigating Limits**): the geographical/seasonal boundaries inside which the ship's hull insurance holds without question. Winter North Atlantic zones, ice areas, war zones — trading OUTSIDE the limits needs insurers' prior agreement and an additional premium, and the CP decides who pays it. A charterer ordering the ship beyond INL without cover is buying an uninsured casualty.\n- **SECAs**: sulphur emission control areas (North Sea/Baltic, North America, US Caribbean, Mediterranean): inside them the ship must burn 0.10% sulphur fuel vs the global 0.50% cap. Operationally a fuel-changeover plan and tank segregation; commercially a two-fuel cost calculation the voyage estimate must carry, an estimate priced on VLSFO for a voyage ending deep inside a SECA is simply wrong.`,
+      body: `Route planning has a regulatory and statistical layer on top of the map:\n\n- **Pilot charts**: the classical monthly atlases of prevailing winds, currents, wave heights, ice and cyclone tracks per ocean. They are climatology, not forecast: the reason a winter North Atlantic estimate carries a bigger weather margin than a summer one, and the starting point of every routing decision.\n- **IWL / INL**: Institute Warranty Limits (now formally **International Navigating Limits**): the geographical/seasonal boundaries inside which the ship's hull insurance holds without question. Winter North Atlantic zones, ice areas, war zones, trading OUTSIDE the limits needs insurers' prior agreement and an additional premium, and the CP decides who pays it. A charterer ordering the ship beyond INL without cover is buying an uninsured casualty.\n- **SECAs**: sulphur emission control areas (North Sea/Baltic, North America, US Caribbean, Mediterranean): inside them the ship must burn 0.10% sulphur fuel vs the global 0.50% cap. Operationally a fuel-changeover plan and tank segregation; commercially a two-fuel cost calculation the voyage estimate must carry, an estimate priced on VLSFO for a voyage ending deep inside a SECA is simply wrong.`,
     },
     {
       id: 'rivers-detention',

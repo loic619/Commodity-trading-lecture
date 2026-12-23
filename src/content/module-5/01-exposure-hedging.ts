@@ -8,13 +8,13 @@ const topic: Topic = {
   sections: [
     {
       id: 'exposure-vocab',
-      title: 'Long & short — loosely used',
-      body: `Before you can hedge, you have to know what kind of position you actually hold. The words traders use are slippery. "long" and "short" get applied to physical, structural and price positions interchangeably:\n\n- *"Europe is **short** distillate"*, a structural/regional supply statement\n- *"Refiners are **long** the margin"* — a spread position\n- *"He is **long** a term contract of Bonny Light"*, a physical commitment\n- *"She is **short** jet fuel into the Thames"*: an obligation to deliver she hasn't covered\n\nSame two words, four different meanings. Context tells you which one matters, and only one of them can be hedged.\n\nClick through the four below and check the tag on each. The habit worth building is to ask, every time someone says they are long or short: long of what, over what period, priced how? If you cannot answer all three, there is nothing to hedge yet.`,
+      title: 'Long & short: loosely used',
+      body: `Before you can hedge, you have to know what kind of position you actually hold. The words traders use are slippery. "long" and "short" get applied to physical, structural and price positions interchangeably:\n\n- *"Europe is **short** distillate"*, a structural/regional supply statement\n- *"Refiners are **long** the margin"*. A spread position\n- *"He is **long** a term contract of Bonny Light"*, a physical commitment\n- *"She is **short** jet fuel into the Thames"*: an obligation to deliver she hasn't covered\n\nSame two words, four different meanings. Context tells you which one matters, and only one of them can be hedged.\n\nClick through the four below and check the tag on each. The habit worth building is to ask, every time someone says they are long or short: long of what, over what period, priced how? If you cannot answer all three, there is nothing to hedge yet.`,
       visual: 'long-short-senses',
     },
     {
       id: 'price-risk-pnl',
-      title: 'Long, short, neutral — for price risk',
+      title: 'Long, short, neutral: for price risk',
       body: `Strip away the jargon and, **for price-risk management**, the three positions are simple:\n\n- **Long**: you make money if the price rises tomorrow, lose if it falls.\n- **Short**: you lose if the price rises tomorrow, make money if it falls.\n- **Neutral**: a move in the market tomorrow does **not** change your P&L.\n\nThe whole point of a hedge is to move you from long *or* short toward neutral on the risk you don't want.`,
       visual: 'exposure-ladder',
     },
@@ -27,7 +27,7 @@ const topic: Topic = {
     {
       id: 'hedging-defined',
       title: 'What hedging actually is',
-      body: `The textbook definition:\n\n> "The taking of a position on a **derivative** market which is **equal and opposite** to a physical position, to protect against adverse price movement."\n\nAnd the part beginners forget:\n\n> "A position is **put on** to protect and **taken off** as the risk disappears. Hedging requires that we understand **when price risk begins and when it ends**."\n\nA hedge is not "buy futures and forget." It is switched **on** the moment you take price risk, and switched **off** the moment that risk is gone. Knowing those two moments is most of the skill.\n\nStep through one real cargo below and watch the two tracks. A correct hedge makes them identical — anywhere the hedge bar is on and the risk bar is off, you are not hedging, you are trading. Both ends of that timeline are mistakes a desk actually makes, and neither one looks like a mistake at the time.`,
+      body: `The textbook definition:\n\n> "The taking of a position on a **derivative** market which is **equal and opposite** to a physical position, to protect against adverse price movement."\n\nAnd the part beginners forget:\n\n> "A position is **put on** to protect and **taken off** as the risk disappears. Hedging requires that we understand **when price risk begins and when it ends**."\n\nA hedge is not "buy futures and forget." It is switched **on** the moment you take price risk, and switched **off** the moment that risk is gone. Knowing those two moments is most of the skill.\n\nStep through one real cargo below and watch the two tracks. A correct hedge makes them identical, anywhere the hedge bar is on and the risk bar is off, you are not hedging, you are trading. Both ends of that timeline are mistakes a desk actually makes, and neither one looks like a mistake at the time.`,
       visual: 'hedge-lifecycle',
     },
   ],

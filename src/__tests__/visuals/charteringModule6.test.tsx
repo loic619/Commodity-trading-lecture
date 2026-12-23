@@ -158,7 +158,7 @@ describe('CharteringTiming', () => {
     expect(container.textContent).toContain('Short cargo against a committed ship')
 
     fireEvent.click(screen.getByRole('button', { name: /lift together/ }))
-    expect(container.textContent).toContain('Neither — until you choose to be exposed')
+    expect(container.textContent).toContain('Neither: until you choose to be exposed')
   })
 
   test('only the parallel path ends with both legs committed at once', () => {
@@ -199,15 +199,15 @@ describe('OfferCounterLadder', () => {
 describe('SubjectsLifting', () => {
   test('the fixture is clean only when every subject has lifted', () => {
     const { container } = render(<SubjectsLifting />)
-    expect(container.textContent).toContain('On subs — 3 outstanding')
+    expect(container.textContent).toContain('On subs: 3 outstanding')
 
     fireEvent.click(screen.getByLabelText(/management approval: outstanding/))
-    expect(container.textContent).toContain('On subs — 2 outstanding')
+    expect(container.textContent).toContain('On subs: 2 outstanding')
 
     fireEvent.click(screen.getByLabelText(/receivers’ approval: outstanding/))
     fireEvent.click(screen.getByLabelText(/Stem confirmation: outstanding/))
     const text = container.textContent ?? ''
-    expect(text).toContain('Clean — fully binding')
+    expect(text).toContain('Clean, fully binding')
     expect(text).toContain('pre-loading clock starts immediately')
   })
 
@@ -215,7 +215,7 @@ describe('SubjectsLifting', () => {
     const { container } = render(<SubjectsLifting />)
     fireEvent.click(screen.getByRole('button', { name: /cheaper ship appeared/ }))
     const text = container.textContent ?? ''
-    expect(text).toContain('Failed subs — no fixture')
+    expect(text).toContain('Failed subs, no fixture')
     expect(text).toContain('commercially lethal')
   })
 })

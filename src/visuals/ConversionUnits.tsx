@@ -16,7 +16,7 @@ const VERBS: { key: Verb; label: string; color: string; gist: string }[] = [
   { key: 'convert', label: 'Convert', color: '#f43f5e', gist: 'Break big molecules into small ones. This is where the money is.' },
   { key: 'modify', label: 'Modify', color: '#a78bfa', gist: 'Rearrange molecules to raise octane without changing their size.' },
   { key: 'combine', label: 'Combine', color: '#f59e0b', gist: 'Build bigger molecules out of light gases that would otherwise be flared or sold cheap.' },
-  { key: 'blend', label: 'Blend', color: '#22d3ee', gist: 'Mix the components to hit an exact specification — the last step, and the one that actually makes the product.' },
+  { key: 'blend', label: 'Blend', color: '#22d3ee', gist: 'Mix the components to hit an exact specification, the last step, and the one that actually makes the product.' },
 ]
 
 type Unit = {
@@ -32,10 +32,10 @@ type Unit = {
 const UNITS: Unit[] = [
   {
     name: 'Hydrotreater / desulphuriser', short: 'HDS', verb: 'treat',
-    feed: 'Any sulphur-bearing cut — naphtha, kero, gas oil',
+    feed: 'Any sulphur-bearing cut, naphtha, kero, gas oil',
     out: 'The same cut, on specification',
     how: 'Hydrogen over a catalyst strips sulphur out as hydrogen sulphide, which is then recovered as elemental sulphur.',
-    why: 'Not optional. Sulphur corrodes engines, poisons catalysts and is capped by law — road diesel in Europe is limited to 10 ppm. A refinery without hydrotreating cannot sell into a modern market, and cannot run sour crude at all.',
+    why: 'Not optional. Sulphur corrodes engines, poisons catalysts and is capped by law, road diesel in Europe is limited to 10 ppm. A refinery without hydrotreating cannot sell into a modern market, and cannot run sour crude at all.',
   },
   {
     name: 'Fluid Catalytic Cracker', short: 'FCC', verb: 'convert',
@@ -47,20 +47,20 @@ const UNITS: Unit[] = [
   {
     name: 'Hydrocracker', short: 'HCU', verb: 'convert',
     feed: 'Heavy gas oil and residue',
-    out: 'Mostly middle distillates — diesel and jet',
+    out: 'Mostly middle distillates, diesel and jet',
     how: 'Cracking under high hydrogen pressure, so the fragments are saturated as they form rather than left unstable.',
-    why: 'The diesel-maker, and the reason European refineries look different from American ones. Expensive — hydrogen is costly — but it produces clean middle distillate directly, with the sulphur already removed.',
+    why: 'The diesel-maker, and the reason European refineries look different from American ones. Expensive, hydrogen is costly, but it produces clean middle distillate directly, with the sulphur already removed.',
   },
   {
     name: 'Visbreaker', short: 'VBU', verb: 'convert',
     feed: 'Vacuum residue',
     out: 'A thinner residue, some gas oil and gas',
-    how: 'Mild thermal cracking. No catalyst at all — just heat and time.',
+    how: 'Mild thermal cracking. No catalyst at all, just heat and time.',
     why: 'The cheap option. It does not convert residue into light product so much as make it pourable enough to sell as fuel oil with less cutter stock. A refinery buys a visbreaker when it cannot justify a coker.',
   },
   {
     name: 'Coker', short: 'DCU', verb: 'convert',
-    feed: 'Vacuum residue — the bottom of the barrel',
+    feed: 'Vacuum residue: the bottom of the barrel',
     out: 'Light products, plus solid petroleum coke',
     how: 'Severe thermal cracking taken to completion: everything that can be driven off is, and what is left is carbon.',
     why: 'The deepest conversion there is. A coker destroys the residue entirely, which is what lets a refinery run the cheapest, heaviest, sourest crude on the market and still produce a light slate. It is also what makes Arab Light worth running.',
@@ -70,7 +70,7 @@ const UNITS: Unit[] = [
     feed: 'Heavy naphtha',
     out: 'High-octane reformate, and hydrogen',
     how: 'Catalyst rearranges paraffins into aromatics and naphthenes. The molecules stay the same size; their shape changes.',
-    why: 'Straight-run naphtha has nowhere near the octane a modern engine needs. The reformer fixes that — and as a by-product it makes the hydrogen the hydrotreaters and hydrocracker consume.',
+    why: 'Straight-run naphtha has nowhere near the octane a modern engine needs. The reformer fixes that, and as a by-product it makes the hydrogen the hydrotreaters and hydrocracker consume.',
   },
   {
     name: 'Isomerisation', short: 'ISOM', verb: 'modify',
@@ -82,7 +82,7 @@ const UNITS: Unit[] = [
   {
     name: 'Alkylation', short: 'ALKY', verb: 'combine',
     feed: 'Light olefins and isobutane from the FCC',
-    out: 'Alkylate — high-octane, low-vapour-pressure gasoline blendstock',
+    out: 'Alkylate, high-octane, low-vapour-pressure gasoline blendstock',
     how: 'An acid catalyst joins small molecules into larger branched ones.',
     why: 'The premium blendstock. Alkylate raises octane without raising volatility or aromatics, which is exactly what tightening gasoline specifications demand.',
   },
@@ -91,7 +91,7 @@ const UNITS: Unit[] = [
     feed: 'Every component stream in the refinery',
     out: 'The finished products, on specification and not a point better',
     how: 'Components are mixed to hit octane, sulphur, vapour pressure, cloud point, density and a dozen other properties at once.',
-    why: 'Giveaway is the enemy. Every property better than specification is value handed to the customer for free, so blending to exactly the spec — and no further — is where a refinery quietly makes or loses its last dollar a barrel.',
+    why: 'Giveaway is the enemy. Every property better than specification is value handed to the customer for free, so blending to exactly the spec, and no further, is where a refinery quietly makes or loses its last dollar a barrel.',
   },
 ]
 
@@ -102,9 +102,9 @@ export default function ConversionUnits() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The conversion kit — what each unit does to the barrel</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The conversion kit, what each unit does to the barrel</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        Straight-run cuts are rarely the final product. Everything that happens next is one of five verbs — and the deeper the
+        Straight-run cuts are rarely the final product. Everything that happens next is one of five verbs, and the deeper the
         conversion kit, the <strong className="text-slate-200">cheaper and heavier</strong> the crude a refinery can afford to run.
       </p>
 
@@ -163,7 +163,7 @@ export default function ConversionUnits() {
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Read the three cracking units together — <strong className="text-slate-200">visbreaker, hydrocracker, coker</strong> — and
+        Read the three cracking units together: <strong className="text-slate-200">visbreaker, hydrocracker, coker</strong>, and
         you have the whole economics of refinery investment. Each one costs more than the last and each one lets you buy a cheaper
         barrel. A refiner is not buying equipment; it is buying access to a wider slice of the crude market.
       </p>

@@ -14,7 +14,7 @@ export const textDef = defineVisualText({
   who3: { label: 'Chip 3', value: 'Trade houses' },
   who4: { label: 'Chip 4', value: 'Roasters' },
   who5: { label: 'Chip 5', value: 'Funds & investors' },
-  caption: { label: 'Caption', multiline: true, value: 'A single, centrally-cleared marketplace where the whole supply chain can transfer price risk and read one transparent price — and, because it is physically deliverable, the buyer and seller of last resort for standard-spec coffee.' },
+  caption: { label: 'Caption', multiline: true, value: 'A single, centrally-cleared marketplace where the whole supply chain can transfer price risk and read one transparent price, and, because it is physically deliverable, the buyer and seller of last resort for standard-spec coffee.' },
 })
 
 // Hub-and-spoke geometry (viewBox 480 x 300)

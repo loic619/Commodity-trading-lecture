@@ -21,18 +21,18 @@ type Ingredient = {
 const INGREDIENTS: Ingredient[] = [
   {
     key: 'few', name: 'Few loading installations', color: '#22d3ee',
-    have: 'About 150 fields drain through a handful of terminals. A small number of physical choke points means a small number of places where the price is actually made — and so a price everyone can see.',
+    have: 'About 150 fields drain through a handful of terminals. A small number of physical choke points means a small number of places where the price is actually made. And so a price everyone can see.',
     without: 'With 150 separate export points there is no single observable price, only 150 local ones. Nothing to assess, nothing to quote against.',
   },
   {
     key: 'dates', name: 'Published loading programmes', color: '#34d399',
     have: 'Terminals publish which cargo loads on which dates, weeks ahead. That turns a vague future barrel into a specific, tradeable object with a name and a date range.',
-    without: 'If nobody knows which cargo loads when, a "dated" cargo cannot exist — and with it goes the entire Dated Brent assessment.',
+    without: 'If nobody knows which cargo loads when, a "dated" cargo cannot exist, and with it goes the entire Dated Brent assessment.',
   },
   {
     key: 'paper', name: 'A deep paper market', color: '#a78bfa',
     have: 'Futures, forwards, CFDs and DFLs stacked on top of a tiny physical base. The paper volume is orders of magnitude larger than the oil, and that depth is what makes the price hard to push around.',
-    without: 'A thin paper market is a manipulable one. Without depth, a single large physical player sets the benchmark that prices everyone else — which is exactly what a benchmark must not be.',
+    without: 'A thin paper market is a manipulable one. Without depth, a single large physical player sets the benchmark that prices everyone else, which is exactly what a benchmark must not be.',
   },
 ]
 
@@ -73,7 +73,7 @@ export default function BrentWhy() {
       {/* the three ingredients, as switches */}
       <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
         <div className="mb-2.5 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-          Three ingredients — switch one off and see what happens
+          Three ingredients: switch one off and see what happens
         </div>
         <div className="space-y-1.5">
           {INGREDIENTS.map(x => (
@@ -113,7 +113,7 @@ export default function BrentWhy() {
           {!allOn && (
             <p className="mt-1 text-xs leading-relaxed text-slate-300">
               All three have to hold at once. That is why there are three or four credible crude benchmarks in the world and not
-              three hundred — and why keeping Brent working has required adding grades (Forties, Oseberg, Ekofisk, Troll, and now
+              three hundred, and why keeping Brent working has required adding grades (Forties, Oseberg, Ekofisk, Troll, and now
               WTI Midland) as North Sea output declined.
             </p>
           )}

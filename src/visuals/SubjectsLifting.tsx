@@ -13,7 +13,7 @@ type Sub = { key: string; name: string; purpose: string; deadline: string }
 
 const SUBS: Sub[] = [
   { key: 'mgmt', name: 'Charterer’s management approval', purpose: 'The trading desk agreed the terms; the company still has to sign them off against credit and policy limits.', deadline: '17:00 today' },
-  { key: 'recv', name: 'Suppliers’ / receivers’ approval', purpose: 'The terminal at each end has to accept this specific ship — age, condition, vetting, and whether her last three cargoes are a problem for them.', deadline: '12:00 tomorrow' },
+  { key: 'recv', name: 'Suppliers’ / receivers’ approval', purpose: 'The terminal at each end has to accept this specific ship, age, condition, vetting, and whether her last three cargoes are a problem for them.', deadline: '12:00 tomorrow' },
   { key: 'stem', name: 'Stem confirmation', purpose: 'Confirmation that the cargo itself is actually available for the laycan. A fixture against a stem that slips is a fixture against nothing.', deadline: '17:00 tomorrow' },
 ]
 
@@ -27,19 +27,19 @@ export default function SubjectsLifting() {
   const clean = count === SUBS.length && !failed
 
   const state = failed
-    ? { label: 'Failed subs — no fixture', color: '#f43f5e',
-        note: 'Nothing binds. Legally you are free, and that is exactly the problem: the market now knows you failed subjects, and brokers remember. Subjects are for their stated purpose — failing them because a cheaper ship appeared is technically legal and commercially lethal.' }
+    ? { label: 'Failed subs, no fixture', color: '#f43f5e',
+        note: 'Nothing binds. Legally you are free, and that is exactly the problem: the market now knows you failed subjects, and brokers remember. Subjects are for their stated purpose, failing them because a cheaper ship appeared is technically legal and commercially lethal.' }
     : clean
-      ? { label: 'Clean — fully binding', color: '#34d399',
+      ? { label: 'Clean, fully binding', color: '#34d399',
           note: 'Every subject has lifted. The fixture is now a contract, there is no escape for either side, and the pre-loading clock starts immediately: vetting, port clearance, the stowage plan, the laycan. Everything in the next module begins at this minute.' }
-      : { label: `On subs — ${SUBS.length - count} outstanding`, color: '#f59e0b',
-          note: 'Main terms are agreed and nothing binds yet. This is the last moment at which any line of the recap can still be changed — and the reason the recap has to be READ, not skimmed, before you get here.' }
+      : { label: `On subs: ${SUBS.length - count} outstanding`, color: '#f59e0b',
+          note: 'Main terms are agreed and nothing binds yet. This is the last moment at which any line of the recap can still be changed. And the reason the recap has to be READ, not skimmed, before you get here.' }
 
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">&ldquo;On subs&rdquo; is a state, and leaving it is a one-way door</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        The negotiation has converged and the broker has drafted the recap. Two mechanics close the deal — and the second one is
+        The negotiation has converged and the broker has drafted the recap. Two mechanics close the deal. And the second one is
         where a fixture stops being an option and becomes an obligation.
       </p>
 
@@ -93,7 +93,7 @@ export default function SubjectsLifting() {
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">Finalising the recap</div>
             <p className="text-xs leading-relaxed text-slate-300">
-              Every agreed term, restated once, in writing, by the broker — and <strong className="text-white">read</strong> by
+              Every agreed term, restated once, in writing, by the broker, and <strong className="text-white">read</strong> by
               both principals. The recap <em>is</em> the contract. An error left unchallenged now (&ldquo;72 hrs&rdquo; that should
               read &ldquo;84 hrs&rdquo;) will be enforced later, and details that were never discussed default to the named CP
               form. Which is why you name the form <em>and</em> whose amendments apply.

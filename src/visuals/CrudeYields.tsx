@@ -30,7 +30,7 @@ const GRADES: Grade[] = [
   {
     key: 'wti', name: 'WTI', api: 39.6, sulphur: 0.24,
     cuts: { Naphtha: 26, Kerosene: 14, 'Gas oil': 23, 'Fuel oil': 35, 'Fuel & loss': 2 },
-    note: 'The lightest of the three, and it shows: 63% of the barrel comes off as light and middle cuts before any conversion at all. A simple refinery can run WTI and still sell a decent slate — which is part of why it trades at a premium.',
+    note: 'The lightest of the three, and it shows: 63% of the barrel comes off as light and middle cuts before any conversion at all. A simple refinery can run WTI and still sell a decent slate, which is part of why it trades at a premium.',
   },
   {
     key: 'brent', name: 'Brent', api: 38.3, sulphur: 0.37,
@@ -40,7 +40,7 @@ const GRADES: Grade[] = [
   {
     key: 'arab', name: 'Arab Light', api: 32.8, sulphur: 1.97,
     cuts: { Naphtha: 17, Kerosene: 12, 'Gas oil': 17, 'Fuel oil': 53, 'Fuel & loss': 1 },
-    note: 'Despite the name, not light at all by Atlantic-basin standards — and sour. On simple distillation 53% of it goes straight to fuel oil, the cheapest thing on the barrel. This is exactly why it needs a complex, coking refinery to be worth running, and why it has to trade at a discount to attract one.',
+    note: 'Despite the name, not light at all by Atlantic-basin standards, and sour. On simple distillation 53% of it goes straight to fuel oil, the cheapest thing on the barrel. This is exactly why it needs a complex, coking refinery to be worth running, and why it has to trade at a discount to attract one.',
   },
 ]
 
@@ -65,7 +65,7 @@ export default function CrudeYields() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Quality drives the yield — simple distillation, % weight</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Quality drives the yield, simple distillation, % weight</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Before any conversion kit touches it, a crude is just the cuts it happens to contain. Compare the three bars and watch the
         <strong className="text-slate-200"> red block grow</strong>: that is the fuel oil, the cheapest thing on the barrel.
@@ -152,7 +152,7 @@ export default function CrudeYields() {
               The spread between the best and worst slate here is{' '}
               <strong className="text-white">${(Math.max(...GRADES.map(worth)) - Math.min(...GRADES.map(worth))).toFixed(2)}/bbl</strong>,
               on simple distillation alone. That number is the crude differential the market has to pay you to take the heavier
-              barrel — and the next section turns it into a real Gross Product Worth calculation.
+              barrel. And the next section turns it into a real Gross Product Worth calculation.
             </p>
           </div>
 
@@ -160,7 +160,7 @@ export default function CrudeYields() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-amber-300">The point of the conversion kit</div>
             <p className="text-xs leading-relaxed text-slate-300">
               These yields assume <strong className="text-white">simple distillation only</strong>. Put a coker behind it and most
-              of that red block becomes light product — which is why a complex refinery can bid for Arab Light and a simple one
+              of that red block becomes light product, which is why a complex refinery can bid for Arab Light and a simple one
               cannot. The kit does not just add margin; it changes which crudes you are allowed to want.
             </p>
           </div>

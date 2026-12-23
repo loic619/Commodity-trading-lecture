@@ -28,7 +28,7 @@ export default function VehicleScene() {
         {/* Mast */}
         <line x1="200" y1="18" x2="200" y2="72" stroke="#52525b" strokeWidth="1.5" />
 
-        {/* Main sail — amber */}
+        {/* Main sail, amber */}
         <path d="M200,20 L200,66 L238,56 L238,24 Z" fill="#f59e0b" opacity="0.75" />
         <line x1="200" y1="42" x2="238" y2="38" stroke="#92400e" strokeWidth="0.5" opacity="0.5" />
 

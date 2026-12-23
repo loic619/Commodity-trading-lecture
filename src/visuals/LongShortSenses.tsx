@@ -22,23 +22,23 @@ const SENSES: Sense[] = [
   {
     key: 'structural', quote: 'Europe is SHORT distillate.', word: 'short',
     kind: 'Structural / regional', color: '#a78bfa',
-    means: 'A statement about a market, not about anybody’s book. European refineries produce less diesel than Europe burns, so the region imports it — permanently.',
+    means: 'A statement about a market, not about anybody’s book. European refineries produce less diesel than Europe burns, so the region imports it, permanently.',
     hedgeable: false,
     why: 'There is no position here to hedge. It is a description of a supply-and-demand imbalance, and the thing it predicts is a persistent trade flow, not a P&L.',
   },
   {
     key: 'spread', quote: 'Refiners are LONG the margin.', word: 'long',
     kind: 'Spread', color: '#34d399',
-    means: 'A position in the difference between two prices — products out against crude in. The refiner gains when the crack widens, whichever way the flat price goes.',
+    means: 'A position in the difference between two prices: products out against crude in. The refiner gains when the crack widens, whichever way the flat price goes.',
     hedgeable: true,
-    why: 'Hedgeable, but NOT with a single futures leg. A crack is two legs — sell products, buy crude — and hedging only one of them converts a spread position into a flat-price one. That is the classic way to make a hedge worse.',
+    why: 'Hedgeable, but NOT with a single futures leg. A crack is two legs (sell products, buy crude) and hedging only one of them converts a spread position into a flat-price one. That is the classic way to make a hedge worse.',
   },
   {
     key: 'physical', quote: 'He is LONG a term contract of Bonny Light.', word: 'long',
     kind: 'Physical commitment', color: '#f59e0b',
     means: 'He has contracted to receive barrels over a period. Whether that is a price risk depends entirely on how the contract prices.',
     hedgeable: false,
-    why: 'Not hedgeable as stated — you cannot tell yet. If the term contract prices off a floating formula and he onsells on the same formula, there may be no price risk at all. The next section is about exactly this trap.',
+    why: 'Not hedgeable as stated: you cannot tell yet. If the term contract prices off a floating formula and he onsells on the same formula, there may be no price risk at all. The next section is about exactly this trap.',
   },
   {
     key: 'obligation', quote: 'She is SHORT jet fuel into the Thames.', word: 'short',
@@ -58,7 +58,7 @@ export default function LongShortSenses() {
       <div className="eyebrow mb-1 text-brand-cyan">Same two words, four different meanings</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Four sentences from one morning meeting. Every one of them says <strong className="text-slate-200">long</strong> or{' '}
-        <strong className="text-slate-200">short</strong>, and no two mean the same thing — so before you can hedge, you have to
+        <strong className="text-slate-200">short</strong>, and no two mean the same thing, so before you can hedge, you have to
         work out which kind of position you are actually holding.
       </p>
 
@@ -96,7 +96,7 @@ export default function LongShortSenses() {
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Context tells you which sense is meant — and only one of the four is a plain, hedgeable price risk. The habit worth building
+        Context tells you which sense is meant, and only one of the four is a plain, hedgeable price risk. The habit worth building
         is to ask, every time someone says they are long or short:{' '}
         <strong className="text-slate-200">long of what, over what period, priced how?</strong> If you cannot answer all three, there
         is nothing to hedge yet.

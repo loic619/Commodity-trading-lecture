@@ -79,7 +79,7 @@ export default function MvhrCalculator() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The minimum-variance hedge ratio — 1,000 t conilon on London Robusta</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The minimum-variance hedge ratio: 1,000 t conilon on London Robusta</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         The coverage ratio assumed your physical moves one-for-one with the hedge. On a{' '}
         <strong className="text-slate-200">cross-hedge</strong> it does not. Each dot is one month: futures return across, physical
@@ -123,9 +123,9 @@ export default function MvhrCalculator() {
           </svg>
 
           <div className="mt-2 space-y-2.5 border-t border-white/10 pt-3">
-            <Slider label="σ_S — physical volatility ($/t per month)" value={sigmaS} min={100} max={600} step={10} onChange={setSigmaS} display={`$${sigmaS}`} />
-            <Slider label="σ_F — futures volatility ($/t per month)" value={sigmaF} min={100} max={600} step={10} onChange={setSigmaF} display={`$${sigmaF}`} />
-            <Slider label="ρ — correlation" value={rho} min={0.3} max={0.99} step={0.01} onChange={setRho} display={rho.toFixed(2)} />
+            <Slider label="σ_S: physical volatility ($/t per month)" value={sigmaS} min={100} max={600} step={10} onChange={setSigmaS} display={`$${sigmaS}`} />
+            <Slider label="σ_F: futures volatility ($/t per month)" value={sigmaF} min={100} max={600} step={10} onChange={setSigmaF} display={`$${sigmaF}`} />
+            <Slider label="ρ: correlation" value={rho} min={0.3} max={0.99} step={0.01} onChange={setRho} display={rho.toFixed(2)} />
           </div>
         </div>
 
@@ -150,12 +150,12 @@ export default function MvhrCalculator() {
             <p className="leading-relaxed text-slate-300">
               {overHedge > 0 ? (
                 <>The extra <strong className="text-rose-300">{overHedge} lots</strong> are a speculative short position wearing a hedge
-                costume — {Math.abs(overHedge * LOT).toLocaleString('en-US')} t of outright risk you did not intend to take.</>
+                costume, {Math.abs(overHedge * LOT).toLocaleString('en-US')} t of outright risk you did not intend to take.</>
               ) : overHedge < 0 ? (
                 <>Your physical is MORE volatile than the futures, so 1:1 would <strong className="text-amber-300">under-hedge</strong> by{' '}
                 {Math.abs(overHedge)} lots. Cross-hedges are not always smaller than one.</>
               ) : (
-                <>At these inputs the optimal hedge happens to be 1:1 — which is the special case, not the rule.</>
+                <>At these inputs the optimal hedge happens to be 1:1, which is the special case, not the rule.</>
               )}
             </p>
           </div>
@@ -163,19 +163,19 @@ export default function MvhrCalculator() {
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 font-mono text-xs tabular-nums">
             <div className="eyebrow mb-2">Hedge effectiveness</div>
             <div className="flex items-baseline justify-between">
-              <span className="text-slate-400">ρ² — variance removed</span>
+              <span className="text-slate-400">ρ², variance removed</span>
               <span className="font-bold text-emerald-300">{(effectiveness * 100).toFixed(0)}%</span>
             </div>
             <div className="mt-1.5 flex h-3 overflow-hidden rounded bg-amber-500/25" aria-hidden="true">
               <div className="h-full bg-emerald-400/70" style={{ width: `${effectiveness * 100}%` }} />
             </div>
             <div className="mt-1.5 flex items-baseline justify-between">
-              <span className="text-slate-400">1 − ρ² — your basis risk, quantified</span>
+              <span className="text-slate-400">1 − ρ², your basis risk, quantified</span>
               <span className="font-bold text-amber-300">{((1 - effectiveness) * 100).toFixed(0)}%</span>
             </div>
             <p className="mt-2 border-t border-white/10 pt-2 leading-relaxed text-slate-400">
               Residual volatility after the optimal hedge: <strong className="text-white">${residual.toFixed(0)}/t per month</strong>. That
-              number <em>is</em> the basis risk — no longer a word, a figure you can size a limit against.
+              number <em>is</em> the basis risk, no longer a word, a figure you can size a limit against.
             </p>
           </div>
 
@@ -183,7 +183,7 @@ export default function MvhrCalculator() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-violet-300">The risk the ratio cannot fix</div>
             <p className="text-xs leading-relaxed text-slate-300">
               <strong className="text-white">Funding.</strong> Variation margin on the futures leg settles in cash daily while the
-              physical stays illiquid. Size the liquidity line together with the hedge — a hedging programme without one is a
+              physical stays illiquid. Size the liquidity line together with the hedge. A hedging programme without one is a
               speculation on your own funding.
             </p>
           </div>

@@ -24,14 +24,14 @@ const topic: Topic = {
     },
     {
       id: 'worked-hedge',
-      title: 'Worked example — hedging a Forties cargo',
+      title: 'Worked example: hedging a Forties cargo',
       body: `You buy a July Forties cargo at a fixed price of \\$82.45/bbl, loading 15–17 July.\n\n*How do you hedge it?*\n\nYou are **long** ~700,000 bbl at a fixed price. You lose if crude falls before you sell. So you sell ≈ 700 lots of ICE Brent futures (700,000 ÷ 1,000) to take an equal-and-opposite short.\n\n*What risk remains?*\n\nThe futures hedge neutralises **flat price**, but **not** the gap between Dated Forties and the Brent futures contract. You are left with:\n\n- **Basis / differential risk**: Forties vs Brent\n- **Timing risk**: the futures month vs your 15–17 July loading\n\nThat residual is precisely what the rest of the Brent complex (DFL, CFD, swaps) exists to manage.`,
       visual: 'exposure-ladder',
     },
     {
       id: 'futures-not-enough',
       title: 'Why futures aren’t enough',
-      body: `Real cargoes rarely price at a fixed number. They price off a **Platts formula**, e.g.:\n\n> **"Dated Brent − \\$0.50, using the published quotations for the five working days immediately following the B/L date."**\n\nThat exposure is **floating**. It settles against a published average you don't know yet. A fixed-price futures position can't perfectly offset a floating-formula exposure:\n\n> **Futures alone are not sufficient.**\n\nHedging crude properly is a **combination of futures and swaps**: first understand the value, then work out how and when to put the hedge on, and, just as important, when to unwind it.\n\nThe visual below is the mismatch itself. Your cargo settles against an **average** of five published prints; your futures hedge was lifted at **one price on one day**. Drag the prints and watch the average drift away from the hedge level — on a 700,000 bbl cargo, twenty cents of drift is \\$140,000 the futures leg never covered. The futures did neutralise the flat price. What they cannot do is turn a point into an average.`,
+      body: `Real cargoes rarely price at a fixed number. They price off a **Platts formula**, e.g.:\n\n> **"Dated Brent − \\$0.50, using the published quotations for the five working days immediately following the B/L date."**\n\nThat exposure is **floating**. It settles against a published average you don't know yet. A fixed-price futures position can't perfectly offset a floating-formula exposure:\n\n> **Futures alone are not sufficient.**\n\nHedging crude properly is a **combination of futures and swaps**: first understand the value, then work out how and when to put the hedge on, and, just as important, when to unwind it.\n\nThe visual below is the mismatch itself. Your cargo settles against an **average** of five published prints; your futures hedge was lifted at **one price on one day**. Drag the prints and watch the average drift away from the hedge level, on a 700,000 bbl cargo, twenty cents of drift is \\$140,000 the futures leg never covered. The futures did neutralise the flat price. What they cannot do is turn a point into an average.`,
       visual: 'formula-gap',
     },
   ],

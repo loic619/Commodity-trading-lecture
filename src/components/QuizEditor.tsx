@@ -70,7 +70,7 @@ export default function QuizEditor({ question, isEdited, onSave, onCancel, onRes
       />
 
       {/* Options + correct selector */}
-      <div className="eyebrow mb-2 text-slate-500">Answers — click the circle to mark the correct one</div>
+      <div className="eyebrow mb-2 text-slate-500">Answers: click the circle to mark the correct one</div>
       <div className="flex flex-col gap-2.5">
         {options.map((opt, i) => {
           const isCorrect = correct === i

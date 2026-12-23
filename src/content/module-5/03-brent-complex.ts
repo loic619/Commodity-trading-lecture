@@ -38,14 +38,14 @@ const topic: Topic = {
     },
     {
       id: 'dfl',
-      title: 'DFL — Dated to front line',
+      title: 'DFL: Dated to front line',
       body: `DFL = a swap on Dated Brent vs ICE Brent (futures).\n\n- Fixed value versus a floating settlement: **Platts Dated − ICE settlement**, on a calendar average\n- Lets a trader **lock in the relative value of Dated Brent to the futures contract before the oil even trades**\n\nIt is the bridge across the left side of the triangle: Futures ↔ Dated.\n\nSettle one below. Drag the five daily spreads against the level you locked and watch the P&L, then notice what is *absent* from the calculation: the oil price. Both legs are published numbers, so a DFL is a position in the relationship between them and nothing else.`,
       visual: 'dfl-spread',
     },
     {
       id: 'forward',
       title: 'The Brent forward (BFOE)',
-      body: `A **Brent Forward** is a standardised contract for one of the grades (WTI delivers Rotterdam):\n\n- Identical terms, a **full delivery month**, loading any time within it\n- **Nomination 30 days prior**; the seller can nominate **any of the five** grades\n- Priced **fixed or via EFP**, and these days it is **"always EFP"**\n\nWhen you buy a forward you ultimately receive a **dated cargo**. And the relationship between forward and dated is itself a price risk traders are eager to manage. That is the CFD's job.\n\nRun the nomination clock below. The thing to see is where the **option sits**: the seller chooses which of the grades to deliver, so as a buyer you are short that choice — and you will be handed whichever one the seller likes least. That is not sharp practice, it is the contract working as designed, and it is priced into what you pay for the forward.`,
+      body: `A **Brent Forward** is a standardised contract for one of the grades (WTI delivers Rotterdam):\n\n- Identical terms, a **full delivery month**, loading any time within it\n- **Nomination 30 days prior**; the seller can nominate **any of the five** grades\n- Priced **fixed or via EFP**, and these days it is **"always EFP"**\n\nWhen you buy a forward you ultimately receive a **dated cargo**. And the relationship between forward and dated is itself a price risk traders are eager to manage. That is the CFD's job.\n\nRun the nomination clock below. The thing to see is where the **option sits**: the seller chooses which of the grades to deliver, so as a buyer you are short that choice. And you will be handed whichever one the seller likes least. That is not sharp practice, it is the contract working as designed, and it is priced into what you pay for the forward.`,
       visual: 'bfoe-forward',
     },
     {

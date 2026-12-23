@@ -16,7 +16,7 @@ const ORDERS: Record<Order, {
   'ship-first': {
     label: 'Fix the ship first', color: '#f59e0b',
     exposure: 'Short cargo against a committed ship',
-    what: 'You have a vessel and no cargo. If the purchase falls through — the seller fails, the arb closes, the credit line does not come — you still owe the owner a laden voyage.',
+    what: 'You have a vessel and no cargo. If the purchase falls through (the seller fails, the arb closes, the credit line does not come) you still owe the owner a laden voyage.',
     cost: 'Deadfreight on the full stem, or a distressed relet into whatever market exists on the day. On 80,000 t that is a six-figure mistake made by a decision about sequence.',
     steps: [
       { t: 'Ship fixed', ship: true, cargo: false },
@@ -37,7 +37,7 @@ const ORDERS: Record<Order, {
   },
   parallel: {
     label: 'Both legs to subjects, lift together', color: '#34d399',
-    exposure: 'Neither — until you choose to be exposed',
+    exposure: 'Neither: until you choose to be exposed',
     what: 'Work the cargo and the ship simultaneously, each to "subjects". Neither is binding. When both stand up, you lift them together and the two commitments become real in the same minute.',
     cost: 'Nothing, if you are disciplined. The constraint is that subjects are for their stated purpose: failing subs because a cheaper ship appeared is technically legal and commercially lethal.',
     steps: [
@@ -49,9 +49,9 @@ const ORDERS: Record<Order, {
 }
 
 const NEEDS = [
-  { k: 'Spot voyage', v: 'One cargo, market risk taken fresh each time. The right answer for a one-off arbitrage cargo — the exposure is single and short, so match it with a single, short commitment.' },
+  { k: 'Spot voyage', v: 'One cargo, market risk taken fresh each time. The right answer for a one-off arbitrage cargo. The exposure is single and short, so match it with a single, short commitment.' },
   { k: 'COA', v: 'A contract of affreightment: programme cover for a series of cargoes over a period, at an agreed rate. The right answer for a yearly supply contract, where the exposure repeats.' },
-  { k: 'Time charter', v: 'You take the ship for a period and become an operator — maximum flexibility, and you now own the idle days too. The right answer when you need optionality on routes and timing, and have the volume to use it.' },
+  { k: 'Time charter', v: 'You take the ship for a period and become an operator, maximum flexibility, and you now own the idle days too. The right answer when you need optionality on routes and timing, and have the volume to use it.' },
 ]
 
 export default function CharteringTiming() {
@@ -65,9 +65,9 @@ export default function CharteringTiming() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">When you fix is a position, not an administrative detail</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Two framing questions sit behind every chartering decision. The first — <em>what do I need?</em> — mirrors the hedging
-        logic of the commodity course: match the instrument to the exposure. The second —{' '}
-        <strong className="text-slate-200">when do I fix?</strong> — is where freight and trading actually meet.
+        Two framing questions sit behind every chartering decision. The first, <em>what do I need?</em>, mirrors the hedging
+        logic of the commodity course: match the instrument to the exposure. The second,{' '}
+        <strong className="text-slate-200">when do I fix?</strong>, is where freight and trading actually meet.
       </p>
 
       <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
@@ -132,9 +132,9 @@ export default function CharteringTiming() {
           <p className="mt-3 border-t border-white/10 pt-2.5 font-mono text-[11px] text-slate-400">
             at <strong className="text-slate-200">{s.t}</strong>:{' '}
             {s.ship && s.cargo ? 'both legs binding, matched'
-              : s.ship ? 'ship binding, cargo not — you owe a laden voyage you cannot fill'
-                : s.cargo ? 'cargo binding, ship not — you own oil that must move'
-                  : 'neither leg binding — you still have the option'}
+              : s.ship ? 'ship binding, cargo not. You owe a laden voyage you cannot fill'
+                : s.cargo ? 'cargo binding, ship not. You own oil that must move'
+                  : 'neither leg binding: you still have the option'}
           </p>
         </div>
 
@@ -150,7 +150,7 @@ export default function CharteringTiming() {
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
             <p className="text-xs leading-relaxed text-slate-300">
               A <strong className="text-white">CIF seller who has sold at a fixed price is short freight from the moment of
-              sale</strong>. The freight leg is an exposure like any other — and this module&apos;s Worldscale sheet is its price
+              sale</strong>. The freight leg is an exposure like any other. And this module&apos;s Worldscale sheet is its price
               screen. If that feels familiar, it is the same lesson the FOB→CIF simulation taught when freight ran away mid-trade.
             </p>
           </div>

@@ -9,7 +9,7 @@ describe('OptionStructures', () => {
     expect(text).toContain('Zero-cost collar')
     expect(text).toContain('Zero up front')
     // the point of the slide: this is the only one of the four that margins
-    expect(text).toContain('YES — and this is the catch')
+    expect(text).toContain('YES. And this is the catch')
   })
 
   test('the collar caps the producer at 275¢ however high the market goes', () => {
@@ -88,7 +88,7 @@ describe('Black76Pricer', () => {
 
   test('put-call parity holds away from the money too', () => {
     const { container } = render(<Black76Pricer />)
-    fireEvent.change(screen.getByLabelText('K — strike ($/t)'), { target: { value: '5000' } })
+    fireEvent.change(screen.getByLabelText('K: strike ($/t)'), { target: { value: '5000' } })
     const text = container.textContent ?? ''
     // C − P = e^(−rT)(4,500 − 5,000) = −$495 on both sides
     expect(text).toContain('C − P = −$495')
@@ -107,7 +107,7 @@ describe('Black76Pricer', () => {
 
   test('the rule of thumb disclaims itself once the strike moves away', () => {
     const { container } = render(<Black76Pricer />)
-    fireEvent.change(screen.getByLabelText('K — strike ($/t)'), { target: { value: '5500' } })
+    fireEvent.change(screen.getByLabelText('K: strike ($/t)'), { target: { value: '5500' } })
     expect(container.textContent).toContain('for at-the-money options only')
   })
 
@@ -118,19 +118,19 @@ describe('Black76Pricer', () => {
       return m ? parseInt(m[1].replace(/,/g, ''), 10) : NaN
     }
     const base = read()
-    fireEvent.change(screen.getByLabelText('σ — implied volatility'), { target: { value: '0.7' } })
+    fireEvent.change(screen.getByLabelText('σ: implied volatility'), { target: { value: '0.7' } })
     const hiVol = read()
     expect(hiVol).toBeGreaterThan(base)
 
-    fireEvent.change(screen.getByLabelText('σ — implied volatility'), { target: { value: '0.35' } })
-    fireEvent.change(screen.getByLabelText('T — time to expiry (years)'), { target: { value: '1' } })
+    fireEvent.change(screen.getByLabelText('σ: implied volatility'), { target: { value: '0.35' } })
+    fireEvent.change(screen.getByLabelText('T: time to expiry (years)'), { target: { value: '1' } })
     expect(read()).toBeGreaterThan(base)
   })
 
   test('a near-expiry option collapses to its intrinsic value without blowing up', () => {
     const { container } = render(<Black76Pricer />)
-    fireEvent.change(screen.getByLabelText('T — time to expiry (years)'), { target: { value: '0.02' } })
-    fireEvent.change(screen.getByLabelText('K — strike ($/t)'), { target: { value: '4000' } })
+    fireEvent.change(screen.getByLabelText('T: time to expiry (years)'), { target: { value: '0.02' } })
+    fireEvent.change(screen.getByLabelText('K: strike ($/t)'), { target: { value: '4000' } })
     const text = container.textContent ?? ''
     // deep in the money with almost no time left: call ≈ F − K = 500
     expect(text).toMatch(/\$(49\d|50\d)/)

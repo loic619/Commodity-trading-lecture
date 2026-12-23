@@ -137,7 +137,7 @@ export default function SwapTimeline() {
           ))}
         </div>
         <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3 font-mono text-[11px] tabular-nums">
-          <div className="eyebrow mb-2 text-emerald-400">The producer&apos;s effective price — every month</div>
+          <div className="eyebrow mb-2 text-emerald-400">The producer&apos;s effective price, every month</div>
           <div className="space-y-1">
             {MONTHS.map((m, i) => (
               <div key={m} className="flex justify-between gap-2">
@@ -147,7 +147,7 @@ export default function SwapTimeline() {
             ))}
           </div>
           <p className="mt-2 leading-relaxed text-slate-400">
-            Drag the index anywhere: the swap leg always tops the physical sale up (or down) to exactly {usd(FIXED)} — that is what &ldquo;fixing your price&rdquo; means. And note the trade date: unlike an option, a swap costs <span className="text-slate-200">nothing upfront</span> — the cash moves only at the settlements.
+            Drag the index anywhere: the swap leg always tops the physical sale up (or down) to exactly {usd(FIXED)}. That is what &ldquo;fixing your price&rdquo; means. And note the trade date: unlike an option, a swap costs <span className="text-slate-200">nothing upfront</span>. The cash moves only at the settlements.
           </p>
         </div>
       </div>

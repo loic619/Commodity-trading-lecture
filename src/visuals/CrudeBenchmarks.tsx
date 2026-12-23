@@ -22,7 +22,7 @@ const BENCHES: Bench[] = [
   {
     key: 'wti', name: 'WTI', full: 'West Texas Intermediate', color: '#22d3ee',
     region: 'North America',
-    what: 'Light (API ~39.6) and sweet (0.24% sulphur), delivered physically at Cushing, Oklahoma — an inland tank farm, not a port.',
+    what: 'Light (API ~39.6) and sweet (0.24% sulphur), delivered physically at Cushing, Oklahoma: an inland tank farm, not a port.',
     grades: [
       { g: 'US domestic grades', from: 'Permian, Bakken, Eagle Ford' },
       { g: 'Canadian heavy (WCS)', from: 'at a wide discount, pipeline-constrained' },
@@ -43,7 +43,7 @@ const BENCHES: Bench[] = [
     quirk: 'Brent survives as the world benchmark despite North Sea output being a rounding error in global supply. That is the whole lesson: a benchmark is made by the liquidity and transparency around it, not by the volume of the underlying grade.',
   },
   {
-    key: 'dubai', name: 'Dubai / Oman', full: 'Dubai, Oman — and Murban', color: '#f59e0b',
+    key: 'dubai', name: 'Dubai / Oman', full: 'Dubai, Oman, and Murban', color: '#f59e0b',
     region: 'Middle East to Asia',
     what: 'Medium, sour (Dubai ~31 API, 1.68% sulphur) and the reference for Gulf crude heading east. Murban, lighter and sweeter, now trades on its own exchange in Abu Dhabi.',
     grades: [
@@ -66,7 +66,7 @@ export default function CrudeBenchmarks() {
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         No one quotes a flat price for Bonny Light. Every grade in the world prices as a{' '}
         <strong className="text-slate-200">differential to a benchmark</strong>, and which benchmark is a question of geography and
-        destination — not of quality.
+        destination, not of quality.
       </p>
 
       <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -113,7 +113,7 @@ export default function CrudeBenchmarks() {
               The same barrel, two benchmarks
             </div>
             <p className="text-xs leading-relaxed text-slate-300">
-              Notice that <strong className="text-white">Arab Light appears twice</strong> — under Brent and under Dubai. Saudi
+              Notice that <strong className="text-white">Arab Light appears twice</strong>: under Brent and under Dubai. Saudi
               Aramco sells the identical grade off Brent when it sails west and off Dubai when it sails east. The benchmark is not a
               property of the crude; it is a property of where the crude is <em>going</em>. Get that and the whole pricing system
               stops looking arbitrary.
@@ -126,7 +126,7 @@ export default function CrudeBenchmarks() {
               cargo price = <span className="text-cyan-300">benchmark</span> ± <span className="text-amber-300">differential</span>
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-              The benchmark is the anchor; quality and location set the differential. If that looks familiar it should — it is the
+              The benchmark is the anchor; quality and location set the differential. If that looks familiar it should: it is the
               same PTBF structure as the coffee market, with Brent in place of the London futures.
             </p>
           </div>

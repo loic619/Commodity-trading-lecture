@@ -9,7 +9,7 @@ export const textDef = defineVisualText({
   sat1: { label: 'Satellite · top', value: 'Commercial' },
   sat2: { label: 'Satellite · bottom-left', value: 'Logistics' },
   sat3: { label: 'Satellite · bottom-right', value: 'Financial' },
-  caption: { label: 'Caption', multiline: true, value: 'A trade is not done when the price is agreed — it is done when the goods have moved, the documents are clean and the money has been paid. Three aspects, three ways to lose the margin: a good price on a cargo that cannot ship, or ships but is never paid for, is not a good trade.' },
+  caption: { label: 'Caption', multiline: true, value: 'A trade is not done when the price is agreed. It is done when the goods have moved, the documents are clean and the money has been paid. Three aspects, three ways to lose the margin: a good price on a cargo that cannot ship, or ships but is never paid for, is not a good trade.' },
 })
 
 // Hub-and-spoke geometry (viewBox 480 x 300) — same language as the ICE chart
@@ -25,7 +25,7 @@ const DETAIL = [
   {
     q: 'Can I buy it and sell it at a margin?',
     items: [
-      'Find the counterparties — origination at one end, sales at the other',
+      'Find the counterparties, origination at one end, sales at the other',
       'Negotiate the price form: flat price, or a differential against a reference',
       'Read the market: supply & demand, structure, the arbitrage between two places or two dates',
       'Own the risk you chose to keep, and lay off the rest',
@@ -36,7 +36,7 @@ const DETAIL = [
     q: 'Can I actually move it, on spec and on time?',
     items: [
       'Freight, containers or vessels, and the port at each end',
-      'Quality: sampling, grading, certificates — the goods must match the contract',
+      'Quality: sampling, grading, certificates. The goods must match the contract',
       'Documents: bills of lading, phytosanitary and origin certificates, customs',
       'Timing: shipment periods, laycans, delays and demurrage',
     ],
@@ -48,7 +48,7 @@ const DETAIL = [
       'Working capital: the cargo is paid for months before the customer pays you',
       'Trade finance: bank lines, letters of credit, documentary collections',
       'Margin: a futures hedge consumes cash daily, whatever the physical is doing',
-      'Credit: will the counterparty still be there — and still perform — at delivery?',
+      'Credit: will the counterparty still be there, and still perform, at delivery?',
     ],
     who: 'Treasury, trade finance, credit & risk',
   },
@@ -105,7 +105,7 @@ export default function TraderPillars() {
         </svg>
 
         <div className="rounded-xl border p-3.5" style={{ borderColor: COLORS[sel] + '55', backgroundColor: COLORS[sel] + '0d' }}>
-          <div className="font-mono text-xs font-bold" style={{ color: COLORS[sel] }}>{labels[sel]} — {d.q}</div>
+          <div className="font-mono text-xs font-bold" style={{ color: COLORS[sel] }}>{labels[sel]}, {d.q}</div>
           <ul className="mt-2 space-y-1">
             {d.items.map((it, i) => (
               <li key={i} className="flex items-baseline gap-2 text-xs leading-relaxed text-slate-300">

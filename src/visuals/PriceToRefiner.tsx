@@ -21,19 +21,19 @@ type Comp = {
 
 const COMPS: Comp[] = [
   {
-    key: 'bench', label: 'Benchmark — Dated Brent', min: 60, max: 110, step: 0.25, color: '#22d3ee',
+    key: 'bench', label: 'Benchmark: Dated Brent', min: 60, max: 110, step: 0.25, color: '#22d3ee',
     what: 'The anchor. Whatever the grade, the quote starts from a published reference everyone can see.',
-    hedge: 'ICE Brent futures neutralise this component — it is the flat price, and it is the easy part.',
+    hedge: 'ICE Brent futures neutralise this component. It is the flat price, and it is the easy part.',
     instrument: 'Futures',
   },
   {
     key: 'diff', label: 'Grade differential', min: -4, max: 4, step: 0.05, color: '#f59e0b',
     what: 'What this specific crude is worth against the benchmark: API, sulphur, yield, and the refinery kit needed to run it.',
-    hedge: 'Not hedgeable on a screen. This is the risk the desk is paid to carry — and it is why the GPW calculation matters.',
-    instrument: 'Unhedged — your margin',
+    hedge: 'Not hedgeable on a screen. This is the risk the desk is paid to carry. And it is why the GPW calculation matters.',
+    instrument: 'Unhedged, your margin',
   },
   {
-    key: 'time', label: 'Time value — the loading dates', min: -1.5, max: 1.5, step: 0.05, color: '#a78bfa',
+    key: 'time', label: 'Time value: the loading dates', min: -1.5, max: 1.5, step: 0.05, color: '#a78bfa',
     what: 'Two cargoes with the same formula are worth different money depending on when they load. Market structure, priced.',
     hedge: 'CFDs. This is exactly what the CFD week-by-week market exists to quantify and lock.',
     instrument: 'CFD',
@@ -41,7 +41,7 @@ const COMPS: Comp[] = [
   {
     key: 'dfl', label: 'Dated vs futures (the DFL)', min: -1.5, max: 1.5, step: 0.05, color: '#f472b6',
     what: 'Your cargo prices off Dated; your hedge is a futures month. The gap between them is a real exposure.',
-    hedge: 'DFL — a swap on Dated against ICE Brent, lockable before the oil trades.',
+    hedge: 'DFL: a swap on Dated against ICE Brent, lockable before the oil trades.',
     instrument: 'DFL',
   },
   {
@@ -71,7 +71,7 @@ export default function PriceToRefiner() {
       <div className="eyebrow mb-1 text-brand-cyan">One number, and everything in this module inside it</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         When you quote a physical price to a refiner it bundles up the whole toolkit at once. Click any component to see{' '}
-        <strong className="text-slate-200">which instrument hedges it</strong> — and which one does not have an instrument, because
+        <strong className="text-slate-200">which instrument hedges it</strong>, and which one does not have an instrument, because
         that is the one you are being paid to carry.
       </p>
 
@@ -155,7 +155,7 @@ export default function PriceToRefiner() {
             <p className="text-xs leading-relaxed text-slate-300">
               Futures take the flat price, CFDs take the time value, the DFL takes the Dated-to-futures gap, and freight
               derivatives and insurance take the voyage. What is left is the{' '}
-              <strong className="text-white">grade differential</strong> — and that is not an oversight. It is the position the
+              <strong className="text-white">grade differential</strong>. And that is not an oversight. It is the position the
               desk exists to hold, and the reason the whole hedging apparatus was built: to strip everything else away so that the
               one risk you understand better than the market is the only one left on the book.
             </p>

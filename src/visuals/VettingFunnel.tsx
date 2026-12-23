@@ -27,11 +27,11 @@ const GATES: Gate[] = [
   {
     key: 'cdi', name: 'CDI', full: 'Chemical Distribution Institute',
     what: 'The chemical and parcel-trade equivalent of SIRE, with its own inspection regime and database.',
-    fails: 'For a chemical or parcel cargo, no CDI is the same dead end as no SIRE. On a crude cargo it is usually not asked for — which gate applies depends on what you are lifting.',
+    fails: 'For a chemical or parcel cargo, no CDI is the same dead end as no SIRE. On a crude cargo it is usually not asked for, which gate applies depends on what you are lifting.',
   },
   {
     key: 'class', name: 'Class & PSC', full: 'Class records and Port State Control history',
-    what: 'The classification society’s records plus the ship’s Port State Control history — detentions, deficiencies, the pattern over time.',
+    what: 'The classification society’s records plus the ship’s Port State Control history: detentions, deficiencies, the pattern over time.',
     fails: 'A detention history is a pattern, not an incident. A ship that keeps being detained will keep failing screens, and her owner knows it before you do.',
   },
   {
@@ -41,7 +41,7 @@ const GATES: Gate[] = [
   },
   {
     key: 'age', name: 'Age policy', full: 'Age and commercial policy',
-    what: 'Most majors decline tankers beyond a stated age — typically 20–25 years, and often stricter commercially than the written policy admits.',
+    what: 'Most majors decline tankers beyond a stated age: typically 20–25 years, and often stricter commercially than the written policy admits.',
     fails: 'The hardest gate to argue with, because it is a policy rather than a judgement. A perfectly maintained 26-year-old ship is simply outside the box.',
   },
 ]
@@ -58,10 +58,10 @@ export default function VettingFunnel() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Vetting is the first filter — not the last check</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Vetting is the first filter, not the last check</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Before a tanker touches an oil major&apos;s cargo or berth she is screened against the industry&apos;s shared databases.
-        No acceptable SIRE, <strong className="text-slate-200">no negotiation</strong> — so this is a funnel, and a ship stops at
+        No acceptable SIRE, <strong className="text-slate-200">no negotiation</strong>. So this is a funnel, and a ship stops at
         the first gate she fails. Switch one off.
       </p>
 
@@ -105,7 +105,7 @@ export default function VettingFunnel() {
           </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-300">
             {cleared
-              ? 'Every gate passed, so this ship is now a candidate — and only now does anyone discuss a WS level.'
+              ? 'Every gate passed, so this ship is now a candidate, and only now does anyone discuss a WS level.'
               : 'The gates after this one are never reached, because nobody runs them on a ship that has already failed. A rejection here is not a negotiating position; it is the end of the conversation.'}
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function VettingFunnel() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">Why this is commercial</div>
             <p className="text-xs leading-relaxed text-slate-300">
               For the trader none of this is technical. A cargo bought FOB with a ship the terminal rejects is{' '}
-              <strong className="text-white">a cargo you cannot lift</strong> — and you are holding it, priced, with a laycan
+              <strong className="text-white">a cargo you cannot lift</strong>. And you are holding it, priced, with a laycan
               running. Vetting failure is a trading loss that arrives dressed as a safety matter.
             </p>
           </div>

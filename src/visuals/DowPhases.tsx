@@ -25,26 +25,26 @@ const PHASES: Phase[] = [
   {
     key: 'acc', name: 'Accumulation', from: 0, to: 0.33, color: '#22d3ee',
     who: 'Informed money buying from discouraged holders',
-    what: 'The news is still terrible and the last sellers are capitulating. Prices stop falling on bad news — which is the first real signal, because it means the selling is exhausted rather than the story improved.',
+    what: 'The news is still terrible and the last sellers are capitulating. Prices stop falling on bad news, which is the first real signal, because it means the selling is exhausted rather than the story improved.',
     tell: 'Volume is dull, the range is narrow, and nobody wants to talk about the market.',
   },
   {
     key: 'pub', name: 'Public participation', from: 0.33, to: 0.72, color: '#34d399',
     who: 'Trend followers and the broad market',
-    what: 'The trend becomes visible and the fundamentals start confirming it. This is the longest phase and the one that carries most of the move — which is why trend-following works at all.',
+    what: 'The trend becomes visible and the fundamentals start confirming it. This is the longest phase and the one that carries most of the move, which is why trend-following works at all.',
     tell: 'Volume expands on rallies and contracts on pullbacks. Dow’s rule: volume must confirm the trend.',
   },
   {
     key: 'dist', name: 'Distribution', from: 0.72, to: 1, color: '#f43f5e',
     who: 'The informed money selling to the newly enthusiastic',
     what: 'The news is now uniformly good and the story is on the front page. The same participants who accumulated at the bottom are quietly selling into the strength.',
-    tell: 'New highs on falling volume, and rallies that fail to hold. Price can still rise — distribution is a process, not a day.',
+    tell: 'New highs on falling volume, and rallies that fail to hold. Price can still rise, distribution is a process, not a day.',
   },
 ]
 
 const RULES = [
-  { r: 'Averages discount everything', n: 'Every known fundamental is already in the price. That is an assumption, not a fact — but it is the assumption the whole discipline rests on.' },
-  { r: 'Three trends', n: 'Primary (months to years), secondary (weeks, the corrections against it), minor (days, noise). A weekly chart holds more information per bar than a daily — a stronger signal that takes longer to form.' },
+  { r: 'Averages discount everything', n: 'Every known fundamental is already in the price. That is an assumption, not a fact. But it is the assumption the whole discipline rests on.' },
+  { r: 'Three trends', n: 'Primary (months to years), secondary (weeks, the corrections against it), minor (days, noise). A weekly chart holds more information per bar than a daily. A stronger signal that takes longer to form.' },
   { r: 'Three phases', n: 'Accumulation, public participation, distribution. The shape above.' },
   { r: 'Averages must confirm each other', n: 'Dow wanted the industrials and the rails to agree. The modern equivalent: if crude is rallying and the products are not, be suspicious.' },
   { r: 'Volume must confirm the trend', n: 'Price alone can mislead. A rally on falling volume is a rally with no one behind it.' },
@@ -74,7 +74,7 @@ export default function DowPhases() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Dow&apos;s three phases — who is buying from whom</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Dow&apos;s three phases, who is buying from whom</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Charles Dow&apos;s framework is not really about charts; it is about <strong className="text-slate-200">crowd
         psychology</strong>. A major trend moves through three phases, and in each one a different participant is on each side of
@@ -122,7 +122,7 @@ export default function DowPhases() {
           <circle key={i} cx={px(i + 1)} cy={py(CURVE[i + 1])} r={3.5} fill="none" stroke="#f59e0b" strokeWidth={1.5} />
         ))}
         <text x={ML + PW} y={MT + PH + 16} textAnchor="end" fill="#f59e0b" fontSize={9.5} className="font-mono">
-          ○ secondary corrections — against the primary trend, not the end of it
+          ○ secondary corrections, against the primary trend, not the end of it
         </text>
         <text x={ML} y={MT + PH + 16} fill="#64748b" fontSize={9.5} className="font-mono">time →</text>
       </svg>

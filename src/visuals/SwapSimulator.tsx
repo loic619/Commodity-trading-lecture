@@ -154,7 +154,7 @@ export default function SwapSimulator() {
               <>
                 <div className="text-slate-100 font-bold mb-1">NO PAYMENT</div>
                 <div>Floating ${fmt2(floating)} = Fixed ${fmt2(fixed)}</div>
-                <div className="text-slate-500 mt-1">The swap settles flat — no cash changes hands.</div>
+                <div className="text-slate-500 mt-1">The swap settles flat, no cash changes hands.</div>
               </>
             ) : aPays ? (
               <>

@@ -24,13 +24,13 @@ type Tier = {
 const TIERS: Tier[] = [
   {
     name: 'Farmer', where: 'Dak Lak',
-    buys: 'grows it — cash cost ≈ 45,000 VND/kg (≈ $1,765/t)',
+    buys: 'grows it, cash cost ≈ 45,000 VND/kg (≈ $1,765/t)',
     sells: '118,000 VND/kg (≈ $4,627/t) to the cooperative',
     form: 'VND/kg · outright',
-    margin: '≈ +$2,860/t over cash cost — at today’s historic prices the farmer captures by far the fattest margin in the chain',
+    margin: '≈ +$2,860/t over cash cost: at today’s historic prices the farmer captures by far the fattest margin in the chain',
     flat: true, diff: true,
     riskNote: 'Carries EVERYTHING from flowering to sale: flat price, differential, weather, and has no direct access to the futures market.',
-    hedge: 'No screen access — the only "hedges" are selling early, forward deals with the coop, or (increasingly) coop-run programs.',
+    hedge: 'No screen access. The only "hedges" are selling early, forward deals with the coop, or (increasingly) coop-run programs.',
     accent: '#34d399',
   },
   {
@@ -38,43 +38,43 @@ const TIERS: Tier[] = [
     buys: '118,000 VND/kg from farmers',
     sells: '120,200 VND/kg (≈ $4,714/t) to the exporter',
     form: 'VND/kg · outright, both sides',
-    margin: '≈ +$87/t — aggregation, quality sorting, logistics to HCM',
+    margin: '≈ +$87/t: aggregation, quality sorting, logistics to HCM',
     flat: true, diff: true,
-    riskNote: 'Both risks, but briefly — the coop’s protection is SPEED: buy and re-sell within days, back-to-back.',
+    riskNote: 'Both risks, but briefly. The coop’s protection is SPEED: buy and re-sell within days, back-to-back.',
     hedge: 'Back-to-back turnaround. Held stock is naked, so held stock is kept small.',
     accent: '#22d3ee',
   },
   {
     name: 'Exporter', where: 'Ho Chi Minh City',
-    buys: '120,200 VND/kg (≈ $4,714/t) — outright',
-    sells: 'FOB HCM at London Jan −$60 (≈ $4,740/t) — PTBF',
+    buys: '120,200 VND/kg (≈ $4,714/t), outright',
+    sells: 'FOB HCM at London Jan −$60 (≈ $4,740/t), PTBF',
     form: 'buys VND outright → sells FOB differential',
-    margin: '+$26/t — the origination margin',
+    margin: '+$26/t, the origination margin',
     flat: false, diff: true, fx: true,
-    riskNote: 'Hedges the futures leg at execution, so flat risk lives for minutes. What remains is the differential — and a risk nobody upstream had: CURRENCY. The exporter pays in VND but hedges and sells in USD; if the dollar weakens against the dong between purchase and receipt, the VND cost translates into more dollars and the $26 margin evaporates. Try it below.',
-    hedge: 'Sells London futures the moment the VND purchase is done; unwinds via EFP at the buyer’s fixing. The currency leg is hedged separately — USD/VND forwards (offshore, as NDFs: the dong is not freely deliverable).',
+    riskNote: 'Hedges the futures leg at execution, so flat risk lives for minutes. What remains is the differential. And a risk nobody upstream had: CURRENCY. The exporter pays in VND but hedges and sells in USD; if the dollar weakens against the dong between purchase and receipt, the VND cost translates into more dollars and the $26 margin evaporates. Try it below.',
+    hedge: 'Sells London futures the moment the VND purchase is done; unwinds via EFP at the buyer’s fixing. The currency leg is hedged separately, USD/VND forwards (offshore, as NDFs: the dong is not freely deliverable).',
     accent: '#f59e0b',
   },
   {
     name: 'Trade house', where: 'Geneva / Singapore desk',
-    buys: 'FOB HCM at Jan −$60 — PTBF',
-    sells: 'instore Antwerp at Jan +$120 (≈ $4,920/t) — PTBF',
-    form: 'differential in, differential out — plus freight & instore costs (~$170/t)',
-    margin: '+$50/t landed — thin, × hundreds of thousands of tonnes a year',
+    buys: 'FOB HCM at Jan −$60, PTBF',
+    sells: 'instore Antwerp at Jan +$120 (≈ $4,920/t), PTBF',
+    form: 'differential in, differential out, plus freight & instore costs (~$170/t)',
+    margin: '+$50/t landed: thin, × hundreds of thousands of tonnes a year',
     flat: false, diff: true,
     riskNote: 'Fully hedged flat book (margin calls and all); runs differential risk, freight risk and claims across the whole voyage. This is the tier where the ABCD-style giants operate.',
-    hedge: 'Futures for the flat leg; the diff, freight and quality risks are managed, not hedged — that is the trade house’s edge.',
+    hedge: 'Futures for the flat leg; the diff, freight and quality risks are managed, not hedged. That is the trade house’s edge.',
     accent: '#3b82f6',
   },
   {
     name: 'Roaster', where: 'Hamburg',
-    buys: 'instore at Jan +$120 — PTBF, buyer’s call (unfixed)',
+    buys: 'instore at Jan +$120, PTBF, buyer’s call (unfixed)',
     sells: 'roasted & retail-packed coffee at a consumer price set quarters ahead',
     form: 'buys PTBF → sells fixed retail: the exposure INVERTS',
-    margin: 'transformation margin — roasting, brand, distribution (not a trading margin)',
+    margin: 'transformation margin: roasting, brand, distribution (not a trading margin)',
     flat: true, diff: false,
     riskNote: 'The diff was locked at purchase; the FLAT leg floats until they fix. Selling at fixed retail prices against unfixed green coffee is real flat exposure.',
-    hedge: 'The fixing right is a timing option — exercised via EFP; big roasters overlay futures and collars on their whole book.',
+    hedge: 'The fixing right is a timing option: exercised via EFP; big roasters overlay futures and collars on their whole book.',
     accent: '#8b5cf6',
   },
 ]
@@ -112,7 +112,7 @@ function FxMiniSim() {
         The hidden third risk: currency
       </div>
       <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
-        The 120,200 VND/kg purchase is fixed — but the sale is in USD. Move the dollar between purchase day and payment day and watch what a &ldquo;fully hedged&rdquo; book does:
+        The 120,200 VND/kg purchase is fixed. But the sale is in USD. Move the dollar between purchase day and payment day and watch what a &ldquo;fully hedged&rdquo; book does:
       </p>
 
       <div className="mt-2 flex items-center gap-3">
@@ -147,7 +147,7 @@ function FxMiniSim() {
       </div>
 
       <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-        The futures hedge protects the <span className="text-slate-300">coffee</span> price, not the <span className="text-slate-300">currency</span>: every leg after the farm gate is in USD, so a weaker dollar makes the already-paid VND cost bigger in USD terms. Breakeven is USD/VND ≈ {breakeven.toLocaleString('en-US')} — a mere <span className="text-rose-300">−0.6% dollar slip erases the entire +$26/t origination margin</span>. That is why real exporters hedge the FX leg too.
+        The futures hedge protects the <span className="text-slate-300">coffee</span> price, not the <span className="text-slate-300">currency</span>: every leg after the farm gate is in USD, so a weaker dollar makes the already-paid VND cost bigger in USD terms. Breakeven is USD/VND ≈ {breakeven.toLocaleString('en-US')}: a mere <span className="text-rose-300">−0.6% dollar slip erases the entire +$26/t origination margin</span>. That is why real exporters hedge the FX leg too.
       </p>
     </div>
   )
@@ -209,7 +209,7 @@ export default function ParcelJourney() {
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-        Watch two things travel with the parcel: the <span className="text-slate-300">price form</span> mutates (VND outright → FOB differential → instore PTBF → fixed retail), and the <span className="text-slate-300">risk tiles</span> flip — the flat risk that the farmer carries naked is hedged away in the middle of the chain and re-appears, inverted, at the roaster who sells fixed retail against unfixed green. Every later topic in this course lives somewhere on this chain.
+        Watch two things travel with the parcel: the <span className="text-slate-300">price form</span> mutates (VND outright → FOB differential → instore PTBF → fixed retail), and the <span className="text-slate-300">risk tiles</span> flip, the flat risk that the farmer carries naked is hedged away in the middle of the chain and re-appears, inverted, at the roaster who sells fixed retail against unfixed green. Every later topic in this course lives somewhere on this chain.
       </p>
     </div>
   )

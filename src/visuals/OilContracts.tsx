@@ -24,16 +24,16 @@ type Contract = {
 }
 
 const CONTRACTS: Contract[] = [
-  { name: 'Nymex WTI', venue: 'CME', quality: 'Light sweet', delivery: 'Cushing, OK', expiry: '20th', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Physically delivered at an inland tank farm. That is what made negative prices possible in April 2020 — holders of an expiring contract had nowhere to put the oil.' },
-  { name: 'ICE WTI', venue: 'ICE', quality: 'Light sweet', delivery: 'Cushing, OK', expiry: '19th', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: true, kind: 'crude', note: 'The same underlying as Nymex WTI, but CASH-SETTLED against it — no delivery obligation, which is why many financial participants prefer it.' },
+  { name: 'Nymex WTI', venue: 'CME', quality: 'Light sweet', delivery: 'Cushing, OK', expiry: '20th', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Physically delivered at an inland tank farm. That is what made negative prices possible in April 2020, holders of an expiring contract had nowhere to put the oil.' },
+  { name: 'ICE WTI', venue: 'ICE', quality: 'Light sweet', delivery: 'Cushing, OK', expiry: '19th', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: true, kind: 'crude', note: 'The same underlying as Nymex WTI, but CASH-SETTLED against it. No delivery obligation, which is why many financial participants prefer it.' },
   { name: 'ICE Brent', venue: 'ICE', quality: 'North Sea', delivery: 'North Sea', expiry: '30th', monthsBefore: 2, lot: '1,000 bbl', bbl: 1000, cash: true, kind: 'crude', note: 'The world benchmark, and cash-settled. Note the M-2 expiry: the July contract dies at the end of MAY. Hedge a July cargo and you are already trading a contract two months ahead of your barrels.' },
   { name: 'DME Oman', venue: 'DME', quality: 'Oman crude', delivery: 'Oman', expiry: '31st', monthsBefore: 2, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Physically delivered, and the main exchange-traded route into a medium sour Middle Eastern barrel.' },
   { name: 'IFAD Murban', venue: 'IFAD', quality: 'Murban', delivery: 'Fujairah', expiry: '31st', monthsBefore: 2, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'The newest of them. Abu Dhabi moved Murban onto its own exchange to price it directly rather than as a differential to someone else’s benchmark.' },
-  { name: 'ICE Gasoil', venue: 'ICE', quality: 'Heating oil', delivery: 'ARA', expiry: '12th', monthsBefore: 0, lot: '100 MT', bbl: null, cash: false, kind: 'product', note: 'The European distillate benchmark — and the odd one out on units: 100 METRIC TONNES, not barrels. Size a diesel hedge in barrels here and you will be out by a factor of about 7.45.' },
-  { name: 'Nymex Heating Oil', venue: 'CME', quality: 'Heating oil', delivery: 'New York Harbour', expiry: '31st', monthsBefore: 1, lot: '42,000 gal', bbl: 1000, cash: false, kind: 'product', note: 'US distillate, quoted in cents per gallon. 42,000 gallons is 1,000 barrels — the same clip as crude, in different clothes.' },
-  { name: 'Nymex RBOB', venue: 'CME', quality: 'Gasoline blendstock', delivery: 'New York Harbour', expiry: '31st', monthsBefore: 1, lot: '42,000 gal', bbl: 1000, cash: false, kind: 'product', note: 'The US gasoline contract. Blendstock, not finished gasoline — it is blended with ethanol downstream, which is why the specification says RBOB.' },
-  { name: 'ICE WTI Midland', venue: 'ICE', quality: 'Permian WTI', delivery: 'USGC', expiry: '22nd', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Waterborne WTI at the Gulf Coast — exportable, unlike Cushing. This is the grade that joined the Brent basket, which is how American crude ended up inside the world’s benchmark.' },
-  { name: 'INE Shanghai', venue: 'INE', quality: 'Medium sour', delivery: 'Shanghai', expiry: '31st', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Priced in YUAN and deliverable into bonded Chinese storage — the one major crude contract not denominated in dollars.' },
+  { name: 'ICE Gasoil', venue: 'ICE', quality: 'Heating oil', delivery: 'ARA', expiry: '12th', monthsBefore: 0, lot: '100 MT', bbl: null, cash: false, kind: 'product', note: 'The European distillate benchmark, and the odd one out on units: 100 METRIC TONNES, not barrels. Size a diesel hedge in barrels here and you will be out by a factor of about 7.45.' },
+  { name: 'Nymex Heating Oil', venue: 'CME', quality: 'Heating oil', delivery: 'New York Harbour', expiry: '31st', monthsBefore: 1, lot: '42,000 gal', bbl: 1000, cash: false, kind: 'product', note: 'US distillate, quoted in cents per gallon. 42,000 gallons is 1,000 barrels: the same clip as crude, in different clothes.' },
+  { name: 'Nymex RBOB', venue: 'CME', quality: 'Gasoline blendstock', delivery: 'New York Harbour', expiry: '31st', monthsBefore: 1, lot: '42,000 gal', bbl: 1000, cash: false, kind: 'product', note: 'The US gasoline contract. Blendstock, not finished gasoline. It is blended with ethanol downstream, which is why the specification says RBOB.' },
+  { name: 'ICE WTI Midland', venue: 'ICE', quality: 'Permian WTI', delivery: 'USGC', expiry: '22nd', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Waterborne WTI at the Gulf Coast, exportable, unlike Cushing. This is the grade that joined the Brent basket, which is how American crude ended up inside the world’s benchmark.' },
+  { name: 'INE Shanghai', venue: 'INE', quality: 'Medium sour', delivery: 'Shanghai', expiry: '31st', monthsBefore: 1, lot: '1,000 bbl', bbl: 1000, cash: false, kind: 'crude', note: 'Priced in YUAN and deliverable into bonded Chinese storage: the one major crude contract not denominated in dollars.' },
 ]
 
 type Filter = 'all' | 'crude' | 'products' | 'cash'
@@ -130,14 +130,14 @@ export default function OilContracts() {
           </p>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
             {c.bbl
-              ? 'A 700,000 bbl North Sea cargo is 700 lots — the worked example in the next section.'
+              ? 'A 700,000 bbl North Sea cargo is 700 lots: the worked example in the next section.'
               : 'Watch the unit. ICE Gasoil is the only one here sized in tonnes, so a hedge sized in barrels would be wrong by the density factor.'}
           </p>
         </div>
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Two things worth memorising. <strong className="text-violet-200">ICE Brent and ICE WTI settle in cash</strong> — there is no
+        Two things worth memorising. <strong className="text-violet-200">ICE Brent and ICE WTI settle in cash</strong>: there is no
         truck of crude at the end, only a settlement against the index. And <strong className="text-amber-200">Brent expires
         M−2</strong>: the July contract dies at the end of May, so a hedger covering July barrels is already two months ahead of the
         oil. That gap is timing risk, and it is the first of the two residuals the rest of this module exists to manage.

@@ -4,7 +4,7 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
   heading: { label: 'Eyebrow · heading', value: 'Crude supply vs demand by region · 2024 (mb/d)' },
-  caption: { label: 'Caption', multiline: true, value: 'The Middle East and Russia produce far more than they burn; Asia-Pacific and Europe burn far more than they produce — so crude flows East.' },
+  caption: { label: 'Caption', multiline: true, value: 'The Middle East and Russia produce far more than they burn; Asia-Pacific and Europe burn far more than they produce, so crude flows East.' },
   source: { label: 'Source note', value: 'Energy Institute' },
 })
 

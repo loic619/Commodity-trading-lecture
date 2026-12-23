@@ -22,7 +22,7 @@ const ROWS = [
   'Loading at seller’s premises',
   'Export clearance & formalities',
   'Pre-carriage to port or terminal',
-  'Delivery point — handover, alongside, or on board',
+  'Delivery point: handover, alongside, or on board',
   'Main carriage (freight)',
   'Insurance',
   'Import clearance & duty',
@@ -39,7 +39,7 @@ type Term = {
   coffee: boolean
   cells: Who[]
   riskRow: number        // index in ROWS where risk changes hands
-  delivery: string       // the exact delivery wording — where risk actually passes
+  delivery: string       // the exact delivery wording, where risk actually passes
   insurance: string
   note: string
 }
@@ -49,7 +49,7 @@ const TERMS: Term[] = [
     key: 'exw', name: 'EXW', full: 'Ex Works', group: 'E', mode: 'any', coffee: false,
     cells: ['S', 'B', 'B', 'B', 'B', 'B', '-', 'B', 'B', 'B'],
     riskRow: 0,
-    delivery: 'At the seller’s premises, placed at the buyer’s disposal — explicitly NOT loaded onto the collecting vehicle.',
+    delivery: 'At the seller’s premises, placed at the buyer’s disposal: explicitly NOT loaded onto the collecting vehicle.',
     insurance: 'Neither party is obliged to insure.',
     note: 'The buyer even handles export clearance in their own seller’s country, which is why ICC suggests FCA instead for anything crossing a border.',
   },
@@ -57,15 +57,15 @@ const TERMS: Term[] = [
     key: 'fca', name: 'FCA', full: 'Free Carrier', group: 'F', mode: 'any', coffee: true,
     cells: ['S', 'S', 'S', 'S', 'S', 'B', '-', 'B', 'B', 'B'],
     riskRow: 4,
-    delivery: 'On handover to the carrier the buyer nominated — loaded on the collecting vehicle at the seller’s premises, or ready for unloading at the named terminal.',
+    delivery: 'On handover to the carrier the buyer nominated: loaded on the collecting vehicle at the seller’s premises, or ready for unloading at the named terminal.',
     insurance: 'Neither party is obliged to insure.',
-    note: 'The term ICC recommends for containers, and the one coffee stubbornly refuses to use. Under FOB the seller keeps the risk until the box is on board — days after losing physical control of it at the yard.',
+    note: 'The term ICC recommends for containers, and the one coffee stubbornly refuses to use. Under FOB the seller keeps the risk until the box is on board: days after losing physical control of it at the yard.',
   },
   {
     key: 'fas', name: 'FAS', full: 'Free Alongside Ship', group: 'F', mode: 'sea', coffee: false,
     cells: ['S', 'S', 'S', 'S', 'S', 'B', '-', 'B', 'B', 'B'],
     riskRow: 4,
-    delivery: 'Alongside the vessel at the named port of shipment — on the quay or on a lighter, NOT on board.',
+    delivery: 'Alongside the vessel at the named port of shipment: on the quay or on a lighter, NOT on board.',
     insurance: 'Neither party is obliged to insure.',
     note: 'A bulk term: grain, ore, heavy project cargo. The gap between quay and hold is the buyer’s, and lifting damage lands on their side of the line.',
   },
@@ -75,14 +75,14 @@ const TERMS: Term[] = [
     riskRow: 4,
     delivery: 'On board the vessel at the named port of shipment.',
     insurance: 'Neither party is obliged to insure.',
-    note: 'The “ship’s rail” test was retired in Incoterms 2010 — the criterion has been ON BOARD ever since. Formally a maritime bulk term; for containers ICC says FCA.',
+    note: 'The “ship’s rail” test was retired in Incoterms 2010. the criterion has been ON BOARD ever since. Formally a maritime bulk term; for containers ICC says FCA.',
   },
   {
     key: 'cpt', name: 'CPT', full: 'Carriage Paid To', group: 'C', mode: 'any', coffee: false,
     cells: ['S', 'S', 'S', 'S', 'S', 'S', '-', 'B', 'S', 'B'],
     riskRow: 4,
-    delivery: 'On handover to the FIRST carrier — even though the seller has paid the carriage all the way to the named destination.',
-    insurance: 'Neither party is obliged to insure — and the seller is paying for a voyage the buyer is carrying.',
+    delivery: 'On handover to the FIRST carrier, even though the seller has paid the carriage all the way to the named destination.',
+    insurance: 'Neither party is obliged to insure. And the seller is paying for a voyage the buyer is carrying.',
     note: 'The any-mode twin of CFR. The split between cost and risk is the same, and just as easy to miss.',
   },
   {
@@ -97,7 +97,7 @@ const TERMS: Term[] = [
     key: 'cfr', name: 'CFR', full: 'Cost and Freight', group: 'C', mode: 'sea', coffee: true,
     cells: ['S', 'S', 'S', 'S', 'S', 'S', '-', 'B', 'B', 'B'],
     riskRow: 4,
-    delivery: 'On board at the port of shipment — while the seller pays the freight to the destination port.',
+    delivery: 'On board at the port of shipment, while the seller pays the freight to the destination port.',
     insurance: 'Neither party is obliged to insure. This is the gap.',
     note: 'A cargo lost mid-ocean is the BUYER’s loss, on a voyage the SELLER booked, and possibly with no policy behind it at all.',
   },
@@ -105,7 +105,7 @@ const TERMS: Term[] = [
     key: 'cif', name: 'CIF', full: 'Cost, Insurance and Freight', group: 'C', mode: 'sea', coffee: true,
     cells: ['S', 'S', 'S', 'S', 'S', 'S', 'S', 'B', 'B', 'B'],
     riskRow: 4,
-    delivery: 'On board at the port of shipment — while the seller pays freight AND insurance to the destination port.',
+    delivery: 'On board at the port of shipment, while the seller pays freight AND insurance to the destination port.',
     insurance: 'Seller, but MINIMUM cover only (Institute Cargo Clauses C). For all-risks you must say so in the contract.',
     note: 'Read the column: the seller’s badges run three rows past the risk line. That is the whole point of CIF, and the thing students collapse into one transfer.',
   },
@@ -113,15 +113,15 @@ const TERMS: Term[] = [
     key: 'dap', name: 'DAP', full: 'Delivered at Place', group: 'D', mode: 'any', coffee: true,
     cells: ['S', 'S', 'S', 'S', 'S', 'S', '-', 'B', 'S', 'B'],
     riskRow: 8,
-    delivery: 'At the named place in the buyer’s country, ready for unloading — risk runs with the goods the whole way.',
+    delivery: 'At the named place in the buyer’s country, ready for unloading, risk runs with the goods the whole way.',
     insurance: 'No obligation, but the seller carries the risk to destination and would be reckless not to insure.',
-    note: '“Delivered” does not mean “cleared”. Import clearance and duty stay with the buyer — get that wrong and the cargo sits at customs.',
+    note: '“Delivered” does not mean “cleared”. Import clearance and duty stay with the buyer, get that wrong and the cargo sits at customs.',
   },
   {
     key: 'dpu', name: 'DPU', full: 'Delivered at Place Unloaded', group: 'D', mode: 'any', coffee: false,
     cells: ['S', 'S', 'S', 'S', 'S', 'S', '-', 'B', 'S', 'S'],
     riskRow: 9,
-    delivery: 'At the named place, UNLOADED — the only Incoterm that obliges the seller to unload.',
+    delivery: 'At the named place, UNLOADED: the only Incoterm that obliges the seller to unload.',
     insurance: 'No obligation; the seller carries the risk through unloading.',
     note: 'Renamed from DAT in Incoterms 2020 and widened: the place no longer has to be a terminal.',
   },
@@ -131,7 +131,7 @@ const TERMS: Term[] = [
     riskRow: 8,
     delivery: 'At the named place, import cleared and duty paid, ready for unloading.',
     insurance: 'No obligation; the seller carries everything to destination.',
-    note: 'Maximum seller obligation — and a tax trap: it forces the seller to clear customs and often to register for VAT in a country where they have no presence.',
+    note: 'Maximum seller obligation, and a tax trap: it forces the seller to clear customs and often to register for VAT in a country where they have no presence.',
   },
 ]
 
@@ -162,12 +162,12 @@ export default function IncotermsMatrix() {
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">
-        Who does what — {coffeeOnly ? 'the five terms coffee uses' : 'the eleven terms side by side'}
+        Who does what, {coffeeOnly ? 'the five terms coffee uses' : 'the eleven terms side by side'}
       </div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         The ladder above takes one term apart. This is the whole table: every obligation as a row, every Incoterm as a column.
         The amber line in each column is where <strong className="text-amber-300">risk</strong> changes hands. Read down any C-term and
-        you will see the seller’s badges <strong className="text-slate-200">continue below that line</strong> — cost running on after risk
+        you will see the seller’s badges <strong className="text-slate-200">continue below that line</strong>, cost running on after risk
         has already gone.
       </p>
 
@@ -185,7 +185,7 @@ export default function IncotermsMatrix() {
         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-500">
           <span><span className="mr-1 inline-block rounded bg-cyan-400/15 px-1.5 py-0.5 font-bold text-cyan-300">S</span> seller</span>
           <span><span className="mr-1 inline-block rounded bg-violet-400/15 px-1.5 py-0.5 font-bold text-violet-300">B</span> buyer</span>
-          <span><span className="mr-1 inline-block rounded bg-white/[0.06] px-1.5 py-0.5 font-bold text-slate-500">—</span> neither is obliged</span>
+          <span><span className="mr-1 inline-block rounded bg-white/[0.06] px-1.5 py-0.5 font-bold text-slate-500">·</span> neither is obliged</span>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ export default function IncotermsMatrix() {
                         }`}
                         title={v === 'S' ? 'seller' : v === 'B' ? 'buyer' : 'neither party is obliged'}
                       >
-                        {v === '-' ? '—' : v}
+                        {v === '-' ? '·' : v}
                       </span>
                     </td>
                   )
@@ -260,9 +260,9 @@ export default function IncotermsMatrix() {
       <div className="mt-4 grid grid-cols-1 items-start gap-3 md:grid-cols-[1.1fr_1fr]">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="font-mono text-sm font-bold text-slate-100">
-            {active.name} — {active.full}
+            {active.name}, {active.full}
             <span className="ml-2 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-normal text-slate-400">
-              {active.group} — {GROUP_LABEL[active.group].toLowerCase()}
+              {active.group}, {GROUP_LABEL[active.group].toLowerCase()}
             </span>
             <span className="ml-1.5 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-normal text-slate-400">
               {active.mode === 'sea' ? 'sea & inland waterway only' : 'any mode'}
@@ -277,7 +277,7 @@ export default function IncotermsMatrix() {
           <p className="mt-3 border-t border-white/[0.06] pt-2.5 font-mono text-[11px] leading-relaxed text-slate-400">
             The seller carries <strong className="text-white">{sellerRows} of the {ROWS.length}</strong> obligations
             {costPastRisk > 0 ? (
-              <> — and <strong className="text-amber-300">{costPastRisk}</strong> of them fall after risk has already passed to the buyer.</>
+              <>, and <strong className="text-amber-300">{costPastRisk}</strong> of them fall after risk has already passed to the buyer.</>
             ) : (
               <>, all of them on their own side of the risk line.</>
             )}
@@ -291,7 +291,7 @@ export default function IncotermsMatrix() {
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Two habits worth leaving with. First, an Incoterm is <strong className="text-slate-200">meaningless without its named place</strong> —
+        Two habits worth leaving with. First, an Incoterm is <strong className="text-slate-200">meaningless without its named place</strong>:
         “CIF” is not a term, “CIF Antwerp” is. Second, the term settles cost, risk and paperwork, but it does{' '}
         <strong className="text-slate-200">not</strong> decide when title passes or when you get paid; that is the sale contract and the
         payment terms, and traders who assume otherwise discover it during a claim.

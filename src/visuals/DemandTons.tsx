@@ -36,7 +36,7 @@ const FACTORS: Factor[] = [
     inertia: 'Moves about +0.9% a year, and it is known years in advance. It sets the floor under demand and never explains a price spike.',
     drivers: [
       'Population growth in consuming countries sets the floor under consumption',
-      'Growth is fastest where consumption per head is lowest — Asia and Africa',
+      'Growth is fastest where consumption per head is lowest, Asia and Africa',
       'Urbanisation, which raises out-of-home consumption independently of population',
       'Ageing in mature markets: flat population, but higher per-head spend on quality',
     ],
@@ -48,12 +48,12 @@ const FACTORS: Factor[] = [
     min: 60, max: 220, step: 1,
     fmt: v => v.toFixed(0) + ' cups/yr',
     color: '#f59e0b',
-    inertia: 'The habit itself — and habits change over a decade, not a quarter. This is where almost all real demand growth comes from.',
+    inertia: 'The habit itself, and habits change over a decade, not a quarter. This is where almost all real demand growth comes from.',
     drivers: [
       'The drinking habit, growing fastest in origin countries and across Asia',
-      'Purchasing power — inflation against wages. Coffee is a luxury in low-income markets, a staple in rich ones',
+      'Purchasing power, inflation against wages. Coffee is a luxury in low-income markets, a staple in rich ones',
       'Coffee culture: specialty, out-of-home, the café as a social venue',
-      'Substitution at the margin — tea, energy drinks, ready-to-drink',
+      'Substitution at the margin, tea, energy drinks, ready-to-drink',
       'Nordic countries drink roughly four times the world average: the ceiling is a long way up',
     ],
   },
@@ -68,7 +68,7 @@ const FACTORS: Factor[] = [
     drivers: [
       'Brew method: espresso, filter, instant and capsules use very different quantities',
       'Capsules dose precisely and tend to use LESS green coffee per cup than filter',
-      'Instant coffee stretches the furthest per gram — and is where robusta concentrates',
+      'Instant coffee stretches the furthest per gram, and is where robusta concentrates',
       'Specialty and third-wave brewing dose heavier',
       'Roast loss: green-to-roasted shrinkage of roughly 15–18% sits inside this number',
     ],
@@ -80,12 +80,12 @@ const FACTORS: Factor[] = [
     min: 25, max: 55, step: 1,
     fmt: v => v.toFixed(0) + '%',
     color: '#8b5cf6',
-    inertia: 'This one does NOT change the total — it splits it. Which is exactly why it moves the arabica-robusta spread rather than the flat price.',
+    inertia: 'This one does NOT change the total: it splits it. Which is exactly why it moves the arabica-robusta spread rather than the flat price.',
     drivers: [
       'Roasters reformulate towards robusta when the arabica premium gets wide enough',
       'Reformulation is slow and sticky: recipes, consumer taste and label claims all resist it',
       'Instant and commercial blends carry most of the robusta',
-      'A blend shift is a SPREAD trade, not a flat-price trade — it moves New York against London',
+      'A blend shift is a SPREAD trade, not a flat-price trade. It moves New York against London',
       'Once a roaster has reformulated down, they are slow to reformulate back up',
     ],
   },
@@ -147,7 +147,7 @@ export default function DemandTons() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The consumption multiplication — world, 2024/25</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The consumption multiplication, world, 2024/25</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Demand is a multiplication too, and it looks reassuringly like the supply one. The difference is the <strong className="text-slate-200">speed</strong>:
         every factor here moves in single-digit percents per decade. Click a factor to see what bends it.
@@ -178,7 +178,7 @@ export default function DemandTons() {
         </div>
       </div>
 
-      {/* the two splits — neither changes the total */}
+      {/* the two splits: neither changes the total */}
       <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
         <button
           type="button" onClick={() => setSel('robusta')}
@@ -187,7 +187,7 @@ export default function DemandTons() {
           }`}
           style={sel === 'robusta' ? { borderColor: '#8b5cf688' } : undefined}
         >
-          <div className="font-mono text-[11px] uppercase tracking-wide text-violet-300">The blend — splits, does not scale</div>
+          <div className="font-mono text-[11px] uppercase tracking-wide text-violet-300">The blend, splits, does not scale</div>
           <div className="mt-1 flex gap-4 font-mono text-sm tabular-nums">
             <span className="text-white">robusta <strong className="text-violet-300">{robustaBags.toFixed(1)}</strong></span>
             <span className="text-white">arabica <strong className="text-violet-300">{arabicaBags.toFixed(1)}</strong></span>
@@ -205,7 +205,7 @@ export default function DemandTons() {
             <span className="text-white">origin <strong className="text-slate-200">{originBags.toFixed(1)}</strong></span>
           </div>
           <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-slate-500">
-            Origin consumption is roughly 30% of the world total and growing — Brazil drinks a top-two share of the world’s coffee itself.
+            Origin consumption is roughly 30% of the world total and growing: Brazil drinks a top-two share of the world’s coffee itself.
           </p>
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function DemandTons() {
 
         {/* what bends the selected factor */}
         <div className="rounded-xl border p-3.5" style={{ borderColor: factor.color + '55', backgroundColor: factor.color + '0d' }}>
-          <div className="font-mono text-sm font-bold" style={{ color: factor.color }}>{factor.label} — what bends it</div>
+          <div className="font-mono text-sm font-bold" style={{ color: factor.color }}>{factor.label}, what bends it</div>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">{factor.inertia}</p>
           <ul className="mt-2.5 space-y-1.5">
             {factor.drivers.map((d, i) => (
@@ -234,14 +234,14 @@ export default function DemandTons() {
           </ul>
           <p className="mt-3 border-t border-white/10 pt-2 font-mono text-xs leading-relaxed text-slate-300">
             Yardstick: <strong className="text-white">one extra cup</strong> per person per year ={' '}
-            <strong style={{ color: factor.color }}>{perCup.toFixed(1)} m bags</strong> — about a year of world demand growth, and roughly
+            <strong style={{ color: factor.color }}>{perCup.toFixed(1)} m bags</strong>: about a year of world demand growth, and roughly
             what a single bad flowering takes off the supply side in a week.
           </p>
         </div>
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Demand moves slowly and almost never backwards — the only annual declines in decades came from price shocks and 2020. That
+        Demand moves slowly and almost never backwards: the only annual declines in decades came from price shocks and 2020. That
         inertia is the reason <strong className="text-slate-200">supply does most of the price-setting</strong>: when you see a big move on the
         screen, look left on the balance sheet first.
       </p>

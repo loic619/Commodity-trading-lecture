@@ -14,9 +14,9 @@ const VIEW: Record<Seat, { title: string; color: string; sees: string[]; blind: 
     sees: [
       'Their OWN fleet: positions, TCE targets, next open dates',
       'The orders brokers choose to show them',
-      'Published fixtures and index levels — yesterday’s market',
+      'Published fixtures and index levels, yesterday’s market',
     ],
-    blind: 'How many OTHER ships are quietly offered on the same cargo — the competition is invisible until the counter tells them.',
+    blind: 'How many OTHER ships are quietly offered on the same cargo. The competition is invisible until the counter tells them.',
   },
   broker: {
     title: 'From the broker’s chair', color: '#8b5cf6',
@@ -25,16 +25,16 @@ const VIEW: Record<Seat, { title: string; color: string; sees: string[]; blind: 
       'Who is close on which cargo, and at what level talks stalled',
       'The flow: which routes are tightening TODAY, before the indices print',
     ],
-    blind: 'Nothing structural — which is the point. The broker sells the whole board back to players who each see one row. Commission (1.25% per broker, owner pays) prices that sight.',
+    blind: 'Nothing structural, which is the point. The broker sells the whole board back to players who each see one row. Commission (1.25% per broker, owner pays) prices that sight.',
   },
   charterer: {
     title: 'From the charterer’s chair', color: '#f59e0b',
     sees: [
       'Their OWN cargo programme and budget levels',
       'The ships brokers offer against their order',
-      'Last done on comparable stems — the negotiation anchor',
+      'Last done on comparable stems, the negotiation anchor',
     ],
-    blind: 'How long the ships list REALLY is for their dates — a laycan with one candidate prices very differently from one with five, and only the broker knows which it is.',
+    blind: 'How long the ships list REALLY is for their dates, a laycan with one candidate prices very differently from one with five, and only the broker knows which it is.',
   },
 }
 
@@ -47,7 +47,7 @@ export default function BrokerNetwork() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">The market&rsquo;s plumbing — who sees what</div>
+      <div className="eyebrow mb-3 text-brand-cyan">The market&rsquo;s plumbing, who sees what</div>
 
       <svg viewBox="0 0 560 180" className="w-full" style={{ maxHeight: '200px' }}>
         {/* owners column */}

@@ -356,10 +356,10 @@ export default function SectionReader({ sections, moduleSlug, topicTitle, topicI
             ← Back
           </button>
 
-          {/* Dot navigation — or the live lock */}
+          {/* Dot navigation, or the live lock */}
           {liveLocked ? (
             <span className="rounded-full border border-rose-500/40 bg-rose-500/[0.08] px-3 py-1 font-mono text-[11px] text-rose-300">
-              ● LIVE session in progress — navigation locked until it ends
+              ● LIVE session in progress, navigation locked until it ends
             </span>
           ) : (
             <div className="flex flex-wrap items-center justify-center gap-1.5">
@@ -396,7 +396,7 @@ export default function SectionReader({ sections, moduleSlug, topicTitle, topicI
           editedCount={changeCount}
           tsFileName={`${topicId}.sections.txt`}
           jsonFileName="slide-edits.json"
-          sourceHint={<>Replace the <code className="rounded bg-white/[0.06] px-1 text-brand-cyan">sections: [ … ]</code> array in <code className="rounded bg-white/[0.06] px-1 text-brand-cyan">src/content/module-{moduleId}/…{topicId}.ts</code> with the block below — it already includes your inserted slides in order.</>}
+          sourceHint={<>Replace the <code className="rounded bg-white/[0.06] px-1 text-brand-cyan">sections: [ … ]</code> array in <code className="rounded bg-white/[0.06] px-1 text-brand-cyan">src/content/module-{moduleId}/…{topicId}.ts</code> with the block below. It already includes your inserted slides in order.</>}
           onClose={() => setShowExport(false)}
           onResetAll={handleResetAll}
         />

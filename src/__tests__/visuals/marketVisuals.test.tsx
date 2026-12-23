@@ -75,7 +75,7 @@ test('PtbfMechanics exporter trade: VND buy → hedge sets buying diff → FOB s
   // Physical +$34.1/t (4,740 − 4,705.9) on 5 containers = 96 t → +$3,275; futures $0
   expect(text).toContain('+$34.1')
   expect(text).toContain('+$3,275')
-  expect(text).toContain('FLAT — trade complete')
+  expect(text).toContain('FLAT, trade complete')
   // The price graph pinned a point per action (with its side and time) and annotates the hedge→fix leg
   expect(text).toContain('action 2 (sell) · T2 · $4,800')
   expect(text).toContain('futures leg +$0/t')
@@ -83,7 +83,7 @@ test('PtbfMechanics exporter trade: VND buy → hedge sets buying diff → FOB s
   expect(text).toContain('outright (fut + diff)')
 })
 
-test('PtbfMechanics importer trade: 5 steps — diff, freight, fix+hedge, EUR sale, buy-back', () => {
+test('PtbfMechanics importer trade: 5 steps, diff, freight, fix+hedge, EUR sale, buy-back', () => {
   const { container } = render(<PtbfMechanics />)
   fireEvent.click(screen.getByRole('button', { name: /Importer: buy FOB/ }))
   // The spot-sale tile quotes the FOB-equivalent diff: 4,920 − 4,800 − 70 − 100 = −$50
@@ -115,15 +115,15 @@ test('PtbfMechanics importer trade: 5 steps — diff, freight, fix+hedge, EUR sa
   expect(text).toContain('+$180')
   expect(text).toContain('−$170')
   expect(text).toContain('+$960')
-  expect(text).toContain('FLAT — trade complete')
+  expect(text).toContain('FLAT, trade complete')
 })
 
-test('PtbfMechanics intermediate level: sell the diff first — and even buy futures outright', () => {
+test('PtbfMechanics intermediate level: sell the diff first, and even buy futures outright', () => {
   const { container } = render(<PtbfMechanics />)
   fireEvent.click(screen.getByRole('button', { name: /Intermediate/ }))
   // Buying futures with NO short to cover is allowed here — the student must know why
   expect(screen.getByRole('button', { name: 'Buy futures (Load & fix)' })).toBeEnabled()
-  expect(container.textContent).toContain('no short — going NAKED LONG')
+  expect(container.textContent).toContain('no short, going NAKED LONG')
   // Selling FOB BEFORE buying physical is allowed on this level
   fireEvent.click(screen.getByRole('button', { name: 'Sell FOB HCM' }))
   expect(container.textContent).toContain('Sold FOB')
@@ -131,7 +131,7 @@ test('PtbfMechanics intermediate level: sell the diff first — and even buy fut
   fireEvent.click(screen.getByRole('button', { name: 'Buy G2 spot HCM' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures (Load & fix)' }))
-  expect(container.textContent).toContain('FLAT — trade complete')
+  expect(container.textContent).toContain('FLAT, trade complete')
   expect(container.textContent).toContain('+$3,275')
 })
 
@@ -157,7 +157,7 @@ test('PtbfMechanics intermediate live: booked business auto-fixes after 10 s wit
   }
 })
 
-test('PtbfMechanics live: maintenance margin caps the hedge — no unlimited over-hedging', () => {
+test('PtbfMechanics live: maintenance margin caps the hedge: no unlimited over-hedging', () => {
   jest.useFakeTimers()
   try {
     const { container } = render(<PtbfMechanics />)
@@ -170,11 +170,11 @@ test('PtbfMechanics live: maintenance margin caps the hedge — no unlimited ove
     // Four hedge clips of 60 lots: initial margin 240 × $6k = $1,440,000
     fireEvent.change(screen.getByRole('spinbutton', { name: 'Hedge volume (lots)' }), { target: { value: '60' } })
     fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
-    expect(container.textContent).toContain('incl. margin $360,000')
+    expect(container.textContent).toContain('incl. Margin $360,000')
     fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
     fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
     fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
-    expect(container.textContent).toContain('incl. margin $1,440,000')
+    expect(container.textContent).toContain('incl. Margin $1,440,000')
     // A fifth 60-lot clip needs $360k more — only ~$227k left: blocked
     expect(screen.getByRole('button', { name: 'Sell futures' })).toBeDisabled()
     expect(container.textContent).toContain('no margin')
@@ -236,7 +236,7 @@ test('PtbfMechanics advanced: grade choice adjusts both legs, sales go through t
   expect(screen.queryByRole('button', { name: 'Tender to exchange' })).toBeNull()
   // On Advanced the free FOB sell button is GONE: the mailbox sells
   expect(screen.queryByRole('button', { name: 'Sell FOB HCM' })).toBeNull()
-  expect(container.textContent).toContain('Mailbox — customer tenders')
+  expect(container.textContent).toContain('Mailbox, customer tenders')
   // Originate G3: −$70 on cost, −$90 on the sale ladder
   fireEvent.click(screen.getByRole('button', { name: 'Grade G3' }))
   fireEvent.click(screen.getByRole('button', { name: 'Buy G3 spot HCM' }))
@@ -249,10 +249,10 @@ test('PtbfMechanics advanced: grade choice adjusts both legs, sales go through t
   expect(container.textContent).toContain('5 bx @ −$150')
   // Square the futures → the book completes
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures (Load & fix)' }))
-  expect(container.textContent).toContain('FLAT — trade complete')
+  expect(container.textContent).toContain('FLAT, trade complete')
 })
 
-test('PtbfMechanics advanced importer: the freight market — ship to the port your customer buys in', () => {
+test('PtbfMechanics advanced importer: the freight market, ship to the port your customer buys in', () => {
   const { container } = render(<PtbfMechanics />)
   fireEvent.click(screen.getByRole('button', { name: /Advanced/ }))
   fireEvent.click(screen.getByRole('button', { name: /Importer: buy FOB/ }))
@@ -276,7 +276,7 @@ test('PtbfMechanics advanced importer: the freight market — ship to the port y
   fireEvent.click(screen.getByRole('button', { name: 'Fulfill Ueshima Coffee' }))
   expect(container.textContent).toContain('5 bx @ $5,006')
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures' }))
-  expect(container.textContent).toContain('FLAT — trade complete')
+  expect(container.textContent).toContain('FLAT, trade complete')
 })
 
 test('PtbfMechanics advanced live: customer tenders arrive with the mail and expire', () => {
@@ -314,7 +314,7 @@ test('PtbfMechanics advanced importer: tendering needs the freight booked, then 
   expect(container.textContent).toContain('5 bx @ $4,705')
   // Buying back the shorts squares the book — the tender WAS the spot sale
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures' }))
-  expect(container.textContent).toContain('FLAT — trade complete')
+  expect(container.textContent).toContain('FLAT, trade complete')
 })
 
 test('PtbfMechanics: the flat-risk meter charges naked speculation on the risk-adjusted score', () => {
@@ -392,7 +392,7 @@ test('PtbfMechanics: a physical short book gets a 3-month cover deadline on the 
   }
 })
 
-test('PtbfMechanics importer: the short book works too — sell spot first, cover deadline runs', () => {
+test('PtbfMechanics importer: the short book works too, sell spot first, cover deadline runs', () => {
   jest.useFakeTimers()
   try {
     const { container } = render(<PtbfMechanics />)
@@ -494,7 +494,7 @@ test('PtbfMechanics live market: predetermined path, no typing, round-stamped bl
 test('PtbfMechanics: typed values beyond the slider scale are accepted', () => {
   const { container } = render(<PtbfMechanics />)
   // 6,500 is beyond the slider max of 6,000 — typing must still work
-  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures — hedge leg/ }), { target: { value: '6500' } })
+  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures: hedge leg/ }), { target: { value: '6500' } })
   fireEvent.click(screen.getByRole('button', { name: 'Buy G2 spot HCM' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
   expect(container.textContent).toContain('10 lots @ $6,500') // book table: Futures selling tile
@@ -505,14 +505,14 @@ test('PtbfMechanics: typed values beyond the slider scale are accepted', () => {
 test('PtbfMechanics: the two futures legs stay independent through the fix', () => {
   const { container } = render(<PtbfMechanics />)
   // Type the hedge-leg futures level directly instead of sliding
-  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures — hedge leg/ }), { target: { value: '5000' } })
+  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures: hedge leg/ }), { target: { value: '5000' } })
   fireEvent.click(screen.getByRole('button', { name: 'Buy G2 spot HCM' }))
   fireEvent.click(screen.getByRole('button', { name: 'Sell futures' }))
   // Hedge books at 5,000; buying diff = 4,705.9 − 5,000 = −$294.1
   expect(container.textContent).toContain('10 lots @ $5,000')
   expect(container.textContent).toContain('−$294.1')
   // A second futures price ("since the hedge") drives the fixing — move it
-  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures — since the hedge/ }), { target: { value: '4900' } })
+  fireEvent.change(screen.getByRole('spinbutton', { name: /London futures: since the hedge/ }), { target: { value: '4900' } })
   // The booked hedge did not move
   expect(container.textContent).toContain('10 lots @ $5,000')
   expect(container.textContent).toContain('−$294.1')
@@ -523,7 +523,7 @@ test('PtbfMechanics: the two futures legs stay independent through the fix', () 
   expect(container.textContent).toContain('+$100')
 })
 
-test('PtbfMechanics: clip trading — buy little by little, sell little by little', () => {
+test('PtbfMechanics: clip trading, buy little by little, sell little by little', () => {
   const { container } = render(<PtbfMechanics />)
   // Two buy clips of 48 t each → 96 t at the same price
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Volume to buy (t)' }), { target: { value: '48' } })
@@ -548,7 +548,7 @@ test('PtbfMechanics: clip trading — buy little by little, sell little by littl
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures (Load & fix)' }))
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Lots to buy back' }), { target: { value: '6' } })
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures (Load & fix)' }))
-  expect(container.textContent).toContain('FLAT — trade complete')
+  expect(container.textContent).toContain('FLAT, trade complete')
   expect(container.textContent).toContain('+$3,275')
 })
 
@@ -576,7 +576,7 @@ test('PtbfMechanics: completed trades are recorded and a new trade can start', (
   expect(container.textContent).toContain('+$6,551')
 })
 
-test('FuturesOnlySim: buy, mark to market, sell — the position maths of the Module 1 screen', () => {
+test('FuturesOnlySim: buy, mark to market, sell: the position maths of the Module 1 screen', () => {
   const { container } = render(<FuturesOnlySim />)
   // No PTBF machinery on this screen: futures panel only
   expect(container.textContent).not.toContain('FOB HCM DIFFERENTIAL')
@@ -594,7 +594,7 @@ test('FuturesOnlySim: buy, mark to market, sell — the position maths of the Mo
   expect(container.textContent).toContain('S 10 @ $4,900')
 })
 
-test('FuturesOnlySim live: its OWN tape — a different scenario from the Module 2 floor', () => {
+test('FuturesOnlySim live: its OWN tape: a different scenario from the Module 2 floor', () => {
   jest.useFakeTimers()
   try {
     const { container } = render(<FuturesOnlySim />)
@@ -671,7 +671,7 @@ test('module 1 review: panorama split in two, junior inbox in module 1, trader d
   expect(m2Ids.indexOf('00b-day-in-life')).toBeGreaterThan(m2Ids.indexOf('03b-hedging-quiz'))
 })
 
-test('FuturesOnlySim: the capital line caps the position — initial margin plus latent loss', () => {
+test('FuturesOnlySim: the capital line caps the position: initial margin plus latent loss', () => {
   const { container } = render(<FuturesOnlySim />)
   // 2 × 60 lots = $720k of IM on the $1M line; a third clip needs $360k > $280k left
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Lots to trade' }), { target: { value: '60' } })
@@ -679,7 +679,7 @@ test('FuturesOnlySim: the capital line caps the position — initial margin plus
   fireEvent.click(screen.getByRole('button', { name: 'Buy futures' }))
   expect(container.textContent).toContain('LONG 120 lots')
   expect(screen.getByRole('button', { name: 'Buy futures' })).toBeDisabled()
-  expect(container.textContent).toContain('NO MARGIN — the line is full')
+  expect(container.textContent).toContain('NO MARGIN. The line is full')
   // The risk number: 120 lots × 10 t × $4,800 × 1% = $57,600
   expect(container.textContent).toContain('At risk per 1% move')
   expect(container.textContent).toContain('$57,600')
@@ -715,7 +715,7 @@ test('buildTradeReport includes volumes, every execution, stamps and totals', ()
     physicalD: netD, futuresD: 0, costsD: 0, financingD: 0, penaltyD: 0, rollD: 0, netD,
   }], 'Ada Lovelace')
   expect(report).toContain('Trader: Ada Lovelace')
-  expect(report).toContain('Trade 1 — Exporter (buy VND → sell FOB) · 96 t bought · 10 lots hedged (100 t) · 5 containers shipped (96.0 t)')
+  expect(report).toContain('Trade 1, Exporter (buy VND → sell FOB) · 96 t bought · 10 lots hedged (100 t) · 5 containers shipped (96.0 t)')
   expect(report).toContain('120,000 VND/kg')
   expect(report).toContain('buying diff −$94.1 · Y1 Sep')
   expect(report).toContain('Rounds unhedged (flat risk): 1')
@@ -735,9 +735,9 @@ test('buildTradeReport shows the scaling readout for multi-clip legs', () => {
     physicalD: 0, futuresD: 0, costsD: 0, financingD: 0, penaltyD: 0, rollD: 0, netD: 0,
   }])
   // The hedge was worked in two clips: first at 4,900, average 4,850
-  expect(report).toContain('Scaling — hedge: 2 clips · first $4,900 → avg $4,850')
+  expect(report).toContain('Scaling · hedge: 2 clips · first $4,900 → avg $4,850')
   // Single-clip legs stay silent
-  expect(report).not.toContain('Scaling — physical buy')
+  expect(report).not.toContain('Scaling, physical buy')
 })
 
 test('buildPdfString produces a valid single-font PDF from the report text', () => {

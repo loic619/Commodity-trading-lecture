@@ -48,7 +48,7 @@ test('CommodityDonutChart: ticker chips open the real contract spec cards', () =
   fireEvent.click(screen.getByRole('button', { name: /London Cocoa/ }))
   expect(container.textContent).toContain('£/t')
   fireEvent.click(screen.getByRole('button', { name: /Lean Hogs/ }))
-  expect(container.textContent).toContain('you cannot deliver a hog')
+  expect(container.textContent).toContain('You cannot deliver a hog')
   expect(container.textContent).toContain('CME Lean Hog Index')
   fireEvent.click(screen.getByRole('button', { name: /German Baseload Power/ }))
   expect(container.textContent).toContain('NO cost-of-carry')
@@ -100,7 +100,7 @@ test('EfpDiagram: the two hedges meet via the broker and the price lands in the 
   // Both hedges' economics are preserved
   expect(text).toContain('$4,370/t effective')
   expect(text).toContain('$4,620/t net')
-  expect(text).toContain('EFS — Exchange of Futures for Swaps')
+  expect(text).toContain('EFS, Exchange of Futures for Swaps')
 })
 
 test('MarginSimulator: fixing four settles reproduces the canonical -$20,000 week', () => {

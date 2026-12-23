@@ -15,7 +15,7 @@ type Route = { key: string; name: string; nm: number; note: string }
 const ROUTES: Route[] = [
   { key: 'ukc', name: 'Bonny → Rotterdam', nm: 4_300, note: 'The traditional Atlantic flow. Short, well served, and the route most West African crude used to take.' },
   { key: 'usg', name: 'Bonny → Houston', nm: 6_100, note: 'Across the Atlantic. Longer, so the same cargo occupies the ship roughly 40% longer than a European discharge.' },
-  { key: 'asia', name: 'Bonny → Ningbo', nm: 11_400, note: 'Round the Cape to China — the flow that re-shaped the Atlantic tanker market. The same barrels, two and a half times the ship-days.' },
+  { key: 'asia', name: 'Bonny → Ningbo', nm: 11_400, note: 'Round the Cape to China: the flow that re-shaped the Atlantic tanker market. The same barrels, two and a half times the ship-days.' },
 ]
 
 const CARGO_MT = 1.0 // million tonnes a month on the route
@@ -23,10 +23,10 @@ const CARGO_MT = 1.0 // million tonnes a month on the route
 type Ship = { name: string; opens: string; when: number; approvals: string; last: string; fit: boolean; why: string }
 
 const LIST: Ship[] = [
-  { name: 'M/T Meridian', opens: 'Rotterdam', when: 8, approvals: 'Shell · BP · Total', last: 'crude / crude / fuel oil', fit: true, why: 'Opens four days before the laycan and has the approvals. A real candidate — though the fuel-oil cargo three voyages back will come up in vetting.' },
+  { name: 'M/T Meridian', opens: 'Rotterdam', when: 8, approvals: 'Shell · BP · Total', last: 'crude / crude / fuel oil', fit: true, why: 'Opens four days before the laycan and has the approvals. A real candidate, though the fuel-oil cargo three voyages back will come up in vetting.' },
   { name: 'M/T Cape Harrier', opens: 'Lome', when: 11, approvals: 'Shell · Exxon', last: 'crude / crude / crude', fit: true, why: 'Opens close to the load port with a clean crude history. The strongest candidate on the list, and the owner will know it.' },
   { name: 'M/T Astrid', opens: 'Houston', when: 9, approvals: 'BP · Total', last: 'crude / crude / crude', fit: false, why: 'Opens on the wrong side of the Atlantic: she cannot ballast across in time for a 12–14 March laycan. On the list, but not in your market.' },
-  { name: 'M/T Pelagos', opens: 'Skaw', when: 16, approvals: 'Shell · BP · Total · Exxon', last: 'crude / crude / crude', fit: false, why: 'Perfect ship, wrong dates — she opens after your cancelling date. A ship that cannot make the laycan is not supply, however good she looks.' },
+  { name: 'M/T Pelagos', opens: 'Skaw', when: 16, approvals: 'Shell · BP · Total · Exxon', last: 'crude / crude / crude', fit: false, why: 'Perfect ship, wrong dates. She opens after your cancelling date. A ship that cannot make the laycan is not supply, however good she looks.' },
 ]
 
 export default function FreightMarketResearch() {
@@ -52,7 +52,7 @@ export default function FreightMarketResearch() {
       <div className="eyebrow mb-1 text-brand-cyan">The market&apos;s unit is the tonne-mile, not the tonne</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Freight demand is cargo volume <strong className="text-slate-200">× distance</strong>. That is why a shifted arbitrage or
-        a closed canal tightens the ship market without a single extra barrel being produced — the same oil simply occupies a ship
+        a closed canal tightens the ship market without a single extra barrel being produced: the same oil simply occupies a ship
         for longer.
       </p>
 
@@ -82,7 +82,7 @@ export default function FreightMarketResearch() {
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {route === 'ukc'
-                ? 'The baseline. Now switch the destination — the barrels do not change, only where they go.'
+                ? 'The baseline. Now switch the destination. The barrels do not change, only where they go.'
                 : <><strong className="text-cyan-200">{vsBase.toFixed(2)}×</strong> the ship demand of the European route, from
                   exactly the same production. This is how a trading decision taken on a differential becomes a freight rally.</>}
             </p>
@@ -93,7 +93,7 @@ export default function FreightMarketResearch() {
         <div className="space-y-2.5">
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
             <div className="mb-2 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-              The position list — your actual supply
+              The position list, your actual supply
             </div>
             <div className="space-y-1">
               {LIST.map((s, i) => (
@@ -127,7 +127,7 @@ export default function FreightMarketResearch() {
               aria-label="Ships added to or removed from the list"
               className="mt-2 h-1.5 w-full cursor-pointer" style={{ accentColor: tightness.color }} />
             <p className="mt-1 font-mono text-[10px] text-slate-500">
-              drag to add or remove candidates — newbuildings, scrapping, ships absorbed into floating storage or sanctioned trades
+              drag to add or remove candidates: newbuildings, scrapping, ships absorbed into floating storage or sanctioned trades
             </p>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function FreightMarketResearch() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         The practical output of research is three numbers before you quote: <strong className="text-slate-200">the last done</strong>{' '}
-        (a comparable fixture, from Baltic assessments — TD3C, TD20, TC2 — and broker reports),{' '}
+        (a comparable fixture, from Baltic assessments (TD3C, TD20, TC2) and broker reports),{' '}
         <strong className="text-slate-200">the list</strong> (how many ships CAN do your dates, not how many exist), and{' '}
         <strong className="text-slate-200">the direction</strong> (is the list shortening?). Beyond that sits the forward market:
         FFAs price future months and let both sides hedge freight like any other commodity leg.

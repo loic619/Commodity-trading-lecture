@@ -7,7 +7,7 @@ import TradeWorkflow from '@/visuals/TradeWorkflow'
 import PhysicalFlow from '@/visuals/PhysicalFlow'
 import RollingOiWave, { oiAt, priceAt, rolledLongAt } from '@/visuals/RollingOiWave'
 
-test('RollingOiWave: real-year replay — the OI wave rolls and prices pull to the front', () => {
+test('RollingOiWave: real-year replay: the OI wave rolls and prices pull to the front', () => {
   // The OI model: the front carries ~50% of a ~126k board
   const start = oiAt(0)
   expect(Math.round(start[0])).toBe(63) // F, the front
@@ -45,7 +45,7 @@ test('RollingOiWave: real-year replay — the OI wave rolls and prices pull to t
   expect(container.textContent).toContain('bought F @ 4,820')
   expect(container.textContent).toContain('ROLL YIELD')
   fireEvent.change(screen.getByRole('slider', { name: 'Timeline (months)' }), { target: { value: '1.9' } })
-  expect(container.textContent).toContain('ROLL — volume spikes, OI migrates')
+  expect(container.textContent).toContain('ROLL, volume spikes, OI migrates')
   fireEvent.change(screen.getByRole('slider', { name: 'Timeline (months)' }), { target: { value: '2.5' } })
   expect(container.textContent).toContain('✕')
   expect(container.textContent).toContain('front H')
@@ -57,12 +57,12 @@ test('VolumeOiFlow: opening creates OI, changing hands only creates volume', () 
   const { container } = render(<VolumeOiFlow />)
   // Trade 1: A buys, B sells → volume 1, OI 1, both sides positioned
   fireEvent.click(screen.getByRole('button', { name: /A buys, B sells/ }))
-  expect(container.textContent).toContain('+1 — both sides OPENED')
+  expect(container.textContent).toContain('+1, both sides OPENED')
   expect(container.textContent).toContain('LONG 1')
   expect(container.textContent).toContain('SHORT 1')
   // Trade 2: A passes the lot to C → volume 2, OI unchanged
   fireEvent.click(screen.getByRole('button', { name: /A passes its lot to C/ }))
-  expect(container.textContent).toContain('unchanged — it changed hands')
+  expect(container.textContent).toContain('unchanged: it changed hands')
   expect(container.textContent).toContain('still short')
   const text = container.textContent ?? ''
   // The counters read volume 2, OI 1
@@ -148,7 +148,7 @@ test('ParcelJourney: risk tiles flip as the parcel moves down the chain', () => 
   expect(container.textContent).toContain('origination margin')
 })
 
-test('ParcelJourney: the exporter carries FX risk — a weaker dollar flips the margin', () => {
+test('ParcelJourney: the exporter carries FX risk: a weaker dollar flips the margin', () => {
   const { container } = render(<ParcelJourney />)
   fireEvent.click(screen.getByRole('button', { name: /Pass the parcel/ }))
   fireEvent.click(screen.getByRole('button', { name: /Pass the parcel/ }))
@@ -175,7 +175,7 @@ test('MarketBenefits: fixing the two lows beats the cheapest outright day by $21
   expect(container.textContent).toContain('outright purchase')
 })
 
-test('MarginSimulator: a funded call is not a liquidation — the first UNMET one is', () => {
+test('MarginSimulator: a funded call is not a liquidation. The first UNMET one is', () => {
   const { container } = render(<MarginSimulator />)
   // Day 1: 4,500 → 4,900 = −$40,000 — the call is FUNDED, position lives
   fireEvent.change(screen.getByRole('spinbutton', { name: 'Day 1 settlement' }), { target: { value: '4900' } })
@@ -283,7 +283,7 @@ test('TradeWorkflow: one trade travels through all four departments in order', (
   expect(screen.getByRole('button', { name: 'Next →' })).toBeDisabled()
 })
 
-test('PhysicalFlow: goods forward, documents forward, money back — with owners', () => {
+test('PhysicalFlow: goods forward, documents forward, money back: with owners', () => {
   const { container } = render(<PhysicalFlow />)
   // The four parties, supplier to customer
   ;['SUPPLIER', 'TRADING HOUSE', 'WAREHOUSE', 'CUSTOMER'].forEach(n =>
@@ -313,7 +313,7 @@ test('TraderPillars: three aspects, each opening its own detail', () => {
   expect(container.textContent).toContain('Treasury, trade finance, credit & risk')
 })
 
-test('EveryoneIsATrader: every link in the chain renders — no missing risk entry', () => {
+test('EveryoneIsATrader: every link in the chain renders: no missing risk entry', () => {
   // Regression: the Producer listed a "weather" risk that had no dictionary
   // entry, so selecting it crashed the page. Walk EVERY link and every one of
   // its risk chips; any unknown key would throw here.
@@ -385,7 +385,7 @@ test('Module 1 opens on the introduction, and the taught part still runs exactly
   expect(practice[0].estimatedMinutes).toBe(25)
 })
 
-test('RollingOiWave: the rolled long reconciles — entry, roll log and P&L identity', () => {
+test('RollingOiWave: the rolled long reconciles: entry, roll log and P&L identity', () => {
   // At +2.3 months the position has rolled ONCE: F was sold and H bought.
   const rl = rolledLongAt(2.3)
   expect(rl.entry).toBe(4820)
@@ -447,7 +447,7 @@ test('RollingOiWave: roll yield splits into a STATIC done figure and a floating 
   }
 
   // Once the curve flips to contango the NEXT roll costs the long money
-  const autumn = rolledLongAt(9.5) // holding U, next X — and struct is positive
+  const autumn = rolledLongAt(9.5) // holding U, next X, and struct is positive
   expect(autumn.nextTo).toBe('X')
   expect(autumn.nextSpread).toBeLessThan(0)
   // …and once the position is in the last contract there is no roll left
@@ -482,7 +482,7 @@ test('RollingOiWave: the live board lists every contract’s price as the year p
   expect(container.textContent).not.toContain('5,456')
 })
 
-test('RollingOiWave: the arithmetic reconciles exactly — legs sum, and naive + roll gaps = total', () => {
+test('RollingOiWave: the arithmetic reconciles exactly: legs sum, and naive + roll gaps = total', () => {
   for (const t of [0.8, 2.3, 4.2, 6.6, 9.1, 11.4, 12]) {
     const rl = rolledLongAt(t)
     // Every leg is accounted for, and they sum to the headline P&L

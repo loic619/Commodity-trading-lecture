@@ -19,14 +19,14 @@ import type { Topic } from '@/types/content'
 // Shipping (vessels, chartering, Worldscale, demurrage) moved to the strategies module,
 // where the operational depth fits and lightens this module.
 export const topics: Topic[] = [
-  differential,  // what a differential IS — the vocabulary everything below needs
+  differential,  // what a differential IS: the vocabulary everything below needs
   knowExposure,
   hedgingTool,
   hedging,
   hedgingQuiz,   // checkpoint on the theory block: basis, exposure, hedging, Incoterms
-  ptbfTrading,   // PTBF & the two trades — the case study, now that the notions are in place (Easy level in class)
-  chainRecap,    // recap of the whole physical chain + risk map — the parcel walk, now that the vocabulary is in place
-  dayInLife,     // the hedged desk's inbox — every concept above, under time pressure
+  ptbfTrading,   // PTBF & the two trades, the case study, now that the notions are in place (Easy level in class)
+  chainRecap,    // recap of the whole physical chain + risk map, the parcel walk, now that the vocabulary is in place
+  dayInLife,     // the hedged desk's inbox: every concept above, under time pressure
   fobToCif,      // guided solo simulation (theory → practice)
   liveTrading,   // timed live-market exercise (the capstone of the module)
 ]

@@ -105,7 +105,7 @@ export default function SdScenario() {
             <div className="eyebrow mb-1">Stocks-to-use</div>
             <div className={`font-bold text-3xl ${b.cls}`}>{f1(stu)}% <span className="text-sm font-normal text-slate-400">({b.label})</span></div>
             <p className="text-slate-400 mt-1.5 leading-relaxed">
-              Ending stocks {dEnd >= 0 ? 'build' : 'draw'} {f1(Math.abs(dEnd))} M bags vs baseline ({f1((end / cons) * 365)} days of consumption in stock). Below ~15% every extra point of tightness moves price disproportionately — the convexity zone.
+              Ending stocks {dEnd >= 0 ? 'build' : 'draw'} {f1(Math.abs(dEnd))} M bags vs baseline ({f1((end / cons) * 365)} days of consumption in stock). Below ~15% every extra point of tightness moves price disproportionately, the convexity zone.
             </p>
           </div>
         </div>

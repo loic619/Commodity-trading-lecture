@@ -40,7 +40,7 @@ describe('IncotermsLadder', () => {
     expect(cifWidth).toBeGreaterThan(fobWidth)
   })
 
-  test('CIP and CIF differ on the insurance level — the 2020 change', () => {
+  test('CIP and CIF differ on the insurance level: the 2020 change', () => {
     const { container } = render(<IncotermsLadder />)
     fireEvent.click(tab(/^CIP/))
     expect(container.textContent).toContain('all-risks (Clause A) since Incoterms 2020')

@@ -31,10 +31,10 @@ export const topics: Topic[] = [
   universe, // hard vs soft, the players, the Robusta contract & the warrant
   keyconcept, // the instruments: futures, order book, margin & swaps
   marketStructure,
-  supplyDemand, // what moves these markets — read the news before pricing it
+  supplyDemand, // what moves these markets, read the news before pricing it
   checkpoint, // 20-question checkpoint: instruments, structure AND supply & demand
-  exercises, // five guided exercises — produce the figure instead of recognising it
-  futuresFirst, // futures-only live screen: buy & sell against the news — straight after the checkpoint
+  exercises, // five guided exercises: produce the figure instead of recognising it
+  futuresFirst, // futures-only live screen: buy & sell against the news, straight after the checkpoint
   dayOneDesk, // the junior's inbox: every concept of this module in work clothes
   careersDesk, // the building, not the market: desk organisation as a career map
 ]

@@ -24,7 +24,7 @@ const GREEKS: Record<Order, Greek[]> = {
     {
       name: 'DELTA', sub: 'Directional exposure', symbol: 'Δ', formula: '∂V / ∂S',
       measures: 'Futures-equivalent exposure', definition: 'Change in option price due to a change in the underlying price.', driver: 'Spot',
-      desk: 'The one every desk hedges first. An ATM option ≈ 0.5Δ, so 100 ATM calls hedge like 50 futures — and delta doubles as a rough probability of expiring in the money.',
+      desk: 'The one every desk hedges first. An ATM option ≈ 0.5Δ, so 100 ATM calls hedge like 50 futures, and delta doubles as a rough probability of expiring in the money.',
     },
     {
       name: 'GAMMA', sub: 'Convexity', symbol: 'Γ', formula: '∂²V / ∂S²',
@@ -39,34 +39,34 @@ const GREEKS: Record<Order, Greek[]> = {
     {
       name: 'VEGA', sub: 'Volatility exposure', symbol: 'ν', formula: '∂V / ∂σ',
       measures: 'Volatility exposure', definition: 'Change in option price due to a change in volatility.', driver: 'Volatility',
-      desk: '± $ per vol point. Straddle buyers are long vega; a zero-cost collar is roughly vega-flat — which is exactly why collars survive a vol crush that would gut a naked long put.',
+      desk: '± $ per vol point. Straddle buyers are long vega; a zero-cost collar is roughly vega-flat, which is exactly why collars survive a vol crush that would gut a naked long put.',
     },
     {
       name: 'RHO', sub: 'Interest-rate exposure', symbol: 'ρ', formula: '∂V / ∂r',
       measures: 'Interest-rate exposure', definition: 'Change in option price due to a change in risk-free interest rates.', driver: 'Interest rates',
-      desk: 'Small on short-dated commodity options (Black-76 only discounts the payoff), but it wakes up on multi-year structures — and it woke the whole market in 2022–23.',
+      desk: 'Small on short-dated commodity options (Black-76 only discounts the payoff), but it wakes up on multi-year structures. And it woke the whole market in 2022–23.',
     },
   ],
   second: [
     {
       name: 'VANNA', sub: 'Delta sensitivity to volatility', symbol: 'Vanna', formula: '∂²V / ∂S∂σ',
       measures: 'Change in delta due to volatility', definition: 'Change in delta due to a change in volatility.', driver: 'Volatility',
-      desk: 'Why your delta hedge drifts on a day the price barely moved: vol moved instead. Central to skew trading — in coffee, where OTM calls carry the fat vol, vanna is never zero.',
+      desk: 'Why your delta hedge drifts on a day the price barely moved: vol moved instead. Central to skew trading, in coffee, where OTM calls carry the fat vol, vanna is never zero.',
     },
     {
       name: 'VOLGA', sub: 'Vega sensitivity to volatility (vomma)', symbol: 'Volga', formula: '∂²V / ∂σ²',
       measures: 'Change in vega due to volatility', definition: 'Change in vega due to a change in volatility.', driver: 'Volatility',
-      desk: 'The convexity of your vol exposure. Long volga = you gain MORE as vol explodes — the tail-risk buyer’s friend, and what makes far-OTM frost calls behave the way they do.',
+      desk: 'The convexity of your vol exposure. Long volga = you gain MORE as vol explodes. The tail-risk buyer’s friend, and what makes far-OTM frost calls behave the way they do.',
     },
     {
       name: 'CHARM', sub: 'Delta sensitivity to time', symbol: 'Charm', formula: '∂²V / ∂S∂t',
       measures: 'Change in delta due to time', definition: 'Change in delta due to the passage of time.', driver: 'Time',
-      desk: 'Delta bleed. Hold a hedge over a long weekend and the delta you set on Friday is not the delta you own on Monday — even with an unchanged screen. Expiry weeks are charm weeks.',
+      desk: 'Delta bleed. Hold a hedge over a long weekend and the delta you set on Friday is not the delta you own on Monday: even with an unchanged screen. Expiry weeks are charm weeks.',
     },
     {
       name: 'VETA', sub: 'Theta sensitivity to volatility', symbol: 'Veta', formula: '∂²V / ∂σ∂t',
       measures: 'Change in theta due to volatility', definition: 'Change in theta due to a change in volatility.', driver: 'Volatility',
-      desk: 'How fast the rent bill changes when vol moves. High-vol regimes make time decay much more expensive — the hidden cost of rolling protection through a crisis.',
+      desk: 'How fast the rent bill changes when vol moves. High-vol regimes make time decay much more expensive. The hidden cost of rolling protection through a crisis.',
     },
     {
       name: 'ZOMMA', sub: 'Gamma sensitivity to volatility', symbol: 'Zomma', formula: '∂³V / ∂σ∂S²',
@@ -78,7 +78,7 @@ const GREEKS: Record<Order, Greek[]> = {
     {
       name: 'SPEED', sub: 'Gamma sensitivity to spot', symbol: 'Speed', formula: '∂³V / ∂S³',
       measures: 'Rate of change of gamma', definition: 'Change in gamma due to a change in the underlying price.', driver: 'Spot',
-      desk: 'Matters when the underlying gaps rather than drifts — precisely the commodity case (limit moves, frost headlines). A big-gap market is where linear gamma assumptions fail.',
+      desk: 'Matters when the underlying gaps rather than drifts, precisely the commodity case (limit moves, frost headlines). A big-gap market is where linear gamma assumptions fail.',
     },
     {
       name: 'ULTIMA', sub: 'Vega sensitivity to volatility (3rd order)', symbol: 'Ultima', formula: '∂³V / ∂σ³',
@@ -95,11 +95,11 @@ const GREEKS: Record<Order, Greek[]> = {
     {
       name: 'DUAL DELTA', sub: 'Sensitivity to strike', symbol: 'Dual Δ', formula: '∂V / ∂K',
       measures: 'Change in option price due to strike', definition: 'Sensitivity of the option value to the strike price.', driver: 'Strike',
-      desk: 'How the premium ladder steepens across strikes — the number behind “what does moving my floor 10¢ lower actually save me?”',
+      desk: 'How the premium ladder steepens across strikes. The number behind “what does moving my floor 10¢ lower actually save me?”',
     },
     {
       name: 'STRIKE GAMMA', sub: 'Strike convexity', symbol: 'Strike Γ', formula: '∂²V / ∂K²',
-      measures: 'Change in option price due to strike convexity', definition: 'Second-order sensitivity to the strike — the curvature of the premium ladder.', driver: 'Strike',
+      measures: 'Change in option price due to strike convexity', definition: 'Second-order sensitivity to the strike: the curvature of the premium ladder.', driver: 'Strike',
       desk: 'Reads the vol smile directly: a steep strike-gamma profile IS the skew you pay for tail protection.',
     },
     {
@@ -134,7 +134,7 @@ export default function OptionGreeks() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="mb-1 eyebrow text-brand-cyan">The Greeks — key risk measures that drive option prices</div>
+      <div className="mb-1 eyebrow text-brand-cyan">The Greeks: key risk measures that drive option prices</div>
       <p className="mb-3 text-xs leading-relaxed text-slate-400">
         Each Greek measures how the option&rsquo;s price responds to ONE market variable. Pick an order, then a Greek.
       </p>
@@ -215,7 +215,7 @@ export default function OptionGreeks() {
           <div className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-wide text-slate-400">Notes</div>
           <ul className="space-y-1 text-[11px] leading-relaxed text-slate-400">
             <li>▸ Sign (positive or negative) depends on option type (call/put), position (long/short) and moneyness.</li>
-            <li>▸ The Greeks are how desks hedge risk and manage dynamic option portfolios — nothing more exotic than the chain rule applied to a position you already hold.</li>
+            <li>▸ The Greeks are how desks hedge risk and manage dynamic option portfolios, nothing more exotic than the chain rule applied to a position you already hold.</li>
             <li>▸ A physical hedging desk lives on the first order; the second order explains why the first-order hedge keeps moving.</li>
           </ul>
         </div>

@@ -29,7 +29,7 @@ type Family = {
 const FAMILIES: Family[] = [
   {
     key: 'capital', name: 'Capital', perDay: 12_000, color: '#64748b', fixed: true,
-    what: 'Financing and depreciation on the ship. It runs whether she sails, waits or sits in lay-up — so it never appears in a voyage calculation, and it is exactly why a positive voyage result is not the same thing as a good one.',
+    what: 'Financing and depreciation on the ship. It runs whether she sails, waits or sits in lay-up. So it never appears in a voyage calculation, and it is exactly why a positive voyage result is not the same thing as a good one.',
     who: 'Paid to the bank, every day, forever.',
   },
   {
@@ -39,12 +39,12 @@ const FAMILIES: Family[] = [
   },
   {
     key: 'voyage', name: 'Voyage', perDay: VOYAGE_COSTS / VOYAGE_DAYS, color: '#f59e0b', fixed: false,
-    what: 'The trip-specific bill, and the only family the freight has to cover directly: bunkers (by far the largest, driven by distance, speed and fuel price), port costs — dues, pilots, tugs, agency — and canal tolls. Incurred only if she sails.',
+    what: 'The trip-specific bill, and the only family the freight has to cover directly: bunkers (by far the largest, driven by distance, speed and fuel price), port costs (dues, pilots, tugs, agency) and canal tolls. Incurred only if she sails.',
     who: 'Paid to bunker suppliers, ports and canal authorities, per voyage.',
   },
   {
     key: 'cargo', name: 'Cargo handling', perDay: 0, color: '#34d399', fixed: false,
-    what: 'Where applicable. On tankers the ship pumps her own cargo, so this is usually small or absent — unlike dry bulk, where stevedoring is a real line in the estimate.',
+    what: 'Where applicable. On tankers the ship pumps her own cargo, so this is usually small or absent, unlike dry bulk, where stevedoring is a real line in the estimate.',
     who: 'Usually nobody, on a tanker.',
   },
 ]
@@ -61,16 +61,16 @@ export default function FreightCostStack() {
   const tce = (freight - VOYAGE_COSTS) / VOYAGE_DAYS
 
   const zone = tce >= FULL_FLOOR
-    ? { label: 'Above full breakeven — the ship earns', color: '#34d399',
+    ? { label: 'Above full breakeven: the ship earns', color: '#34d399',
         note: 'The voyage covers bunkers, ports, crew, insurance AND the finance on the hull. This is what a profitable market looks like, and it is rarer than students assume.' }
     : tce >= CASH_FLOOR
-      ? { label: 'Covers cash costs, not capital — sail anyway', color: '#f59e0b',
+      ? { label: 'Covers cash costs, not capital, sail anyway', color: '#f59e0b',
           note: 'The counter-intuitive zone, and the one worth stopping on. The owner is losing money against full costs and is still right to sail: the capital bill arrives whether she moves or not, so any dollar above OPEX is a dollar less lost. Fleets run for years here, which is why freight slumps last.' }
       : tce >= 0
-        ? { label: 'Below cash costs — lay-up territory', color: '#f43f5e',
+        ? { label: 'Below cash costs, lay-up territory', color: '#f43f5e',
             note: 'Now sailing destroys cash. The owner starts weighing warm lay-up against continuing, and the decision turns on how long they think it lasts: reactivating a laid-up ship costs real money and takes weeks.' }
         : { label: 'The voyage does not even cover its bunkers', color: '#f43f5e',
-            note: 'The freight does not pay for the fuel to perform it. Nobody fixes here — which is precisely why the market cannot stay here, and why rates eventually turn.' }
+            note: 'The freight does not pay for the fuel to perform it. Nobody fixes here, which is precisely why the market cannot stay here, and why rates eventually turn.' }
 
   const maxDay = Math.max(FULL_FLOOR + FAMILIES.find(x => x.key === 'voyage')!.perDay, tce) * 1.1
   const pct = (v: number) => `${Math.max(0, Math.min(100, (v / maxDay) * 100))}%`
@@ -78,7 +78,7 @@ export default function FreightCostStack() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Four cost families — and only one is paid by this voyage</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Four cost families, and only one is paid by this voyage</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         An owner&apos;s price decomposes into four families, but they do not behave alike. Two run whether the ship moves or not;
         one is incurred only if she sails. That difference is what decides, in a bad market, whether she sails at all.
@@ -169,8 +169,8 @@ export default function FreightCostStack() {
               Two maxims that govern the owner&apos;s sum
             </div>
             <p className="text-xs leading-relaxed text-slate-300">
-              <strong className="text-slate-100">Time = money.</strong> Every extra day — waiting for a berth, slow-steaming,
-              stuck on demurrage — spreads the same freight over more days and pulls the TCE down.
+              <strong className="text-slate-100">Time = money.</strong> Every extra day: waiting for a berth, slow-steaming,
+              stuck on demurrage: spreads the same freight over more days and pulls the TCE down.
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
               <strong className="text-slate-100">Higher speed = more bunkers.</strong> Consumption rises with roughly the{' '}
@@ -181,7 +181,7 @@ export default function FreightCostStack() {
 
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <p className="text-xs leading-relaxed text-slate-400">
-              Every negotiation in this course is two parties running this same sum with different assumptions — about the speed
+              Every negotiation in this course is two parties running this same sum with different assumptions, about the speed
               she will make, the bunkers she will burn and the days she will spend in port. The charterer who knows the
               owner&apos;s arithmetic knows which concessions are cheap.
             </p>

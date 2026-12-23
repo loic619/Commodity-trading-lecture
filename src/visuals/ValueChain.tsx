@@ -29,14 +29,14 @@ const CHAIN: Stage[] = [
   },
   {
     key: 'move1', name: 'Transport & storage', kind: 'link', color: '#64748b',
-    what: 'Pipeline to the terminal, then tanker to the refinery — with tank farms at each end to decouple the two.',
+    what: 'Pipeline to the terminal, then tanker to the refinery, with tank farms at each end to decouple the two.',
     who: 'Pipeline operators, shipowners, terminal operators',
     desk: 'THIS is the trading leg. Freight, demurrage, storage economics and the timing option on the cargo all live here, and all of it is cost the desk must carry between buying and selling.',
   },
   {
     key: 'refining', name: 'Refining', kind: 'stage', color: '#22d3ee',
     what: 'Separating crude into cuts, then treating, converting and blending them into products that meet a specification.',
-    who: 'Refiners — integrated majors, independents, NOCs',
+    who: 'Refiners, integrated majors, independents, NOCs',
     desk: 'The refiner is the customer for crude and the supplier of products. Its margin decides whether it runs, and so whether it bids.',
   },
   {
@@ -56,8 +56,8 @@ const CHAIN: Stage[] = [
 type Product = { name: string; cut: string; consumer: string; note: string }
 
 const PRODUCTS: Product[] = [
-  { name: 'LPG', cut: 'lightest', consumer: 'Petrochemical plants, homes', note: 'Propane and butane — heating and cooking, and a petrochemical feedstock competing with naphtha.' },
-  { name: 'Naphtha', cut: 'light', consumer: 'Petrochemical plants', note: 'The plastics feedstock. Its price tracks petrochemical margins, not driving season — which is why it behaves unlike anything else on the barrel.' },
+  { name: 'LPG', cut: 'lightest', consumer: 'Petrochemical plants, homes', note: 'Propane and butane: heating and cooking, and a petrochemical feedstock competing with naphtha.' },
+  { name: 'Naphtha', cut: 'light', consumer: 'Petrochemical plants', note: 'The plastics feedstock. Its price tracks petrochemical margins, not driving season, which is why it behaves unlike anything else on the barrel.' },
   { name: 'Gasoline', cut: 'light', consumer: 'Cars', note: 'The American barrel. US demand peaks in the summer driving season, and US refineries are configured to maximise it.' },
   { name: 'Jet / kerosene', cut: 'middle', consumer: 'Aircraft', note: 'The cut that vanished in 2020 and took years to come back. Also heating kerosene in parts of Asia.' },
   { name: 'Diesel / gas oil', cut: 'middle', consumer: 'Trucks, industry, heating', note: 'The industrial barrel and the European barrel. Diesel cracks are the best single read on global industrial activity.' },
@@ -71,9 +71,9 @@ export default function ValueChain() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">From the ground to the consumer — and where the desk sits</div>
+      <div className="eyebrow mb-1 text-brand-cyan">From the ground to the consumer, and where the desk sits</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Three stages, and — the part students skip — two <strong className="text-slate-200">transport and storage legs</strong>{' '}
+        Three stages, and, the part students skip, two <strong className="text-slate-200">transport and storage legs</strong>{' '}
         between them. Those legs are where a trading desk actually lives: upstream and downstream belong to other people.
       </p>
 
@@ -138,7 +138,7 @@ export default function ValueChain() {
             </>
           ) : (
             <span className="text-slate-500">
-              Click a product. They are not one market — gasoline follows the American driving season, naphtha follows petrochemical
+              Click a product. They are not one market: gasoline follows the American driving season, naphtha follows petrochemical
               margins, and diesel follows global industry. The same barrel feeds all three.
             </span>
           )}

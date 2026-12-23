@@ -19,7 +19,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: 'Lectures',
-  description: 'Interactive lecture support — Commodity Trading, and Tanker Chartering & Voyage Management — Université Paris-Panthéon-Assas',
+  description: 'Interactive lecture support (Commodity Trading, and Tanker Chartering & Voyage Management) Université Paris-Panthéon-Assas',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

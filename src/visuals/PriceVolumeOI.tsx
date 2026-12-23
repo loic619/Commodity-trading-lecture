@@ -4,7 +4,7 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
   heading: { label: 'Heading', value: 'Price · Volume · Open Interest' },
-  caption: { label: 'Caption', multiline: true, value: 'Volume and open interest confirm — or undermine — what price is doing.' },
+  caption: { label: 'Caption', multiline: true, value: 'Volume and open interest confirm, or undermine, what price is doing.' },
   col1: { label: 'Column 1', value: 'Price' },
   col2: { label: 'Column 2', value: 'Volume' },
   col3: { label: 'Column 3', value: 'Open Interest' },
@@ -23,12 +23,12 @@ export const textDef = defineVisualText({
   r3Price: { label: 'Row 3 · price', value: 'Rising' },
   r3Vol: { label: 'Row 3 · volume', value: 'Decreasing' },
   r3Oi: { label: 'Row 3 · open interest', value: 'Down' },
-  r3Signal: { label: 'Row 3 · signal', value: 'Weakening — short covering' },
+  r3Signal: { label: 'Row 3 · signal', value: 'Weakening, short covering' },
   // Row 4 — strengthening / long liquidation
   r4Price: { label: 'Row 4 · price', value: 'Falling' },
   r4Vol: { label: 'Row 4 · volume', value: 'Decreasing' },
   r4Oi: { label: 'Row 4 · open interest', value: 'Down' },
-  r4Signal: { label: 'Row 4 · signal', value: 'Strengthening — long liquidation' },
+  r4Signal: { label: 'Row 4 · signal', value: 'Strengthening, long liquidation' },
 })
 
 type Dir = 'up' | 'down'

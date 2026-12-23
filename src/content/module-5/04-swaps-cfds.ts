@@ -13,13 +13,13 @@ const topic: Topic = {
     },
     {
       id: 'the-index',
-      title: 'The index — the floating leg',
+      title: 'The index: the floating leg',
       body: `The "floating" side of a swap settles against an **index**:\n\n- A **report of the price** of clearly assessable trades in a given market, usually on a **spot** basis\n- It is a **floating price record**: published by a Price Reporting Agency (Platts, Argus, OPIS…)\n\nA simple swap, then, is the purchase/sale at a **fixed** price versus the sale/purchase at the **floating** index average, over a future period.\n\nAn index is not a number that exists in nature. It is a judgement, built from the assessable trades in a defined window. Work the day below, then tick the exclusion box and watch the assessment move. Your swap settles against *that* number, so the window, the minimum clip size and the treatment of bids and offers are in effect terms of your contract. When a PRA changes its methodology, every swap settling against that index changes with it.`,
       visual: 'pra-index',
     },
     {
       id: 'swap-example',
-      title: 'Swap example — FOB barges 3.5% fuel oil',
+      title: 'Swap example: FOB barges 3.5% fuel oil',
       body: `Concrete terms for a standard swap:\n\n- **Index:** FOB Barges 3.5% fuel oil *(as published by Platts / Argus)*\n- **Volume:** 5,000 MT *(the standard clip; negotiable)*\n- **Period:** 1–30 November 2024 *(completely flexible)*\n- **Price:** **\\$630.00 / MT** fixed\n- **Contract:** Company A **sells** the swap at the fixed price to Company B, and **buys** the floating average back from them\n\nSo A is locked at \\$630; B carries the floating outcome. Now watch what settlement does.`,
     },
     {
@@ -31,7 +31,7 @@ const topic: Topic = {
     {
       id: 'structure-cfd',
       title: 'Market structure → CFDs',
-      body: `**Backwardation** and **contango** are just adjectives for the price of oil in the future *relative* to oil today. **In crude, that structure is traded as CFDs.**\n\nWhy it bites: two cargoes with an **identical floating formula** (e.g. Priced 5 days after B/L) are worth **different amounts** depending on *when they load* — a cargo offered 2–4 August is not the same value as one offered 21–25 August. That time value can be quantified and locked in with CFDs.\n\nThe two cargoes below are priced on identical terms and are not worth the same amount. Flip the market structure and watch which one is the valuable one invert, in contango the late cargo wins, in backwardation the early one does. Quote both at the same differential and you have given one of them away.`,
+      body: `**Backwardation** and **contango** are just adjectives for the price of oil in the future *relative* to oil today. **In crude, that structure is traded as CFDs.**\n\nWhy it bites: two cargoes with an **identical floating formula** (e.g. Priced 5 days after B/L) are worth **different amounts** depending on *when they load*. A cargo offered 2–4 August is not the same value as one offered 21–25 August. That time value can be quantified and locked in with CFDs.\n\nThe two cargoes below are priced on identical terms and are not worth the same amount. Flip the market structure and watch which one is the valuable one invert, in contango the late cargo wins, in backwardation the early one does. Quote both at the same differential and you have given one of them away.`,
       visual: 'time-value-cargo',
     },
     {
@@ -42,7 +42,7 @@ const topic: Topic = {
     },
     {
       id: 'cfd-trade',
-      title: 'Worked example — A CFD trade',
+      title: 'Worked example: A CFD trade',
       body: `On **15 June 2017** you **buy** a CFD for the week 3–7 July. It is offered at AUG − 0.80. That number is what you trade.\n\nThrough that week, Monday to Friday, you compare the published **Dated Brent** with the published **Brent front month**:\n\n- If the difference **narrows**, the **seller pays you**\n- If the difference **widens**, **you pay the seller**\n\nBuying the CFD makes you long Dated / short the forward. You profit as Dated strengthens relative to the front month.\n\nSettle the week below, day by day. Then try dragging all five days up or down *together*: the P&L does not move, because both legs of every comparison shift with the market. A CFD is a position in market structure, not in the oil price.`,
       visual: 'cfd-settlement',
     },

@@ -25,7 +25,7 @@ export const textDef = defineVisualText({
   caption: {
     label: 'Caption',
     multiline: true,
-    value: 'Read the blank line: price is the ONLY term the exchange does not pre-print — everything else is fixed, public and identical for every trader on earth. That is why thousands of strangers can trade the same document without negotiating anything but a number. And the stamp is why they never need to know each other’s names: once matched, the clearing house stands behind both sides of every trade.',
+    value: 'Read the blank line: price is the ONLY term the exchange does not pre-print, everything else is fixed, public and identical for every trader on earth. That is why thousands of strangers can trade the same document without negotiating anything but a number. And the stamp is why they never need to know each other’s names: once matched, the clearing house stands behind both sides of every trade.',
   },
 })
 

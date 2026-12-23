@@ -4,39 +4,39 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
   heading: { label: 'Heading', value: 'The markets that never got one' },
-  summaryTitle: { label: 'Summary tile · title', value: 'Summary — why volatility bites harder without a public price' },
+  summaryTitle: { label: 'Summary tile · title', value: 'Summary: why volatility bites harder without a public price' },
   prob1: {
     label: 'Problem 1',
     multiline: true,
-    value: 'No hedge — the volatility lands on YOUR margin: a roaster can fix coffee, an olive-oil bottler just eats €2,100→€8,900.',
+    value: 'No hedge. The volatility lands on YOUR margin: a roaster can fix coffee, an olive-oil bottler just eats €2,100→€8,900.',
   },
   prob2: {
     label: 'Problem 2',
     multiline: true,
-    value: 'No transparent price — quotes by phone, wide spreads, every negotiation starts blind.',
+    value: 'No transparent price, quotes by phone, wide spreads, every negotiation starts blind.',
   },
   prob3: {
     label: 'Problem 3',
     multiline: true,
-    value: 'No buyer of last resort — unsold stock has no exchange to tender to.',
+    value: 'No buyer of last resort, unsold stock has no exchange to tender to.',
   },
   prob4: {
     label: 'Problem 4',
     multiline: true,
-    value: 'Contract performance risk — when the price triples, suppliers walk away from old commitments (and buyers do, when it crashes).',
+    value: 'Contract performance risk, when the price triples, suppliers walk away from old commitments (and buyers do, when it crashes).',
   },
   defence: {
     label: 'Failed defences note',
     multiline: true,
     value: 'And the physical defences fail too: your tanks hold ~1 month of supply (you cannot stock your way out), and buying forward bilaterally just concentrates counterparty risk exactly where it will default.',
   },
-  riceNote: { label: 'Rice one-liner', multiline: true, value: 'Export bans, no global hedge: panic did the pricing — ×3 in months, then collapse.' },
-  pepperNote: { label: 'Pepper one-liner', multiline: true, value: 'Planted at $10,000 with no curve to warn of the supply wall — sold under $2,000.' },
-  onionNote: { label: 'Onion one-liner', multiline: true, value: 'Futures BANNED in 1958 — volatility went UP: the natural experiment, still running.' },
+  riceNote: { label: 'Rice one-liner', multiline: true, value: 'Export bans, no global hedge: panic did the pricing: ×3 in months, then collapse.' },
+  pepperNote: { label: 'Pepper one-liner', multiline: true, value: 'Planted at $10,000 with no curve to warn of the supply wall, sold under $2,000.' },
+  onionNote: { label: 'Onion one-liner', multiline: true, value: 'Futures BANNED in 1958: volatility went UP: the natural experiment, still running.' },
   caption: {
     label: 'Closing caption',
     multiline: true,
-    value: 'Pepper, rice, olive oil, onions — big markets with no liquid futures. The volatility is not bigger than coffee’s; the difference is that nobody can lay it off. That is what an exchange is FOR.',
+    value: 'Pepper, rice, olive oil, onions: big markets with no liquid futures. The volatility is not bigger than coffee’s; the difference is that nobody can lay it off. That is what an exchange is FOR.',
   },
 })
 
@@ -143,7 +143,7 @@ export default function UnhedgeableMarkets() {
         <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{t('defence')}</p>
       </div>
 
-      {/* The same story elsewhere: rice, pepper — and the onion experiment */}
+      {/* The same story elsewhere: rice, pepper, and the onion experiment */}
       <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
           <div className="font-mono text-[10px] font-bold text-cyan-300">Rice · world price, $/t · 2008</div>
@@ -174,7 +174,7 @@ export default function UnhedgeableMarkets() {
         </div>
       </div>
 
-      {/* What importers face without an exchange — one summary tile */}
+      {/* What importers face without an exchange, one summary tile */}
       <div className="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-4">
         <div className="mb-2 font-mono text-[11px] font-bold uppercase tracking-wide text-amber-300">{t('summaryTitle')}</div>
         <ul className="space-y-1.5">

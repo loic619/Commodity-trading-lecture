@@ -129,7 +129,7 @@ export function FigMargin({ settled }: FigureProps) {
       {cum && (
         <>
           {/* the rule sits clear of the deepest bar, and its label stays inside
-              the viewBox — hung outside it, "cumulative" was clipped away */}
+              the viewBox, hung outside it, "cumulative" was clipped away */}
           <line x1={X0} y1={CUM_Y} x2={660} y2={CUM_Y}
             stroke={AMBER} strokeWidth={2} strokeDasharray="6 4" />
           <text x={660} y={CUM_Y + 18} textAnchor="end" fill={AMBER} fontSize={12} fontWeight="bold" className="font-mono">
@@ -157,7 +157,7 @@ export function FigCarry({ settled }: FigureProps) {
         </g>
       ))}
 
-      {/* spot and the screen — both given */}
+      {/* spot and the screen, both given */}
       <circle cx={x(4400)} cy={Y} r={5} fill={CYAN} />
       <text x={x(4400)} y={Y - 14} textAnchor="middle" fill={CYAN} fontSize={11} className="font-mono">spot 4,400</text>
       <circle cx={x(4600)} cy={Y} r={5} fill={VIOLET} />
@@ -192,7 +192,7 @@ export function FigCarry({ settled }: FigureProps) {
         <>
           <rect x={x(4400)} y={Y + 86} width={x(4598) - x(4400)} height={14} rx={3} fill={ROSE} fillOpacity={0.25} />
           <text x={(x(4400) + x(4598)) / 2} y={Y + 114} textAnchor="middle" fill={ROSE} fontSize={10} className="font-mono">
-            6 × $33 carry — fair 4,598
+            6 × $33 carry, fair 4,598
           </text>
           <rect x={x(4598)} y={Y + 86} width={Math.max(x(4600) - x(4598), 2)} height={14} fill={AMBER} />
           <text x={x(4600) + 10} y={Y + 97} fill={AMBER} fontSize={11} fontWeight="bold" className="font-mono">$2 left</text>
@@ -306,7 +306,7 @@ export function FigBook({ settled }: FigureProps) {
               <rect x={X0} y={y} width={l.taken * PX_PER_LOT} height={18} rx={2} fill={ROSE} fillOpacity={0.55} />
             )}
             <text x={X0 + l.size * PX_PER_LOT + 8} y={y + 13} fill={MUTED} fontSize={10} className="font-mono">
-              {l.size} lots{hit && l.taken < l.size ? ` — you took ${l.taken}` : ''}
+              {l.size} lots{hit && l.taken < l.size ? `: you took ${l.taken}` : ''}
             </text>
           </g>
         )
@@ -326,7 +326,7 @@ export function FigBook({ settled }: FigureProps) {
           )}
         </>
       ) : (
-        <Pending x={X0} y={162} label="25 lots to sell — how deep do you have to go?" />
+        <Pending x={X0} y={162} label="25 lots to sell, how deep do you have to go?" />
       )}
     </Frame>
   )

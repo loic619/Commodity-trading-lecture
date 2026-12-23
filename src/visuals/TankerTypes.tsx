@@ -9,7 +9,7 @@ export const textDef = defineVisualText({
   colBeam: { label: 'Column · beam', value: 'Beam' },
   colDraft: { label: 'Column · draft', value: 'Draft' },
   colDwt: { label: 'Column · DWT', value: 'DWT' },
-  colBbl: { label: 'Column · approx. bbl', value: 'Approx. bbl' },
+  colBbl: { label: 'Column · approx. Bbl', value: 'Approx. Bbl' },
 
   t1Rank: { label: 'Tanker 1 · rank', value: '1' },
   t1Name: { label: 'Tanker 1 · name', value: 'Coastal tankers' },
@@ -55,7 +55,7 @@ export const textDef = defineVisualText({
 
   cleanTitle: { label: 'Clean tankers · title', value: 'Clean tankers' },
   cleanCargo: { label: 'Clean tankers · cargo', value: 'Gasoline · Naphtha · Gasoil · Jet fuel' },
-  cleanNote: { label: 'Clean tankers · note', multiline: true, value: 'No prior dirty cargo — inspected & certified' },
+  cleanNote: { label: 'Clean tankers · note', multiline: true, value: 'No prior dirty cargo, inspected & certified' },
   dirtyTitle: { label: 'Dirty tankers · title', value: 'Dirty tankers' },
   dirtyCargo: { label: 'Dirty tankers · cargo', value: 'Crude oil · Fuel oil · Heavy residuals' },
   dirtyNote: { label: 'Dirty tankers · note', multiline: true, value: 'Cannot carry clean products without full tank cleaning' },

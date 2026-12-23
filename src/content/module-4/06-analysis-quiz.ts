@@ -11,7 +11,7 @@ const topic: Topic = {
         id: 'q1',
         question: 'The "call on OPEC crude" is best described as:',
         options: [
-          'Total demand minus non-OPEC supply minus OPEC NGLs — the residual OPEC must supply',
+          'Total demand minus non-OPEC supply minus OPEC NGLs: the residual OPEC must supply',
           'OPEC’s total production capacity',
           'Total world demand',
           'OPEC spare capacity',

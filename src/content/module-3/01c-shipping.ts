@@ -20,7 +20,7 @@ const topic: Topic = {
     {
       id: 'chartering-process',
       title: 'The charterer’s process',
-      body: `Securing a ship is a five-step sequence, each step with its own concern:\n\n1. **Pre-cargo trade**, *market knowledge* (S&D balances, how owners cost a voyage, vessel types, port restrictions, routes)\n2. **Securing shipping** — *timing*: fix the freight at the lowest level that still meets the requirement\n3. Requesting an offer, *negotiation*\n4. Vessel "on subjects", *double-checking* (subs / STEM)\n5. Drawing up the charter party, *confirmations*: a recap is sent, then the deal is fixed or dropped\n\nThe owner, meanwhile, prices the voyage from two maxims: **time = money**, and **higher speed = more bunkers**. How many days at sea? How much fuel? What port costs?`,
+      body: `Securing a ship is a five-step sequence, each step with its own concern:\n\n1. **Pre-cargo trade**, *market knowledge* (S&D balances, how owners cost a voyage, vessel types, port restrictions, routes)\n2. **Securing shipping**: *timing*: fix the freight at the lowest level that still meets the requirement\n3. Requesting an offer, *negotiation*\n4. Vessel "on subjects", *double-checking* (subs / STEM)\n5. Drawing up the charter party, *confirmations*: a recap is sent, then the deal is fixed or dropped\n\nThe owner, meanwhile, prices the voyage from two maxims: **time = money**, and **higher speed = more bunkers**. How many days at sea? How much fuel? What port costs?`,
     },
     {
       id: 'charter-types',
@@ -41,8 +41,8 @@ const topic: Topic = {
     },
     {
       id: 'worldscale-complications',
-      title: '“Is it really this simple?” — the small print',
-      body: `Not quite. Looking up a rate means: **discharge port first** (White pages), then the load port, reading off the \\$/MT flat rate, the **route** (via Suez "S" or the Cape "C") and the round-trip distance — *always* checking the small print and amendment circulars.\n\nTwo wrinkles change the maths:\n\n**Blue pages, load-port extensions.** Arabian Gulf, Black Sea and Lake Maracaibo rates are quoted only to a **notional reference point** at the regional chokepoint: **Quoin Island** (Strait of Hormuz, AG), **Üsküdar** (the Bosphorus, Black Sea) and **San Carlos Island** (the entrance to Lake Maracaibo). The Blue-page extension from that point to the actual load port is added to the flat rate **before** the WS% is applied.\n\n**Pink pages: differentials** for ports, terminals and canals (a "D" number by the port name):\n- **Variable** differentials are added **before** the market-rate %\n- **Fixed** differentials are added **after** it\n\nGet the order of operations wrong and the freight is wrong.`,
+      title: '“Is it really this simple?”: the small print',
+      body: `Not quite. Looking up a rate means: **discharge port first** (White pages), then the load port, reading off the \\$/MT flat rate, the **route** (via Suez "S" or the Cape "C") and the round-trip distance, *always* checking the small print and amendment circulars.\n\nTwo wrinkles change the maths:\n\n**Blue pages, load-port extensions.** Arabian Gulf, Black Sea and Lake Maracaibo rates are quoted only to a **notional reference point** at the regional chokepoint: **Quoin Island** (Strait of Hormuz, AG), **Üsküdar** (the Bosphorus, Black Sea) and **San Carlos Island** (the entrance to Lake Maracaibo). The Blue-page extension from that point to the actual load port is added to the flat rate **before** the WS% is applied.\n\n**Pink pages: differentials** for ports, terminals and canals (a "D" number by the port name):\n- **Variable** differentials are added **before** the market-rate %\n- **Fixed** differentials are added **after** it\n\nGet the order of operations wrong and the freight is wrong.`,
     },
     {
       id: 'freight-drivers',
@@ -51,8 +51,8 @@ const topic: Topic = {
     },
     {
       id: 'demurrage-intro',
-      title: 'Demurrage — who pays whom',
-      body: `**Demurrage** is money paid as **damages for detaining a ship beyond the laytime** agreed in the charter party. If the vessel berths and works straight away it's a non-issue; if it's delayed, the owner seeks compensation from the charterer, who in turn recovers it down the commercial chain.\n\nThat chain is the whole point: demurrage flows from one contractual party to the next. The rate can be set three ways — a **fixed \\$ pdpr** (per day pro rata), **as per the charter party**, or on AFRA terms.`,
+      title: 'Demurrage: who pays whom',
+      body: `**Demurrage** is money paid as **damages for detaining a ship beyond the laytime** agreed in the charter party. If the vessel berths and works straight away it's a non-issue; if it's delayed, the owner seeks compensation from the charterer, who in turn recovers it down the commercial chain.\n\nThat chain is the whole point: demurrage flows from one contractual party to the next. The rate can be set three ways: a **fixed \\$ pdpr** (per day pro rata), **as per the charter party**, or on AFRA terms.`,
       visual: 'demurrage-whopays',
     },
     {
@@ -62,7 +62,7 @@ const topic: Topic = {
     },
     {
       id: 'laytime-demurrage',
-      title: 'Laytime distribution — the $41,667 lesson',
+      title: 'Laytime distribution: the $41,667 lesson',
       body: `Here is the classic worked example. One voyage, two load ports and two discharge ports, under a charter party allowing 72 hours laytime at \\$50,000 pdpr. Total time used across the four ports is **110 hours**, so the Owners claim demurrage on **38 hours = \\$79,167**.\n\nIf every sales contract is **back-to-back** (laytime prorated by cargo share, at the C/P rate), the demurrage you *collect* from suppliers and receivers exactly covers the Owners' claim: **exposure = \\$0**.\n\nNow toggle Buyer D's "generous" clause: *50% of the full C/P laytime, at a prorated rate*. Nothing else changes, yet the trader is suddenly **−\\$41,667** out of pocket on a single voyage. Drag the inputs and flip the clause to feel it.`,
       visual: 'laytime-demurrage',
     },

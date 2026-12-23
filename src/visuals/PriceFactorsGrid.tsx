@@ -27,7 +27,7 @@ export const textDef = defineVisualText({
   caption: {
     label: 'Caption',
     multiline: true,
-    value: 'Four families of forces, one price. Analysis means asking, for each headline: which box is it in — and is the market balanced, oversupplied or undersupplied once it lands?',
+    value: 'Four families of forces, one price. Analysis means asking, for each headline: which box is it in, and is the market balanced, oversupplied or undersupplied once it lands?',
   },
   crossref: {
     label: 'Cross-reference',

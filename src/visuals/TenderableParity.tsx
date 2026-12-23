@@ -18,7 +18,7 @@ import { useState } from 'react'
 type CostKey = 'freight' | 'handling' | 'grading' | 'financing'
 
 const COSTS: { key: CostKey; label: string; note: string; max: number; color: string }[] = [
-  { key: 'freight', label: 'Freight to an exchange warehouse', note: 'HCM → Antwerp — the leg only an importer can do', max: 300, color: '#22d3ee' },
+  { key: 'freight', label: 'Freight to an exchange warehouse', note: 'HCM → Antwerp. The leg only an importer can do', max: 300, color: '#22d3ee' },
   { key: 'handling', label: 'Handling & warehouse rent', note: 'in and out, plus storage while you wait', max: 160, color: '#34d399' },
   { key: 'grading', label: 'Grading & certification', note: 'the exchange’s own exam', max: 80, color: '#a78bfa' },
   { key: 'financing', label: 'Financing while you wait', note: '~3 months of capital tied up in transit and grading', max: 160, color: '#f472b6' },
@@ -60,7 +60,7 @@ export default function TenderableParity() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Tenderable parity — the floor under every differential</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Tenderable parity: the floor under every differential</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         One question: is this coffee worth more <strong className="text-slate-200">delivered to the exchange</strong> or{' '}
         <strong className="text-slate-200">sold in the cash market</strong>? Drag the cash differential down and find the level where
@@ -74,10 +74,10 @@ export default function TenderableParity() {
         <rect x={X0} y={Y_ZONE} width={px(parity) - X0} height={34} fill="#f59e0b" fillOpacity={0.12} />
         <rect x={px(parity)} y={Y_ZONE} width={X1 - px(parity)} height={34} fill="#34d399" fillOpacity={0.1} />
         <text x={(X0 + px(parity)) / 2} y={Y_ZONE - 10} textAnchor="middle" fill="#fbbf24" fontSize={12} fontWeight="bold" className="font-mono">
-          TENDER — the exchange pays more
+          TENDER: the exchange pays more
         </text>
         <text x={(px(parity) + X1) / 2} y={Y_ZONE - 10} textAnchor="middle" fill="#6ee7b7" fontSize={12} fontWeight="bold" className="font-mono">
-          SELL CASH — the market pays more
+          SELL CASH: the market pays more
         </text>
 
         {/* axis */}
@@ -92,7 +92,7 @@ export default function TenderableParity() {
           cash differential, $/t vs futures →
         </text>
 
-        {/* parity line — the switch point */}
+        {/* parity line, the switch point */}
         <line x1={px(parity)} y1={Y_ZONE - 4} x2={px(parity)} y2={Y_AXIS + 8} stroke="#fbbf24" strokeWidth={2} strokeDasharray="5 3" />
         <text x={labelX} y={Y_ZONE - 46} textAnchor="middle" fill="#fbbf24" fontSize={13} fontWeight="bold" className="font-mono">
           parity {signed(parity)}
@@ -182,7 +182,7 @@ export default function TenderableParity() {
         {/* the two realisations */}
         <div className="space-y-2.5">
           <div className={`rounded-xl border p-3 font-mono text-xs tabular-nums ${tenders ? 'border-amber-500/50 bg-amber-500/[0.08]' : 'border-white/10 bg-white/[0.02]'}`}>
-            <div className={`eyebrow mb-2 ${tenders ? 'text-amber-300' : 'text-slate-400'}`}>Exchange realisation — tender it</div>
+            <div className={`eyebrow mb-2 ${tenders ? 'text-amber-300' : 'text-slate-400'}`}>Exchange realisation, tender it</div>
             <div className="space-y-1">
               <div className="flex justify-between"><span className="text-slate-400">Futures</span><span className="text-white">{usd(futures)}</span></div>
               <div className="flex justify-between"><span className="text-slate-400">Class / growth differential</span><span className="text-white">{signed(classDiff)}</span></div>
@@ -195,7 +195,7 @@ export default function TenderableParity() {
           </div>
 
           <div className={`rounded-xl border p-3 font-mono text-xs tabular-nums ${!tenders ? 'border-emerald-500/50 bg-emerald-500/[0.08]' : 'border-white/10 bg-white/[0.02]'}`}>
-            <div className={`eyebrow mb-2 ${!tenders ? 'text-emerald-300' : 'text-slate-400'}`}>Cash realisation — sell it</div>
+            <div className={`eyebrow mb-2 ${!tenders ? 'text-emerald-300' : 'text-slate-400'}`}>Cash realisation, sell it</div>
             <div className="space-y-1">
               <div className="flex justify-between"><span className="text-slate-400">Futures</span><span className="text-white">{usd(futures)}</span></div>
               <div className="flex justify-between"><span className="text-slate-400">Market differential</span><span className="text-white">{signed(cashDiff)}</span></div>
@@ -213,7 +213,7 @@ export default function TenderableParity() {
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {tenders ? (
                 <>Sell futures, ship the coffee to a certified warehouse, grade it, deliver it. That flow is mechanical, and it is
-                exactly what Vietnamese gradings did in 2024–25 — surging about three months behind the differential’s collapse, the
+                exactly what Vietnamese gradings did in 2024–25: surging about three months behind the differential’s collapse, the
                 time it takes to ship, warehouse and grade.</>
               ) : (
                 <>Nobody tenders: the cash market pays more, so the coffee stays in the physical chain and the cash market sets the
@@ -225,7 +225,7 @@ export default function TenderableParity() {
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">Why this is a floor, not a forecast</div>
             <p className="text-xs leading-relaxed text-slate-300">
-              A differential can fall below parity — briefly. But every tonne that crosses the line leaves the cash market and lands on
+              A differential can fall below parity, briefly. But every tonne that crosses the line leaves the cash market and lands on
               the exchange, tightening physical supply until the differential is pulled back up. The arbitrage is what forces physical
               and futures to converge, and it is why{' '}
               <strong className="text-amber-300">{signed(parity)}</strong> is the number to quote against, not zero.
@@ -236,7 +236,7 @@ export default function TenderableParity() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         Note which costs do the work. Freight is the biggest line and only the <strong className="text-slate-200">import</strong> side
-        can pay it — an exporter at origin cannot tender, which is why the floor binds on the destination differential, not the FOB one.
+        can pay it, an exporter at origin cannot tender, which is why the floor binds on the destination differential, not the FOB one.
         Push the freight slider to zero and watch parity move toward zero: with no cost of delivery, futures and physical would have to
         trade at the same price.
       </p>

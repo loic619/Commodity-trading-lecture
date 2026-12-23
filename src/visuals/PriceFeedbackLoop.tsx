@@ -27,7 +27,7 @@ const LEGS: Leg[] = [
   {
     node: 'Demand responds',
     detail: {
-      spike: 'Discretionary driving falls, airlines trim capacity, industry switches to gas, substitution and efficiency accelerate. Demand destruction is real but SMALL in the short run — oil demand is famously inelastic.',
+      spike: 'Discretionary driving falls, airlines trim capacity, industry switches to gas, substitution and efficiency accelerate. Demand destruction is real but SMALL in the short run, oil demand is famously inelastic.',
       collapse: 'Cheap fuel pulls demand back: more miles driven, petrochemical runs raised, fuel switching reverses.',
     },
     lag: 'weeks to months, and weakly',
@@ -43,7 +43,7 @@ const LEGS: Leg[] = [
   {
     node: 'Balance shifts',
     detail: {
-      spike: 'More supply and slightly less demand means stocks rebuild — and the stock build is what actually kills the rally.',
+      spike: 'More supply and slightly less demand means stocks rebuild. And the stock build is what actually kills the rally.',
       collapse: 'Less supply and slightly more demand draws stocks down, and the draw is what ends the slump.',
     },
     lag: 'visible in the weekly data',
@@ -63,7 +63,7 @@ const FAMILIES: Family[] = [
   {
     name: 'The buffers', color: '#34d399',
     drivers: [
-      { d: 'Stocks', pole: 'both', note: 'the shock absorber — and the gauge. Read against the 5-year range, never in absolutes' },
+      { d: 'Stocks', pole: 'both', note: 'the shock absorber, and the gauge. Read against the 5-year range, never in absolutes' },
       { d: 'Transport', pole: 'supply', note: 'tanker rates, canal and strait access, pipeline capacity. Logistics is a supply constraint in disguise' },
       { d: 'Refining', pole: 'both', note: 'turnarounds, outages, utilisation. A crude surplus and a product shortage can coexist' },
       { d: 'Quality / location', pole: 'both', note: 'the right barrel in the wrong place is not supply' },
@@ -80,7 +80,7 @@ const FAMILIES: Family[] = [
     name: 'The slow tide', color: '#a78bfa',
     drivers: [
       { d: 'Alternatives', pole: 'demand', note: 'gas, coal and nuclear competing barrel for barrel in power and industry' },
-      { d: 'Renewables', pole: 'demand', note: 'solar, wind and EVs — small per year, decisive per decade' },
+      { d: 'Renewables', pole: 'demand', note: 'solar, wind and EVs: small per year, decisive per decade' },
       { d: 'Taxation', pole: 'demand', note: 'fuel duty decides what the consumer actually pays, and so what they actually burn' },
       { d: 'Environment', pole: 'both', note: 'emission rules reshape both the product slate and the cost of producing it' },
       { d: 'Regulation', pole: 'both', note: 'IMO 2020 rewrote the fuel-oil market overnight' },
@@ -111,10 +111,10 @@ export default function PriceFeedbackLoop() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Price is an output — and an input</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Price is an output, and an input</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         The oil price comes out of supply, demand, stocks and transport. It also goes back <em>in</em>, because the level itself
-        changes behaviour. Follow a shock round the loop — and read the <strong className="text-slate-200">lag</strong> on each leg,
+        changes behaviour. Follow a shock round the loop, and read the <strong className="text-slate-200">lag</strong> on each leg,
         because that is what decides whether the feedback bites this quarter or in five years.
       </p>
 
@@ -198,10 +198,10 @@ export default function PriceFeedbackLoop() {
         </div>
       </div>
 
-      {/* the driver grid — the section's own exercise */}
+      {/* the driver grid: the section's own exercise */}
       <div className="mt-4 border-t border-white/10 pt-3.5">
         <div className="mb-2 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-          List every factor that moves the price — they all land in one of these
+          List every factor that moves the price. They all land in one of these
         </div>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {FAMILIES.map(f => (

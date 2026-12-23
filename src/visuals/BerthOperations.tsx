@@ -23,15 +23,15 @@ const CONFIGS: Config[] = [
     key: 'berth', name: 'Conventional berth', color: '#22d3ee',
     what: 'Pilot boards, tugs made fast, the terminal’s mooring plan executed, gangway and access control set, then the SSSCL signed before any cargo moves.',
     weather: 'The terminal’s own limits on wind and swell, published and usually not negotiable.',
-    clauses: ['Time from "pilot on board" to "all fast" is logged', 'Berthing delays — tug shortage, missed tide window — are a classic laytime battleground', 'Shifting between berths may or may not be the charterer’s time: check the clause'],
+    clauses: ['Time from "pilot on board" to "all fast" is logged', 'Berthing delays (tug shortage, missed tide window) are a classic laytime battleground', 'Shifting between berths may or may not be the charterer’s time: check the clause'],
     nor: 'The standard case. NOR tendered at the usual place per the charter party, and the arguments are about validity rather than location.',
   },
   {
     key: 'sts', name: 'STS at anchorage', color: '#f59e0b',
-    what: 'Cargo moves between two ships instead of over a berth — a VLCC discharging into Aframaxes to make a draft-restricted port. Fenders, hoses, a mooring master and an approved STS plan under MARPOL Chapter 8 are all mandatory.',
+    what: 'Cargo moves between two ships instead of over a berth. A VLCC discharging into Aframaxes to make a draft-restricted port. Fenders, hoses, a mooring master and an approved STS plan under MARPOL Chapter 8 are all mandatory.',
     weather: 'Tighter than a berth, and assessed on the day by the mooring master. Two moving hulls do not tolerate what a jetty does.',
-    clauses: ['WHO pays for the lightering — it is a real cost, and it is clause-dependent', 'Whose time counts while it happens', 'Whether the STS position is itself a valid NOR location'],
-    nor: 'The contested case. If the charter party does not name the STS position as a valid NOR place, the tender can be challenged — and the gap between tender and berthing is exactly the time in dispute.',
+    clauses: ['WHO pays for the lightering. It is a real cost, and it is clause-dependent', 'Whose time counts while it happens', 'Whether the STS position is itself a valid NOR location'],
+    nor: 'The contested case. If the charter party does not name the STS position as a valid NOR place, the tender can be challenged. And the gap between tender and berthing is exactly the time in dispute.',
   },
   {
     key: 'double', name: 'Double-banking', color: '#a78bfa',
@@ -48,10 +48,10 @@ export function BerthingConfigurations() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Three ways cargo gets from shore to ship — or ship to ship</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Three ways cargo gets from shore to ship, or ship to ship</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Where draft or logistics demand it, the cargo never sees a jetty. Each configuration has its own weather limits, its own
-        insurance notifications and — commercially — <strong className="text-slate-200">its own clause</strong>.
+        insurance notifications and, commercially, <strong className="text-slate-200">its own clause</strong>.
       </p>
 
       <div className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -94,8 +94,8 @@ export function BerthingConfigurations() {
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        STS is routine, and it is still the highest-attention cargo operation in the book: two moving hulls, live hoses, and — for
-        the trader — <strong className="text-slate-200">two sets of ship&apos;s figures where there used to be one</strong>.
+        STS is routine, and it is still the highest-attention cargo operation in the book: two moving hulls, live hoses, and, for
+        the trader: <strong className="text-slate-200">two sets of ship&apos;s figures where there used to be one</strong>.
       </p>
     </div>
   )
@@ -108,7 +108,7 @@ type Phase = { k: string; v: string; risk?: string }
 const PHASES: Phase[] = [
   { k: 'Line-up & agreement', v: 'Stowage plan confirmed against the shore’s loading plan: rates, maximum pressure, venting and vapour-return lineup, communication and emergency shutdown procedures all agreed before anything moves.' },
   { k: 'Start slow', v: 'Reduced rate while both sides verify the cargo is going where it should.', risk: 'The first ten minutes catch the misaligned valve. Skipping this phase to save half an hour is how a cargo ends up in the wrong tank.' },
-  { k: 'Bulk loading', v: 'At the agreed rate. The ship deballasts as cargo comes in, keeping stress, trim and drafts inside the plan at every stage — not just at the end.' },
+  { k: 'Bulk loading', v: 'At the agreed rate. The ship deballasts as cargo comes in, keeping stress, trim and drafts inside the plan at every stage, not just at the end.' },
   { k: 'Topping off', v: 'Rates cut as tanks approach their ullage targets, loaded to a percentage that leaves room for thermal expansion.', risk: 'The highest-risk phase for overflow. One tank at a time, full attendance, and nobody rushing the last hundred tonnes.' },
   { k: 'Completion', v: 'Lines drained and blown, quantities tallied before hoses come off. The tally happens while both parties are still standing there, which is the only time it is easy.' },
 ]
@@ -116,10 +116,10 @@ const PHASES: Phase[] = [
 type Stop = { k: string; whose: 'ship' | 'terminal' | 'neither'; v: string }
 
 const STOPS: Stop[] = [
-  { k: 'Pump trip', whose: 'terminal', v: 'The shore’s equipment failed. Their time — if your operator recorded the cause at the moment it happened.' },
+  { k: 'Pump trip', whose: 'terminal', v: 'The shore’s equipment failed. Their time: if your operator recorded the cause at the moment it happened.' },
   { k: 'Tank change', whose: 'ship', v: 'A normal part of the ship’s operation, and normally the ship’s time. Routine, which is exactly why it goes unrecorded.' },
   { k: 'Vapour lock', whose: 'neither', v: 'Could be either side’s lineup. This is the stoppage that becomes an argument, and it is decided by what was written down at 03:00.' },
-  { k: 'Weather stop', whose: 'neither', v: 'Depends entirely on the charter party’s exceptions clause — and on whether the terminal or the ship called it.' },
+  { k: 'Weather stop', whose: 'neither', v: 'Depends entirely on the charter party’s exceptions clause, and on whether the terminal or the ship called it.' },
 ]
 
 export function LoadSequence() {
@@ -136,7 +136,7 @@ export function LoadSequence() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Five phases — and a ledger of every stoppage</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Five phases, and a ledger of every stoppage</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         The physics of the load, and the commercial rails around it. The charter party&apos;s allowed loading rate prices the port
         stay; the terminal&apos;s actual rate is usually the binding constraint; and{' '}
@@ -172,7 +172,7 @@ export function LoadSequence() {
 
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="mb-2 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-            The stoppage ledger — whose time was it?
+            The stoppage ledger, whose time was it?
           </div>
           <div className="space-y-1">
             {STOPS.map((x, i) => (

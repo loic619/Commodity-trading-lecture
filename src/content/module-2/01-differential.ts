@@ -11,7 +11,7 @@ const topic: Topic = {
       title: 'What is the differential?',
       body: `The **differential** (also called the basis in grain markets) is the premium or discount at which physical coffee trades relative to the futures price.\n\nPhysical price = Futures price ± Differential\n\nA coffee from Colombia might trade at ICE New York March + 35¢/lb.\nA lower-grade Vietnam Robusta might trade at ICE London March − $30/MT.\n\n*(You will still hear old-timers say "LIFFE" for the London contract. The exchange has been ICE Futures Europe since 2013.)*\n\nThe differential is the market's way of pricing everything the futures contract ignores: origin, quality, harvest timing, local logistics, certifiability.
 
-Look at the two lines below before anything else. The grey one is what the exchange prints; the cyan one is what this coffee actually sells for; the gap between them is the differential. On Vietnamese Gd2 that gap spent a year travelling from a **−$300 discount** to a **+$500 premium** and back — a differential is a traded market in its own right, not a constant bolted onto the futures.
+Look at the two lines below before anything else. The grey one is what the exchange prints; the cyan one is what this coffee actually sells for; the gap between them is the differential. On Vietnamese Gd2 that gap spent a year travelling from a **−$300 discount** to a **+$500 premium** and back. A differential is a traded market in its own right, not a constant bolted onto the futures.
 
 Then build a quote with the buttons. Four of the five axes are choices, each with a price the desk knows by heart: the packaging (bulk, big bags, jute), the payment terms (at sight, 30 days, 60 days), the Incoterm (FOB through to DDP inland), and the month you price against, which matters because the curve is backwardated, so a later, cheaper future has to be paid for in the differential. Only the first axis, quality, is given to you: it is what sets the base for the grade.
 
@@ -35,12 +35,12 @@ Work each one leg by leg below. Two things to notice. First, the flat price is h
 
 Fix the direction before the arithmetic. The compass below is about which way is good for you, nothing else, pick the desk situation you are in and push the differential each way. Note the third situation in particular: an unfixed, unhedged PTBF purchase is *not* a basis position at all, it is an unhedged commitment.
 
-If you forget everything else, keep this: you own the physical, so you own the gap — and the gap getting bigger is good for you. Strengthen, weaken, long basis and short basis all fall out of that one sentence.`,
+If you forget everything else, keep this: you own the physical, so you own the gap. And the gap getting bigger is good for you. Strengthen, weaken, long basis and short basis all fall out of that one sentence.`,
       visual: 'basis-compass',
     },
     {
       id: 'hedged-pnl',
-      title: 'The hedged trade P&L — three legs',
+      title: 'The hedged trade P&L: three legs',
       body: `Put the whole trade on paper once, and the vocabulary becomes arithmetic. Buy 100 t physical at London \\$2,400 + \\$10 = \\$2,410, hedge by **selling futures at \\$2,400**. Later the market has fallen to \\$2,250 and the differential has weakened to −\\$20:\n\n| Leg | Entry | Exit | P&L ($/t) |\n|---|---|---|---|\n| Physical | buy 2,410 | sell 2,250 − 20 = 2,230 | **−180** |\n| Futures (short) | sold 2,400 | bought back 2,250 | **+150** |\n| **Net** | | | **−30** |\n\nNet = **exit diff − entry diff** = (−20) − (+10) = **−\\$30/t**, i.e. −\\$3,000 on the parcel. The \\$150 flat-price collapse never touched the book.\n\nNow verify it isn't a coincidence. The graph below plots both legs between entry and exit, so the vertical gap between the two paths is the differential. Drag the amber handle, the exit futures, anywhere from \\$1,800 to \\$3,000: both paths move together, the two big legs swing violently, and their sum never budges. Then drag either cyan handle: the gap changes and the P&L follows one-for-one. That asymmetry is the entire business model of a physical trading desk.`,
       visual: 'basis-pnl',
     },

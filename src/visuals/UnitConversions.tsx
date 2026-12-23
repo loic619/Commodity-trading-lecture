@@ -12,10 +12,10 @@ const CONVERSIONS = [
 
 const QUOTATIONS = [
   { market: 'Crude (global)', unit: '$/bbl' },
-  { market: 'Products — Europe', unit: '$/MT' },
-  { market: 'Products — US', unit: 'c/gallon (FO: $/bbl)' },
-  { market: 'Products — Singapore', unit: '$/bbl (FO: $/MT)' },
-  { market: 'Products — Arab Gulf', unit: '$/bbl (Jet, Gasoil: $/MT)' },
+  { market: 'Products, Europe', unit: '$/MT' },
+  { market: 'Products: US', unit: 'c/gallon (FO: $/bbl)' },
+  { market: 'Products: Singapore', unit: '$/bbl (FO: $/MT)' },
+  { market: 'Products: Arab Gulf', unit: '$/bbl (Jet, Gasoil: $/MT)' },
   { market: 'Arabica Coffee', unit: 'cents/lb (× 22.046 = $/MT)' },
   { market: 'Robusta Coffee', unit: '$/MT' },
 ]

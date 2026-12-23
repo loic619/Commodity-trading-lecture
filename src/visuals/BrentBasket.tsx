@@ -10,7 +10,7 @@ export const textDef = defineVisualText({
   grade4Name: { label: 'Grade 4 · name', value: 'Ekofisk' },
   grade5Name: { label: 'Grade 5 · name', value: 'Troll' },
   grade6Name: { label: 'Grade 6 · name', value: 'WTI (CIF Rotterdam, netted back)' },
-  caption: { label: 'Caption', multiline: true, value: 'On any day the cheapest grade in the basket sets Dated Brent — the seller delivers the least valuable grade they can.' },
+  caption: { label: 'Caption', multiline: true, value: 'On any day the cheapest grade in the basket sets Dated Brent, the seller delivers the least valuable grade they can.' },
 })
 
 export default function BrentBasket() {
@@ -77,7 +77,7 @@ export default function BrentBasket() {
         <div className="eyebrow text-amber-400 mb-1">Published price</div>
         <div className="text-white font-semibold text-lg">
           Dated Brent = <span className="font-mono text-amber-400">{fmt(minValue)}</span>
-          <span className="text-slate-300 font-normal text-sm"> — set by the cheapest grade ({winner.name})</span>
+          <span className="text-slate-300 font-normal text-sm">: set by the cheapest grade ({winner.name})</span>
         </div>
       </div>
 

@@ -45,7 +45,7 @@ export default function CallOnOpec() {
   const sparePct = (spare / demand) * 100
 
   const band = spare < 1.5
-    ? { label: 'Critically thin', color: '#f43f5e', note: 'Any outage of size goes straight into the price — there is no cushion left to cover it. This is the 2022 configuration, and it is why a single pipeline or a single refinery could move Brent several dollars.' }
+    ? { label: 'Critically thin', color: '#f43f5e', note: 'Any outage of size goes straight into the price. There is no cushion left to cover it. This is the 2022 configuration, and it is why a single pipeline or a single refinery could move Brent several dollars.' }
     : spare < 3
       ? { label: 'Tight', color: '#f59e0b', note: 'The market can absorb a small disruption but not a large one. Expect a risk premium in the price and a nervous curve.' }
       : spare < 5
@@ -60,10 +60,10 @@ export default function CallOnOpec() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The call on OPEC — a residual, and a cushion</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The call on OPEC: a residual, and a cushion</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Everything the rest of the world cannot supply, OPEC must. That makes the call a{' '}
-        <strong className="text-slate-200">subtraction</strong> — and subtractions concentrate error. Nudge world demand by one
+        <strong className="text-slate-200">subtraction</strong>, and subtractions concentrate error. Nudge world demand by one
         percent and watch where the whole revision lands.
       </p>
 
@@ -134,7 +134,7 @@ export default function CallOnOpec() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-amber-300">Why a residual is dangerous</div>
             <p className="text-xs leading-relaxed text-slate-300">
               Demand is about {demand.toFixed(0)} mb/d and the call is about {call.toFixed(0)}. A forecasting error of{' '}
-              <strong className="text-white">1% on demand</strong> — well inside what the IEA and the EIA routinely revise — is{' '}
+              <strong className="text-white">1% on demand</strong>, well inside what the IEA and the EIA routinely revise, is{' '}
               <strong className="text-white">{(demand * 0.01).toFixed(1)} mb/d</strong>, and it lands entirely on the call: a{' '}
               <strong className="text-amber-200">{((demand * 0.01 / call) * 100).toFixed(0)}% revision</strong> to the number that
               sets OPEC policy. This is why the monthly reports move the market.
@@ -167,7 +167,7 @@ export default function CallOnOpec() {
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
               {tab === 'opec'
                 ? 'Twelve members, but the spare capacity is not spread evenly: the great majority of it sits with Saudi Arabia, with the UAE a distant second. "OPEC spare capacity" is very nearly a Saudi number.'
-                : 'OPEC plus ten partners, led by Russia — the bloc that has set supply policy since 2016. The "+" has no spare capacity to speak of; what it brings is volume and, when it holds, a wider cartel.'}
+                : 'OPEC plus ten partners, led by Russia. The bloc that has set supply policy since 2016. The "+" has no spare capacity to speak of; what it brings is volume and, when it holds, a wider cartel.'}
             </p>
           </div>
         </div>

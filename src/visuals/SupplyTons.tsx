@@ -34,10 +34,10 @@ const FACTORS: Factor[] = [
     min: 450_000, max: 850_000, step: 10_000,
     fmt: v => (v / 1000).toFixed(0) + 'k ha',
     color: '#22d3ee',
-    clock: 'Moves over YEARS — a replanting decision shows up in the crop three to four seasons later.',
+    clock: 'Moves over YEARS. A replanting decision shows up in the crop three to four seasons later.',
     drivers: [
       'Is land cheap, and is there any left to plant?',
-      'Opportunity cost against competing crops — expected profitability of coffee vs pepper, durian, avocado, rubber',
+      'Opportunity cost against competing crops: expected profitability of coffee vs pepper, durian, avocado, rubber',
       'Cost of production against the benchmark price of the competing crop',
       'Government or co-operative replanting programmes',
       'Urban encroachment and generational exit from farming',
@@ -50,12 +50,12 @@ const FACTORS: Factor[] = [
     min: 800, max: 1500, step: 25,
     fmt: v => v.toLocaleString('en-US') + ' trees',
     color: '#34d399',
-    clock: 'Moves over SEASONS — density and the age pyramid are the slow, structural part of a crop.',
+    clock: 'Moves over SEASONS, density and the age pyramid are the slow, structural part of a crop.',
     drivers: [
       'Planting density chosen at establishment',
-      'Share of the hectare inter-cropped — coffee sharing the field with pepper or avocado',
+      'Share of the hectare inter-cropped: coffee sharing the field with pepper or avocado',
       'Age profile: young trees not yet bearing, mature trees at peak, old trees declining',
-      'Stumping and rejuvenation cycles — a stumped tree yields nothing for two years, then more',
+      'Stumping and rejuvenation cycles: a stumped tree yields nothing for two years, then more',
       'Replacement rate after disease or drought losses',
     ],
   },
@@ -66,15 +66,15 @@ const FACTORS: Factor[] = [
     min: 1.2, max: 3.6, step: 0.05,
     fmt: v => v.toFixed(2) + ' kg',
     color: '#f59e0b',
-    clock: 'Moves WITHIN THE SEASON — this is the factor every weather headline is really about.',
+    clock: 'Moves WITHIN THE SEASON. This is the factor every weather headline is really about.',
     drivers: [
-      'Weather through flowering and cherry-fill — the single biggest swing factor',
+      'Weather through flowering and cherry-fill: the single biggest swing factor',
       'Fertiliser application, which input prices decide for the farmer',
-      'Irrigation — increasingly common, and it decouples yield from rainfall',
+      'Irrigation: increasingly common, and it decouples yield from rainfall',
       'Genetic variety planted',
       'Disease and insect damage',
       'Harvest mechanics: ripe-cherry ratio, cherry-to-green conversion ratio',
-      'Early or late harvest — early dry weather, or farmers matching the pre-harvest market price',
+      'Early or late harvest: early dry weather, or farmers matching the pre-harvest market price',
     ],
   },
   {
@@ -84,11 +84,11 @@ const FACTORS: Factor[] = [
     min: 0, max: 9, step: 0.5,
     fmt: v => v.toFixed(1) + ' m bags',
     color: '#8b5cf6',
-    clock: 'Not produced at all — it is last year’s coffee, and it is ESTIMATED, not counted.',
+    clock: 'Not produced at all. It is last year’s coffee, and it is ESTIMATED, not counted.',
     drivers: [
-      'Farmer’s stock held back at origin — do farmers NEED to sell (financing pressure), and do they LIKE the price?',
-      'Visible origin stocks — exporters’ warehouses at origin',
-      'Destination stocks — roasters’ and importers’ pipeline in consuming countries',
+      'Farmer’s stock held back at origin, do farmers NEED to sell (financing pressure), and do they LIKE the price?',
+      'Visible origin stocks, exporters’ warehouses at origin',
+      'Destination stocks: roasters’ and importers’ pipeline in consuming countries',
       'Certified exchange stocks, the only genuinely published number of the three',
     ],
   },
@@ -154,10 +154,10 @@ export default function SupplyTons() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The supply multiplication — Vietnam robusta, a normal year</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The supply multiplication: Vietnam robusta, a normal year</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Supply is one question asked twice: how much did we <strong className="text-slate-200">keep</strong>, and how much did we{' '}
-        <strong className="text-slate-200">produce</strong> — and production is a product of three factors. Click a factor to see what
+        <strong className="text-slate-200">produce</strong>, and production is a product of three factors. Click a factor to see what
         drives it; drag it to see what it is worth in bags.
       </p>
 
@@ -221,7 +221,7 @@ export default function SupplyTons() {
 
         {/* drivers of the selected factor */}
         <div className="rounded-xl border p-3.5" style={{ borderColor: factor.color + '55', backgroundColor: factor.color + '0d' }}>
-          <div className="font-mono text-sm font-bold" style={{ color: factor.color }}>{factor.label} — what drives it</div>
+          <div className="font-mono text-sm font-bold" style={{ color: factor.color }}>{factor.label}, what drives it</div>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">{factor.clock}</p>
           <ul className="mt-2.5 space-y-1.5">
             {factor.drivers.map((d, i) => (
@@ -233,14 +233,14 @@ export default function SupplyTons() {
           <p className="mt-3 border-t border-white/10 pt-2 font-mono text-xs leading-relaxed text-slate-300">
             A <strong className="text-white">10% cut</strong> in {factor.label.toLowerCase()} costs{' '}
             <strong style={{ color: factor.color }}>{shock.toFixed(1)} m bags</strong>
-            {sel !== 'carryIn' && <> — that is {(shock / Math.max(carryIn, 0.1)).toFixed(1)}× the entire carry-in.</>}
+            {sel !== 'carryIn' && <>. That is {(shock / Math.max(carryIn, 0.1)).toFixed(1)}× the entire carry-in.</>}
           </p>
         </div>
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         This is the whole discipline: every supply headline on the futures screen is a sentence about <strong className="text-slate-200">one</strong> of
-        these factors. Knowing which one tells you instantly how many bags the headline is worth — and how long it will take to arrive.
+        these factors. Knowing which one tells you instantly how many bags the headline is worth, and how long it will take to arrive.
       </p>
     </div>
   )
