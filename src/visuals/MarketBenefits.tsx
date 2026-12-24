@@ -71,15 +71,15 @@ export default function MarketBenefits() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1">Benefit 1 · Two legs, two lows — buy below the market</div>
+      <div className="eyebrow mb-1">Benefit 1 · Two legs, two lows, buy below the market</div>
       <p className="text-[11px] leading-relaxed text-slate-400">
-        An outright buyer gets one price on one day. A PTBF buyer splits the purchase into <span className="text-slate-300">two separate decisions</span> — fix the futures leg when the flat market is cheap, fix the differential when the physical market is cheap. Because the two legs tend to move <span className="text-slate-300">inversely</span>, their lows land on different dates. Find them both:
+        An outright buyer gets one price on one day. A PTBF buyer splits the purchase into <span className="text-slate-300">two separate decisions</span>, fix the futures leg when the flat market is cheap, fix the differential when the physical market is cheap. Because the two legs tend to move <span className="text-slate-300">inversely</span>, their lows land on different dates. Find them both:
       </p>
 
       <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: '300px' }}>
           {/* Futures band */}
-          <text x={ml} y={F.top - 4} fill="#94a3b8" fontSize="8.5" fontFamily="monospace">London futures $/t · solid — outright (futures + diff) · dashed</text>
+          <text x={ml} y={F.top - 4} fill="#94a3b8" fontSize="8.5" fontFamily="monospace">London futures $/t · solid: outright (futures + diff) · dashed</text>
           {[4300, 4600, 4900].map(v => (
             <g key={`f-${v}`}>
               <line x1={ml} y1={fy(v)} x2={ml + pw} y2={fy(v)} stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
@@ -146,12 +146,12 @@ export default function MarketBenefits() {
             <span className="font-bold">
               {fmt(FUT[futI!])} (futures, {MONTHS[futI!]}) {DIFF[diffI!] < 0 ? '−' : '+'} {Math.abs(DIFF[diffI!])} (diff, {MONTHS[diffI!]}) = ${fmt(combined)}/t
             </span>
-            {' — '}
+            {', '}
             {edge! > 0
               ? `$${fmt(edge!)}/t BELOW the cheapest outright price the market quoted all year ($${fmt(BEST_OUTRIGHT)}, ${MONTHS[BEST_OUTRIGHT_I]}). No outright buyer could ever have paid this.`
               : edge === 0
-                ? 'exactly the cheapest outright day — fixing both legs on the same day IS an outright purchase.'
-                : `$${fmt(-edge!)}/t above the best outright day ($${fmt(BEST_OUTRIGHT)}, ${MONTHS[BEST_OUTRIGHT_I]}) — keep hunting: the two lows are in different months.`}
+                ? 'exactly the cheapest outright day: fixing both legs on the same day IS an outright purchase.'
+                : `$${fmt(-edge!)}/t above the best outright day ($${fmt(BEST_OUTRIGHT)}, ${MONTHS[BEST_OUTRIGHT_I]}), keep hunting: the two lows are in different months.`}
           </>
         )}
       </div>
@@ -166,7 +166,7 @@ export default function MarketBenefits() {
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
             <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-emerald-400">Market rallies ↑</div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-              The hedged exporter&rsquo;s short futures bleed variation margin — but the physical coffee gains the same. <span className="text-slate-400">Net book: flat.</span> And with the differential softening, the buyer&rsquo;s PTBF price rises by <em>less</em> than the flat market. Nobody has an incentive to walk away from a contract.
+              The hedged exporter&rsquo;s short futures bleed variation margin, but the physical coffee gains the same. <span className="text-slate-400">Net book: flat.</span> And with the differential softening, the buyer&rsquo;s PTBF price rises by <em>less</em> than the flat market. Nobody has an incentive to walk away from a contract.
             </p>
           </div>
           <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
@@ -177,7 +177,7 @@ export default function MarketBenefits() {
           </div>
         </div>
         <p className="mt-3 text-[10px] leading-relaxed text-slate-500">
-          Illustrative series. The inverse futures/differential relation is a strong tendency, not a law — the 2024–25 Vietnam episode (futures at records, FOB diff collapsing to −$298) is exactly this mechanism, at full violence. PTBF mechanics are built step by step later in the course.
+          Illustrative series. The inverse futures/differential relation is a strong tendency, not a law, the 2024–25 Vietnam episode (futures at records, FOB diff collapsing to −$298) is exactly this mechanism, at full violence. PTBF mechanics are built step by step later in the course.
         </p>
       </div>
     </div>

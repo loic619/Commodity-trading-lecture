@@ -22,27 +22,27 @@ const KINDS: Record<Src['kind'], { label: string; color: string }> = {
 }
 
 const SOURCES: Src[] = [
-  { name: 'Reuters, Bloomberg', kind: 'news', what: 'Headlines move the price before the data does — and often more than the data does.' },
+  { name: 'Reuters, Bloomberg', kind: 'news', what: 'Headlines move the price before the data does, and often more than the data does.' },
   { name: 'Platts, Argus', kind: 'pra', what: 'Price Reporting Agencies do not report prices so much as ASSESS them. Their assessments are what physical contracts settle against, which makes a PRA methodology change a market event in its own right.' },
-  { name: 'ICIS/LOR, OPIS', kind: 'pra', what: 'The other assessors — stronger in petrochemicals and US products respectively.' },
+  { name: 'ICIS/LOR, OPIS', kind: 'pra', what: 'The other assessors: stronger in petrochemicals and US products respectively.' },
   { name: 'IEA monthly', kind: 'fundamentals', what: 'The consumer countries’ view of the balance. Mid-month, and its demand revisions move the call on OPEC.' },
-  { name: 'EIA / DOE monthly', kind: 'fundamentals', what: 'The US government’s Short-Term Energy Outlook — forecasts, not just history.' },
+  { name: 'EIA / DOE monthly', kind: 'fundamentals', what: 'The US government’s Short-Term Energy Outlook: forecasts, not just history.' },
   { name: 'OPEC MOMR', kind: 'fundamentals', what: 'The producers’ own monthly view. Read it against the IEA: where the two disagree on demand is where the argument about next year sits.' },
   { name: 'DOE / EIA weekly', kind: 'stocks', what: 'The classic market-mover: US inventories, Wednesday 15:30 London. Crude, gasoline, distillate, runs and imports all in one release.' },
-  { name: 'API weekly', kind: 'stocks', what: 'The industry body’s own count, published Tuesday evening — an unofficial preview that often sets the overnight tone before the official number lands.' },
+  { name: 'API weekly', kind: 'stocks', what: 'The industry body’s own count, published Tuesday evening, an unofficial preview that often sets the overnight tone before the official number lands.' },
   { name: 'Kpler, Vortexa, ClipperData', kind: 'shipping', what: 'Satellite and AIS tracking of cargoes afloat. This is how the market now sees flows in near-real time instead of waiting for customs data.' },
-  { name: 'Lloyd’s List', kind: 'shipping', what: 'Vessel movements and casualties — the original shipping intelligence.' },
+  { name: 'Lloyd’s List', kind: 'shipping', what: 'Vessel movements and casualties: the original shipping intelligence.' },
   { name: 'OIES, Wood Mackenzie, Energy Aspects', kind: 'research', what: 'Deep analysis on a slower clock. Useful for the structural view, useless for Wednesday afternoon.' },
 ]
 
 type Slot = { day: string; time: string; what: string; big?: boolean; note: string }
 
 const WEEK: Slot[] = [
-  { day: 'Mon', time: '—', what: 'Positioning', note: 'Digest the weekend: OPEC+ comments, geopolitics, and the CFTC Commitment of Traders released late Friday showing how the funds are positioned.' },
+  { day: 'Mon', time: '·', what: 'Positioning', note: 'Digest the weekend: OPEC+ comments, geopolitics, and the CFTC Commitment of Traders released late Friday showing how the funds are positioned.' },
   { day: 'Tue', time: '21:30', what: 'API stocks', note: 'The American Petroleum Institute’s own inventory estimate, after the US close. Not official, frequently wrong, and still enough to move the overnight market.' },
-  { day: 'Wed', time: '15:30', what: 'DOE / EIA stocks', big: true, note: 'The week’s event. US crude, gasoline and distillate inventories, plus refinery runs and imports — published to the minute, and the single most reliably market-moving scheduled release in oil.' },
-  { day: 'Thu', time: '—', what: 'Digest & products', note: 'The stock number gets re-read through the product cracks. European gasoil and ARA stock data lands around here too.' },
-  { day: 'Fri', time: '18:00', what: 'Baker Hughes rigs', note: 'The US rig count — a slow but honest read on where shale supply is heading six to nine months out. CFTC positioning follows at 20:30.' },
+  { day: 'Wed', time: '15:30', what: 'DOE / EIA stocks', big: true, note: 'The week’s event. US crude, gasoline and distillate inventories, plus refinery runs and imports: published to the minute, and the single most reliably market-moving scheduled release in oil.' },
+  { day: 'Thu', time: '·', what: 'Digest & products', note: 'The stock number gets re-read through the product cracks. European gasoil and ARA stock data lands around here too.' },
+  { day: 'Fri', time: '18:00', what: 'Baker Hughes rigs', note: 'The US rig count. A slow but honest read on where shale supply is heading six to nine months out. CFTC positioning follows at 20:30.' },
 ]
 
 export default function InformationCalendar() {
@@ -52,7 +52,7 @@ export default function InformationCalendar() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The week has a rhythm — and Wednesday is the beat</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The week has a rhythm, and Wednesday is the beat</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Knowing the sources is half the job. Knowing <strong className="text-slate-200">when they land</strong> is the other half:
         traders structure the week around scheduled releases, because both the data and the headlines around it move the price.
@@ -82,7 +82,7 @@ export default function InformationCalendar() {
           <span className={`font-mono text-sm font-bold ${s.big ? 'text-rose-300' : 'text-cyan-300'}`}>
             {s.day} · {s.what}
           </span>
-          {s.time !== '—' && <span className="font-mono text-[11px] text-slate-400">{s.time} London</span>}
+          {s.time !== '·' && <span className="font-mono text-[11px] text-slate-400">{s.time} London</span>}
         </div>
         <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{s.note}</p>
       </div>
@@ -116,7 +116,7 @@ export default function InformationCalendar() {
           ) : (
             <span className="text-slate-500">
               Click a source. Note the distinction that matters most: the Price Reporting Agencies do not <em>report</em> prices,
-              they <em>assess</em> them — and those assessments are what your physical contracts settle against.
+              they <em>assess</em> them, and those assessments are what your physical contracts settle against.
             </span>
           )}
         </div>

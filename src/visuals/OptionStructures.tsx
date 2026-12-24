@@ -46,13 +46,13 @@ const STRUCTS: Struct[] = [
     yLabel: 'effective price realised, ¢/lb',
     fx: s => Math.max(s, PUT_K) - PUT_PREM,
     ref: s => s,
-    cost: `${PUT_PREM}¢/lb paid up front — a real, permanent cost`,
+    cost: `${PUT_PREM}¢/lb paid up front: a real, permanent cost`,
     best: 'Unlimited: the market rallies and you keep all of it, less the premium',
     worst: `${PUT_K} − ${PUT_PREM} = ${PUT_K - PUT_PREM}¢ floor, whatever happens`,
     gives: 'Nothing on the upside. You give up cash instead.',
     margin: 'None. A long option is paid for once; there is nothing to margin after that.',
     marginBad: false,
-    when: 'When you can afford insurance and genuinely want the upside. Beware the running cost: a standing put-buying programme can give away several ¢/lb a year — that is the premium, every year, whether or not it is ever needed.',
+    when: 'When you can afford insurance and genuinely want the upside. Beware the running cost: a standing put-buying programme can give away several ¢/lb a year. That is the premium, every year, whether or not it is ever needed.',
   },
   {
     key: 'cap', name: 'Cap (long call)', side: 'consumer ceiling', color: '#a78bfa',
@@ -60,10 +60,10 @@ const STRUCTS: Struct[] = [
     fx: s => Math.min(s, CALL_K) + CALL_PREM,
     ref: s => s,
     cost: `${CALL_PREM}¢/lb paid up front`,
-    best: 'The market falls and you buy cheap — you keep the whole fall, less the premium',
+    best: 'The market falls and you buy cheap. You keep the whole fall, less the premium',
     worst: `${CALL_K} + ${CALL_PREM} = ${CALL_K + CALL_PREM}¢ ceiling on what you ever pay`,
     gives: 'Nothing on the downside. Again, you pay cash instead.',
-    margin: 'None — the mirror image of the protective put, and for the same reason.',
+    margin: 'None. The mirror image of the protective put, and for the same reason.',
     marginBad: false,
     when: 'A roaster who has quoted a retail price for the year and cannot reprice the shelf. The cap is what lets them promise a price without betting the margin on the crop.',
   },
@@ -72,11 +72,11 @@ const STRUCTS: Struct[] = [
     yLabel: 'effective price realised, ¢/lb',
     fx: s => Math.min(Math.max(s, PUT_K), CALL_K),
     ref: s => s,
-    cost: `Zero up front — the ${CALL_PREM}¢ call sold pays for the ${PUT_PREM}¢ put bought`,
+    cost: `Zero up front. The ${CALL_PREM}¢ call sold pays for the ${PUT_PREM}¢ put bought`,
     best: `${CALL_K}¢, and not a cent more`,
     worst: `${PUT_K}¢ floor`,
     gives: `Everything above ${CALL_K}¢. You have sold your own upside to finance your floor.`,
-    margin: 'YES — and this is the catch. The short call leg is margined. A violent rally means variation margin wiring OUT on the hedge, daily, while the physical that backs it is still unsold and unfinanceable.',
+    margin: 'YES. And this is the catch. The short call leg is margined. A violent rally means variation margin wiring OUT on the hedge, daily, while the physical that backs it is still unsold and unfinanceable.',
     marginBad: true,
     when: 'The default structure on a physical desk, because it costs nothing on day one. Structurally it is long physical + long put + short call. Size the liquidity line before you put it on: this is the funding squeeze that has broken real hedging programmes.',
   },
@@ -85,13 +85,13 @@ const STRUCTS: Struct[] = [
     yLabel: 'P&L at expiry, ¢/lb',
     fx: s => Math.abs(s - STRAD_K) - STRAD_PREM,
     ref: null,
-    cost: `${STRAD_PREM}¢/lb — TWO premiums, which is the whole problem`,
+    cost: `${STRAD_PREM}¢/lb, TWO premiums, which is the whole problem`,
     best: 'Unlimited in either direction, once the move clears both premiums',
     worst: `−${STRAD_PREM}¢ if the market expires exactly at ${STRAD_K}`,
-    gives: 'Nothing structural — but you need a big move just to break even.',
+    gives: 'Nothing structural. But you need a big move just to break even.',
     margin: 'None: both legs are bought. The risk is time, not funding.',
     marginBad: false,
-    when: 'Around known event risk — frost season, a WASDE release, an EUDR ruling. You are not trading direction, you are trading REALISED volatility against IMPLIED. Profitable only if the move exceeds the two premiums you paid.',
+    when: 'Around known event risk: frost season, a WASDE release, an EUDR ruling. You are not trading direction, you are trading REALISED volatility against IMPLIED. Profitable only if the move exceeds the two premiums you paid.',
   },
 ]
 
@@ -143,11 +143,11 @@ export default function OptionStructures() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Four structures — and which one your treasurer will object to</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Four structures, and which one your treasurer will object to</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         They all manage price. They differ on what they <strong className="text-slate-200">cost</strong>, what they{' '}
         <strong className="text-slate-200">give up</strong>, and whether they <strong className="text-slate-200">generate margin
-        calls</strong> — and only the last one ever breaks a desk.
+        calls</strong>, and only the last one ever breaks a desk.
       </p>
 
       <div className="mb-3 flex flex-wrap gap-1.5" role="group" aria-label="Structure">
@@ -273,7 +273,7 @@ export default function OptionStructures() {
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         Read the four cost lines together. Two of these structures cost cash up front and nothing afterwards; the collar costs nothing
         up front and can cost a great deal afterwards. <strong className="text-slate-200">“Zero-cost” prices the premium, not the
-        funding</strong> — which is why the collar is simultaneously the most used structure on a physical desk and the one that has
+        funding</strong>, which is why the collar is simultaneously the most used structure on a physical desk and the one that has
         broken the most hedging programmes.
       </p>
     </div>

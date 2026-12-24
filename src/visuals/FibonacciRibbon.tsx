@@ -11,9 +11,9 @@ import { useState } from 'react'
 // points you chose, and choosing them is the whole skill.
 
 const FIBS = [
-  { r: 0, label: '0%', note: 'the swing low — a full round trip' },
+  { r: 0, label: '0%', note: 'the swing low: a full round trip' },
   { r: 0.382, label: '38.2%', note: 'a shallow pullback: a strong trend often stops here' },
-  { r: 0.5, label: '50%', note: 'not a Fibonacci ratio at all, but the level markets respect most — a market typically corrects about half a move' },
+  { r: 0.5, label: '50%', note: 'not a Fibonacci ratio at all, but the level markets respect most, a market typically corrects about half a move' },
   { r: 0.618, label: '61.8%', note: 'the golden ratio. Deeper than this and the trend itself is in question' },
   { r: 1, label: '100%', note: 'the swing high' },
 ]
@@ -71,11 +71,11 @@ export default function FibonacciRibbon() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Moving averages and Fibonacci — trend, then target</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Moving averages and Fibonacci, trend, then target</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Two tools used together: the <strong className="text-slate-200">ribbon</strong> tells you whether there is a trend at all,
         the <strong className="text-slate-200">retracements</strong> tell you where a pullback against it might stop. Drag the swing
-        and the levels recompute — they are arithmetic on the two points you chose, not magic numbers.
+        and the levels recompute. They are arithmetic on the two points you chose, not magic numbers.
       </p>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.2fr_1fr]">
@@ -167,7 +167,7 @@ export default function FibonacciRibbon() {
               ))}
             </div>
             <p className="text-xs leading-relaxed text-slate-300">
-              Each number divided by the next approaches <strong className="text-white">0.618</strong> — 34/55 = 0.618, 55/89 =
+              Each number divided by the next approaches <strong className="text-white">0.618</strong>: 34/55 = 0.618, 55/89 =
               0.618. The 38.2% level is 1 − 0.618. The traders&apos; periods for the ribbon come from the same series:{' '}
               <strong className="text-cyan-300">21</strong>, <strong className="text-emerald-300">34</strong>,{' '}
               <strong className="text-violet-300">55</strong> days, stacked so that price above a rising ribbon reads as bullish.
@@ -178,7 +178,7 @@ export default function FibonacciRibbon() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-300">The honest caveat</div>
             <p className="text-xs leading-relaxed text-slate-400">
               Move the two swing points and every level moves with them. Two analysts picking different swings get different
-              &ldquo;levels&rdquo; from the same chart — which is why these are a framework for planning an entry, not a forecast.
+              &ldquo;levels&rdquo; from the same chart, which is why these are a framework for planning an entry, not a forecast.
               They work partly because enough people watch them for the orders to actually be there.
             </p>
           </div>

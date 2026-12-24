@@ -173,8 +173,8 @@ describe('MvhrCalculator', () => {
 
   test('a more volatile physical flips the warning to under-hedging', () => {
     const { container } = render(<MvhrCalculator />)
-    fireEvent.change(screen.getByLabelText('σ_S — physical volatility ($/t per month)'), { target: { value: '600' } })
-    fireEvent.change(screen.getByLabelText('ρ — correlation'), { target: { value: '0.99' } })
+    fireEvent.change(screen.getByLabelText('σ_S: physical volatility ($/t per month)'), { target: { value: '600' } })
+    fireEvent.change(screen.getByLabelText('ρ: correlation'), { target: { value: '0.99' } })
     expect(container.textContent).toContain('under-hedge')
   })
 })

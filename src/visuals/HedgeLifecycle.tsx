@@ -25,7 +25,7 @@ const STEPS: Step[] = [
     day: 'Day 0', event: 'You are negotiating. Nothing is signed.',
     risk: false, hedge: false,
     note: 'No contract, no obligation, no exposure. Whatever the market does tonight costs you nothing.',
-    warn: 'Hedging here is not early caution — it is an outright position. You would be short futures against nothing at all.',
+    warn: 'Hedging here is not early caution: it is an outright position. You would be short futures against nothing at all.',
   },
   {
     day: 'Day 1', event: 'You sign: buy 700,000 bbl at a FIXED $82.45/bbl.',
@@ -35,22 +35,22 @@ const STEPS: Step[] = [
   {
     day: 'Days 2–20', event: 'The cargo is nominated, scheduled, and loads 15–17 July.',
     risk: true, hedge: true,
-    note: 'The market moves every day and the hedge moves against it, one for one on flat price. Variation margin settles daily — the cash cost of being correctly hedged.',
+    note: 'The market moves every day and the hedge moves against it, one for one on flat price. Variation margin settles daily. The cash cost of being correctly hedged.',
   },
   {
     day: 'Day 21', event: 'You sell the cargo on, priced off Dated Brent.',
     risk: true, hedge: true,
-    note: 'Careful: the sale is FLOATING and the purchase was FIXED, so the flat-price exposure has not gone — it has only become one-sided in the other direction once the pricing window runs.',
+    note: 'Careful: the sale is FLOATING and the purchase was FIXED, so the flat-price exposure has not gone. It has only become one-sided in the other direction once the pricing window runs.',
   },
   {
     day: 'Days 22–26', event: 'The pricing window runs. The floating leg fixes, day by day.',
     risk: true, hedge: true,
-    note: 'This is the moment the risk actually unwinds — in five daily slices, not all at once. A disciplined desk lifts the hedge in the same five slices, matching the pricing.',
+    note: 'This is the moment the risk actually unwinds: in five daily slices, not all at once. A disciplined desk lifts the hedge in the same five slices, matching the pricing.',
   },
   {
     day: 'Day 27', event: 'The last pricing day passes. Both legs are now priced.',
     risk: false, hedge: false,
-    note: 'Price risk ends here. Everything from now on is a receivable, not an exposure — the number is known and only the counterparty can still cost you money.',
+    note: 'Price risk ends here. Everything from now on is a receivable, not an exposure. The number is known and only the counterparty can still cost you money.',
     warn: 'Leaving the hedge on past this point is the mirror of the first mistake. You are no longer protecting anything; you are short 700 lots of Brent on purpose.',
   },
 ]
@@ -65,7 +65,7 @@ export default function HedgeLifecycle() {
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         It goes <strong className="text-slate-200">on</strong> the moment you take price risk and{' '}
         <strong className="text-slate-200">off</strong> the moment that risk is gone. Knowing those two moments is most of the
-        skill — so step through one real cargo and watch both switches.
+        skill, so step through one real cargo and watch both switches.
       </p>
 
       {/* the two tracks */}
@@ -105,7 +105,7 @@ export default function HedgeLifecycle() {
 
       <div className={`mt-3 rounded-xl border p-3.5 ${s.warn ? 'border-amber-500/50 bg-amber-500/[0.08]' : 'border-white/10 bg-white/[0.03]'}`}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-mono text-sm font-bold text-slate-100">{s.day} — {s.event}</span>
+          <span className="font-mono text-sm font-bold text-slate-100">{s.day}, {s.event}</span>
           <span className="flex gap-1.5">
             <span className={`rounded px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${
               s.risk ? 'bg-rose-400/15 text-rose-300' : 'bg-white/[0.06] text-slate-500'
@@ -138,7 +138,7 @@ export default function HedgeLifecycle() {
       </div>
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
-        Notice that the two tracks are identical — that is what a correct hedge looks like. Any place where the blue bar is on and
+        Notice that the two tracks are identical. That is what a correct hedge looks like. Any place where the blue bar is on and
         the red one is off, you are not hedging, you are <strong className="text-slate-200">trading</strong>. Both ends of this
         timeline are real mistakes a desk makes, and neither one looks like a mistake at the time.
       </p>

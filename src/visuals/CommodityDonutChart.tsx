@@ -171,7 +171,7 @@ export default function CommodityDonutChart() {
             )
           })}
           <p className="text-[11px] text-slate-500 leading-relaxed">
-            The tickers are real futures contracts. <span className="text-slate-300">Click one</span> to open its spec card — exchange, lot size, quotation, the next five listed months, origin & quality specs, delivery points and Incoterm.
+            The tickers are real futures contracts. <span className="text-slate-300">Click one</span> to open its spec card: exchange, lot size, quotation, the next five listed months, origin & quality specs, delivery points and Incoterm.
           </p>
         </div>
       </div>

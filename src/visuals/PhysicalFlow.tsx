@@ -7,7 +7,7 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 // three superimposed flows — GOODS forward, DOCUMENTS forward, MONEY back.
 // Every label is editable through the slide's Graphic-text panel.
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'The physical flow — goods forward, documents forward, money back' },
+  heading: { label: 'Heading', value: 'The physical flow: goods forward, documents forward, money back' },
   n0: { label: 'Node 1 · name', value: 'SUPPLIER' },
   n0sub: { label: 'Node 1 · sub', value: 'Farmer co-op · Dak Lak' },
   n1: { label: 'Node 2 · name', value: 'TRADING HOUSE' },
@@ -28,10 +28,10 @@ export const textDef = defineVisualText({
   cash0: { label: 'Money · hop 1', value: 'VND spot payment on delivery' },
   cash1: { label: 'Money · hop 2', value: 'financing carries the voyage (bank line)' },
   cash2: { label: 'Money · hop 3', value: 'USD/EUR against documents (LC or CAD)' },
-  goodsOffice: { label: 'Goods · owner', multiline: true, value: 'moved by OPERATIONS / LOGISTICS — the execution desk: trucks, stuffing, vessel bookings, instore handling' },
-  docsOffice: { label: 'Documents · owner', multiline: true, value: 'issued & matched by BACK OFFICE: no clean documents, no payment — the paper IS the trade' },
-  cashOffice: { label: 'Money · owner', multiline: true, value: 'moved by TREASURY: the customer pays against documents; the desk paid the farmer months earlier — financing bridges the gap' },
-  caption: { label: 'Closing caption', multiline: true, value: 'Notice the desk’s position: it pays the farmer in November and is paid by the roaster months later — the trading house earns its margin by carrying time, distance, documents and financing, with the price risk hedged on the exchange the whole way. That gap between paying and being paid is exactly why treasury, financing lines and clean paperwork are desk jobs, not paperwork.' },
+  goodsOffice: { label: 'Goods · owner', multiline: true, value: 'moved by OPERATIONS / LOGISTICS: the execution desk: trucks, stuffing, vessel bookings, instore handling' },
+  docsOffice: { label: 'Documents · owner', multiline: true, value: 'issued & matched by BACK OFFICE: no clean documents, no payment: the paper IS the trade' },
+  cashOffice: { label: 'Money · owner', multiline: true, value: 'moved by TREASURY: the customer pays against documents; the desk paid the farmer months earlier: financing bridges the gap' },
+  caption: { label: 'Closing caption', multiline: true, value: 'Notice the desk’s position: it pays the farmer in November and is paid by the roaster months later: the trading house earns its margin by carrying time, distance, documents and financing, with the price risk hedged on the exchange the whole way. That gap between paying and being paid is exactly why treasury, financing lines and clean paperwork are desk jobs, not paperwork.' },
 })
 
 type Flow = 'goods' | 'docs' | 'cash'
@@ -134,7 +134,7 @@ export default function PhysicalFlow() {
         {focus === 'all' ? (
           <>Three flows, one trade: <span className="font-bold text-emerald-300">goods</span> travel forward over months,{' '}
           <span className="font-bold text-cyan-300">documents</span> chase them hop by hop, and{' '}
-          <span className="font-bold text-amber-300">money</span> flows BACKWARD — the customer pays last, against clean documents.
+          <span className="font-bold text-amber-300">money</span> flows BACKWARD. The customer pays last, against clean documents.
           Click a flow to see which office owns it.</>
         ) : (
           <span>{office[focus]}.</span>

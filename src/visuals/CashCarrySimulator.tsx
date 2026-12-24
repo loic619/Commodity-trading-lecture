@@ -96,13 +96,13 @@ export default function CashCarrySimulator() {
               <line x1="10" y1={BASE_Y} x2={SVG_W - 10} y2={BASE_Y} stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
 
               {/* ── Fair Forward stacked bar (left) ── */}
-              {/* Spot — blue, at the base */}
+              {/* Spot: blue, at the base */}
               <rect x="25" y={BASE_Y - sc(spot)} width="85" height={sc(spot)} fill="#3b82f6" />
-              {/* Storage — yellow, stacked above spot */}
+              {/* Storage: yellow, stacked above spot */}
               {sc(totalStorage) > 0 && (
                 <rect x="25" y={BASE_Y - sc(spot + totalStorage)} width="85" height={sc(totalStorage)} fill="#f59e0b" />
               )}
-              {/* Financing — orange, at top */}
+              {/* Financing, orange, at top */}
               {sc(financing) > 0 && (
                 <rect x="25" y={fairTop} width="85" height={sc(financing)} fill="#fb923c" />
               )}

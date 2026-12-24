@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'Volume vs Open Interest — two counters, two questions' },
+  heading: { label: 'Heading', value: 'Volume vs Open Interest: two counters, two questions' },
   step0: {
     label: 'Step 0 caption',
     multiline: true,
@@ -13,17 +13,17 @@ export const textDef = defineVisualText({
   step1: {
     label: 'Step 1 caption',
     multiline: true,
-    value: 'A BUYS 1 lot, B SELLS 1 lot — through the exchange, so neither knows the other. One lot traded: volume +1. And BOTH sides now hold an open promise to the clearing house: open interest +1.',
+    value: 'A BUYS 1 lot, B SELLS 1 lot: through the exchange, so neither knows the other. One lot traded: volume +1. And BOTH sides now hold an open promise to the clearing house: open interest +1.',
   },
   step2: {
     label: 'Step 2 caption',
     multiline: true,
-    value: 'A sells its lot on — C buys it. One more lot traded: volume +1. But the promise just CHANGED HANDS: A is out, C is now the long, B is still the short. Open interest UNCHANGED.',
+    value: 'A sells its lot on, C buys it. One more lot traded: volume +1. But the promise just CHANGED HANDS: A is out, C is now the long, B is still the short. Open interest UNCHANGED.',
   },
   takeaway: {
     label: 'Takeaway',
     multiline: true,
-    value: 'VOLUME counts every lot traded — activity, reset to zero each morning. OPEN INTEREST counts lots still outstanding — positions, carried overnight. OI rises only when BOTH sides open (+1), falls only when both close (−1), and ignores a position changing hands. Rising OI = new money entering; draining OI = holders leaving — exactly what you saw on the nearby contract before its delivery period.',
+    value: 'VOLUME counts every lot traded: activity, reset to zero each morning. OPEN INTEREST counts lots still outstanding, positions, carried overnight. OI rises only when BOTH sides open (+1), falls only when both close (−1), and ignores a position changing hands. Rising OI = new money entering; draining OI = holders leaving: exactly what you saw on the nearby contract before its delivery period.',
   },
 })
 
@@ -89,7 +89,7 @@ export default function VolumeOiFlow() {
             </marker>
           </defs>
 
-          {/* the clearing house in the middle — every trade faces IT */}
+          {/* the clearing house in the middle: every trade faces IT */}
           <circle cx={EX.x} cy={EX.y} r={EX.r} fill="#3b82f6" opacity="0.9" />
           <circle cx={EX.x} cy={EX.y} r={EX.r} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" />
           <text x={EX.x} y={EX.y - 2} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="bold">EXCHANGE</text>
@@ -106,7 +106,7 @@ export default function VolumeOiFlow() {
             <g>
               {arrow(PARTIES[0], EX, '#f43f5e', 'SELL 1', 'a-sell')}
               {arrow(PARTIES[2], EX, '#34d399', 'BUY 1', 'c-buy')}
-              <text x={PARTIES[1].x} y={PARTIES[1].y + 34} textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">unchanged — still short</text>
+              <text x={PARTIES[1].x} y={PARTIES[1].y + 34} textAnchor="middle" fill="#64748b" fontSize="8" fontFamily="monospace">unchanged, still short</text>
             </g>
           )}
 
@@ -134,8 +134,8 @@ export default function VolumeOiFlow() {
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-3 text-center">
             <div className="font-mono text-[10px] uppercase tracking-wide text-slate-400">Open interest</div>
             <div className="font-mono text-2xl font-bold tabular-nums text-amber-200">{oi}</div>
-            {stage === 1 && <div className="font-mono text-[10px] font-bold text-emerald-300">+1 — both sides OPENED</div>}
-            {stage === 2 && <div className="font-mono text-[10px] font-bold text-slate-400">unchanged — it changed hands</div>}
+            {stage === 1 && <div className="font-mono text-[10px] font-bold text-emerald-300">+1, both sides OPENED</div>}
+            {stage === 2 && <div className="font-mono text-[10px] font-bold text-slate-400">unchanged: it changed hands</div>}
           </div>
         </div>
       </div>

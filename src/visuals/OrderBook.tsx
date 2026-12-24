@@ -63,9 +63,9 @@ export default function OrderBook() {
       } else {
         setAsks(a => [...a, rest].sort((a2, c) => a2.price - c.price))
       }
-      restNote = ` ${remaining} lots now REST in the book at ${usd(limit)} — you are making liquidity (and a better price), at the risk of never trading.`
+      restNote = ` ${remaining} lots now REST in the book at ${usd(limit)}. You are making liquidity (and a better price), at the risk of never trading.`
     } else if (remaining > 0) {
-      restNote = ` ${remaining} lots could not fill — the book ran out.`
+      restNote = ` ${remaining} lots could not fill, the book ran out.`
     }
 
     if (fills.length > 0) {
@@ -74,7 +74,7 @@ export default function OrderBook() {
       const worst = isBuy ? Math.max(...fills.map(f => f.price)) : Math.min(...fills.map(f => f.price))
       setNote(
         `Filled ${fills.reduce((s, f) => s + f.lots, 0)} lots at avg ${usd(Math.round(avg))}` +
-        (fills.length > 1 ? ` — your size WALKED the book to ${usd(worst)}: that slippage is the price of immediacy.` : ` at the ${isBuy ? 'offer' : 'bid'} — you paid the spread for instant execution.`) +
+        (fills.length > 1 ? `, your size WALKED the book to ${usd(worst)}: that slippage is the price of immediacy.` : ` at the ${isBuy ? 'offer' : 'bid'}. You paid the spread for instant execution.`) +
         restNote
       )
     } else {
@@ -185,7 +185,7 @@ export default function OrderBook() {
         </div>
       )}
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-        Try three orders: a small <span className="text-slate-300">market buy</span> (you pay the spread — the cost of immediacy), a <span className="text-slate-300">40-lot market buy</span> (you walk the book — size moves the price), and a <span className="text-slate-300">limit buy below the market</span> (you rest in the book — making the liquidity everyone else takes). The &ldquo;one transparent price&rdquo; from the opening lecture is nothing more than the top of this book, printed trade by trade.
+        Try three orders: a small <span className="text-slate-300">market buy</span> (you pay the spread. The cost of immediacy), a <span className="text-slate-300">40-lot market buy</span> (you walk the book, size moves the price), and a <span className="text-slate-300">limit buy below the market</span> (you rest in the book, making the liquidity everyone else takes). The &ldquo;one transparent price&rdquo; from the opening lecture is nothing more than the top of this book, printed trade by trade.
       </p>
     </div>
   )

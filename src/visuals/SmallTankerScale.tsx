@@ -27,11 +27,11 @@ const SHIPS: Ship[] = [
 const DIFFS = [
   {
     k: 'Economies of scale cut the other way',
-    v: 'The Worldscale standard ship is 75,000 dwt. Anything smaller carries a structurally higher WS percentage for the same voyage — WS150–250 on an MR against WS40–80 on a VLCC. Same book, different neighbourhoods: comparing the two numbers directly is meaningless.',
+    v: 'The Worldscale standard ship is 75,000 dwt. Anything smaller carries a structurally higher WS percentage for the same voyage: WS150–250 on an MR against WS40–80 on a VLCC. Same book, different neighbourhoods: comparing the two numbers directly is meaningless.',
   },
   {
     k: 'Lumpsum and $/t quotes take over',
-    v: 'Where voyages are fully defined — short-haul products, intra-Med, coasters — the market simply quotes a lumpsum or a $/t rate. In chemicals it quotes $/t by parcel under COAs and does not use Worldscale at all.',
+    v: 'Where voyages are fully defined (short-haul products, intra-Med, coasters) the market simply quotes a lumpsum or a $/t rate. In chemicals it quotes $/t by parcel under COAs and does not use Worldscale at all.',
   },
   {
     k: 'Minimum quantity and overage',
@@ -39,7 +39,7 @@ const DIFFS = [
   },
   {
     k: 'Fixed differentials bite harder',
-    v: 'A $150,000 port bill spread over 30,000 t is five times the $/t of the same bill on 150,000 t. Every fixed cost in the voyage is a bigger number per tonne on a small ship — which is most of why the WS levels differ at all.',
+    v: 'A $150,000 port bill spread over 30,000 t is five times the $/t of the same bill on 150,000 t. Every fixed cost in the voyage is a bigger number per tonne on a small ship, which is most of why the WS levels differ at all.',
   },
 ]
 
@@ -60,7 +60,7 @@ export default function SmallTankerScale() {
       <div className="eyebrow mb-1 text-brand-cyan">A WS level is meaningful only within its size class</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Worldscale was built for the crude trades, and the standard ship is 75,000 dwt. The smaller and cleaner the ship, the less
-        pure the system — so <strong className="text-slate-200">WS195 and WS55 can be the same market</strong>. The reflex to
+        pure the system, so <strong className="text-slate-200">WS195 and WS55 can be the same market</strong>. The reflex to
         build: put both back into $/t all-in for your parcel size before you compare anything.
       </p>
 
@@ -121,7 +121,7 @@ export default function SmallTankerScale() {
               Untick the port bill and watch the small ships improve most. A{' '}
               <strong className="text-white">${(SHIPS[3].portBill / 1000).toFixed(0)}k</strong> port bill is{' '}
               <strong className="text-white">{usd(SHIPS[3].portBill / SHIPS[3].cargo)}/t</strong> on an MR and only{' '}
-              <strong className="text-white">{usd(SHIPS[0].portBill / SHIPS[0].cargo)}/t</strong> on a VLCC — the same cost,
+              <strong className="text-white">{usd(SHIPS[0].portBill / SHIPS[0].cargo)}/t</strong> on a VLCC: the same cost,
               five times the weight per tonne.
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function SmallTankerScale() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         <strong className="text-slate-200">WS is a language, not a price.</strong> Two quotes are only comparable once both are in
-        $/t all-in for your parcel — and on the biggest ship that number is a fraction of the smallest, which is the whole reason
+        $/t all-in for your parcel, and on the biggest ship that number is a fraction of the smallest, which is the whole reason
         the market keeps building them bigger.
       </p>
     </div>

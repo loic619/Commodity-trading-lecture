@@ -14,7 +14,7 @@ const SHIP = {
   displacement: 135_000, // t at summer marks
   cargoAtSummer: 100_000, // t of cargo when floating at summer marks in SW
 }
-const FWA_MM = SHIP.displacement / (4 * SHIP.tpc) // 375 mm — the classic approximation
+const FWA_MM = SHIP.displacement / (4 * SHIP.tpc) // 375 mm, the classic approximation
 const UKC = 1.0 // m under-keel clearance the port requires
 
 type Zone = 'tropical' | 'summer' | 'winter'
@@ -70,7 +70,7 @@ export default function DraftCapacityCalc() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="mb-1 eyebrow text-brand-cyan">Capacity &amp; draft — the exercise</div>
+      <div className="mb-1 eyebrow text-brand-cyan">Capacity &amp; draft, the exercise</div>
       <p className="mb-3 text-xs leading-relaxed text-slate-400">
         {SHIP.name}: summer draft <span className="font-mono text-slate-200">{fm(SHIP.summerDraft)} m</span> ·
         TPC <span className="font-mono text-slate-200">{SHIP.tpc} t/cm</span> ·
@@ -89,7 +89,7 @@ export default function DraftCapacityCalc() {
           {/* disc + horizontal through it (the summer line) */}
           <circle cx="70" cy={yOf(SHIP.summerDraft)} r="14" fill="none" stroke="#e2e8f0" strokeWidth="2.5" />
           <line x1="48" y1={yOf(SHIP.summerDraft)} x2="92" y2={yOf(SHIP.summerDraft)} stroke="#e2e8f0" strokeWidth="2.5" />
-          {/* comb of loadline marks — deeper permitted drafts sit higher on the hull */}
+          {/* comb of loadline marks, deeper permitted drafts sit higher on the hull */}
           <line x1="118" y1="16" x2="118" y2="160" stroke="#e2e8f0" strokeWidth="2" />
           {marks.map(m => (
             <g key={m.key}>
@@ -146,8 +146,8 @@ export default function DraftCapacityCalc() {
 
           <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
             {portGoverns
-              ? `The berth is the binding constraint: every centimetre of missing water costs TPC = ${SHIP.tpc} t. Wait for ${fm(Math.min(3, Math.max(0, legalDraft - depth + UKC)), 1)} m of tide (the "tide window") or accept the short lift — this is why charts and tide tables are commercial documents, not just navigational ones.`
-              : `The loadline is the binding constraint. In ${rho < 1.024 ? 'fresh/brackish' : 'salt'} water the ship may submerge her marks by the dock-water allowance (${Math.round(dwaMm)} mm) — she will rise to her legal marks on reaching the sea. Loading in fresh water is literally worth ${Math.round(dwaMm / 10 * SHIP.tpc).toLocaleString('en-US')} t of cargo.`}
+              ? `The berth is the binding constraint: every centimetre of missing water costs TPC = ${SHIP.tpc} t. Wait for ${fm(Math.min(3, Math.max(0, legalDraft - depth + UKC)), 1)} m of tide (the "tide window") or accept the short lift. This is why charts and tide tables are commercial documents, not just navigational ones.`
+              : `The loadline is the binding constraint. In ${rho < 1.024 ? 'fresh/brackish' : 'salt'} water the ship may submerge her marks by the dock-water allowance (${Math.round(dwaMm)} mm). She will rise to her legal marks on reaching the sea. Loading in fresh water is literally worth ${Math.round(dwaMm / 10 * SHIP.tpc).toLocaleString('en-US')} t of cargo.`}
           </p>
         </div>
       </div>

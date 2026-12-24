@@ -20,22 +20,22 @@ export default function LaycanTimeline() {
 
   const verdict = late
     ? {
-        color: '#f43f5e', title: 'LATE — cancelling date missed',
-        body: `The charterer now holds the OPTION to cancel — no damages for the lateness itself, just the free put on the freight market: if rates FELL since fixing, cancel and re-fix cheaper; if they rose, keep the ship and say nothing. Interpellation clauses (ShellVoy/BPVoy style) force this declaration in advance, so an owner does not steam a wasted ballast leg toward a cancellation.`,
+        color: '#f43f5e', title: 'LATE, cancelling date missed',
+        body: `The charterer now holds the OPTION to cancel, no damages for the lateness itself, just the free put on the freight market: if rates FELL since fixing, cancel and re-fix cheaper; if they rose, keep the ship and say nothing. Interpellation clauses (ShellVoy/BPVoy style) force this declaration in advance, so an owner does not steam a wasted ballast leg toward a cancellation.`,
       }
     : early
       ? {
-          color: '#f59e0b', title: 'EARLY — before the layday',
-          body: `NOR can be tendered, but laytime does NOT start before the layday (day 0): the waiting is the owner's gift. Trap to know: some CPs and terminals treat "berthed early at charterer's convenience" as time counting — check which regime you fixed before celebrating the free days.`,
+          color: '#f59e0b', title: 'EARLY, before the layday',
+          body: `NOR can be tendered, but laytime does NOT start before the layday (day 0): the waiting is the owner's gift. Trap to know: some CPs and terminals treat "berthed early at charterer's convenience" as time counting: check which regime you fixed before celebrating the free days.`,
         }
       : {
-          color: '#34d399', title: 'IN THE WINDOW — the clean case',
-          body: `NOR tendered on arrival (valid on the 4 Ws), and laytime starts ${NOTICE_H} hours later (or when cargo ops begin, whichever first). From this moment the 72-hour clock of the fixture is burning at both ends of the voyage — everything in the demurrage module flows from this instant.`,
+          color: '#34d399', title: 'IN THE WINDOW, the clean case',
+          body: `NOR tendered on arrival (valid on the 4 Ws), and laytime starts ${NOTICE_H} hours later (or when cargo ops begin, whichever first). From this moment the 72-hour clock of the fixture is burning at both ends of the voyage: everything in the demurrage module flows from this instant.`,
         }
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">The laycan, scrubbed — drag the arrival</div>
+      <div className="eyebrow mb-3 text-brand-cyan">The laycan, scrubbed, drag the arrival</div>
 
       <svg viewBox="0 0 560 120" className="w-full" style={{ maxHeight: '140px' }}>
         {/* window shading */}

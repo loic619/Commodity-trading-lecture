@@ -78,7 +78,7 @@ export default function ExportPanel({
         <p className="mt-3 text-xs text-slate-500">
           {tab === 'ts'
             ? sourceHint
-            : 'A backup of every edit stored in this browser. Keep it safe — clearing browser data erases edits.'}
+            : 'A backup of every edit stored in this browser. Keep it safe: clearing browser data erases edits.'}
         </p>
 
         <textarea

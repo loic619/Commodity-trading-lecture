@@ -24,18 +24,18 @@ type Family = {
 const FAMILIES: Family[] = [
   {
     key: 'sea', name: 'Weather at sea', color: '#64748b', days: 2, who: 'owner',
-    what: 'Ocean storms and routing detours on the way to the load port. The ship is not yet on laytime, so the time is the owner’s — it comes straight out of their TCE.',
+    what: 'Ocean storms and routing detours on the way to the load port. The ship is not yet on laytime, so the time is the owner’s. It comes straight out of their TCE.',
     nuance: 'This is why owners pad their "open" dates, and why a charterer should discount an itinerary that shows zero slack.',
   },
   {
     key: 'port', name: 'Weather at the port', color: '#f59e0b', days: 1.5, who: 'charterer',
-    what: 'Berth closed, swell over the bar, wind above the terminal’s limit — once the clock is running this usually burns laytime or demurrage.',
-    nuance: 'The same storm as the row above, and a different payer. What changed is not the weather but whether the clock had started — which is the whole reason the NOR moment is fought over.',
+    what: 'Berth closed, swell over the bar, wind above the terminal’s limit, once the clock is running this usually burns laytime or demurrage.',
+    nuance: 'The same storm as the row above, and a different payer. What changed is not the weather but whether the clock had started, which is the whole reason the NOR moment is fought over.',
   },
   {
     key: 'canal', name: 'Canals and passages', color: '#a78bfa', days: 1, who: 'owner',
     what: 'Suez and Panama impose convoy schedules, booking slots and toll regimes; the Turkish Straits queue in winter. Chokepoints add variance, not just days.',
-    nuance: 'A missed Suez convoy is 24 hours. A missed Panama booking can be far worse. And a security rerouting — Red Sea to the Cape — rewrites the whole estimate: distance, bunkers AND the flat-rate assumptions underneath the freight.',
+    nuance: 'A missed Suez convoy is 24 hours. A missed Panama booking can be far worse. And a security rerouting, Red Sea to the Cape, rewrites the whole estimate: distance, bunkers AND the flat-rate assumptions underneath the freight.',
   },
   {
     key: 'prior', name: 'Prior-voyage knock-on', color: '#f43f5e', days: 2.5, who: 'owner',
@@ -58,7 +58,7 @@ export default function DelayFamilies() {
 
   const WHO = {
     owner: { label: 'Owner’s time', color: '#64748b' },
-    charterer: { label: 'Charterer’s time — laytime or demurrage', color: '#f59e0b' },
+    charterer: { label: 'Charterer’s time: laytime or demurrage', color: '#f59e0b' },
     depends: { label: 'Depends on the exceptions clause', color: '#a78bfa' },
   }[f.who]
 
@@ -66,7 +66,7 @@ export default function DelayFamilies() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Same storm, different clause, different payer</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Between fixture and NOR there are four classic delay families. What decides who pays is rarely the event itself —
+        Between fixture and NOR there are four classic delay families. What decides who pays is rarely the event itself.
         it is <strong className="text-slate-200">whether the clock had started</strong> when it happened.
       </p>
 
@@ -113,7 +113,7 @@ export default function DelayFamilies() {
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {breaks
-                ? 'Every delay is ultimately priced against the laycan, and this one crosses it. The charterer now holds the cancellation option — and whether they use it depends entirely on where the freight market has gone since the fixture.'
+                ? 'Every delay is ultimately priced against the laycan, and this one crosses it. The charterer now holds the cancellation option, and whether they use it depends entirely on where the freight market has gone since the fixture.'
                 : 'Contractually this costs nothing. A two-day weather delay that still makes the can is an operational annoyance; a six-hour delay that misses it hands over an option worth real money. The threshold matters more than the magnitude.'}
             </p>
           </div>
@@ -131,7 +131,7 @@ export default function DelayFamilies() {
               Five percent is the classic figure, and on a 14-day passage it buys{' '}
               <strong className="text-slate-200">{((margin / 100) * 14).toFixed(1)} days</strong> of cushion on top of the{' '}
               {LAYCAN_SLACK} days of laycan slack. Pad the passage, book canal slots early, and treat every chokepoint on the
-              itinerary as a <strong className="text-slate-200">risk line in the voyage estimate</strong> — not a footnote.
+              itinerary as a <strong className="text-slate-200">risk line in the voyage estimate</strong>, not a footnote.
             </p>
           </div>
         </div>

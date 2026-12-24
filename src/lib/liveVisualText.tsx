@@ -203,7 +203,7 @@ export function LiveVisualTextPanel({ labels, overrides, onChange, onReset }: {
     <div data-live-text-panel="1" className="glass mt-4 p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="eyebrow text-amber-300">Graphic text — every label in this visual</div>
+          <div className="eyebrow text-amber-300">Graphic text: every label in this visual</div>
           <p className="mt-0.5 font-mono text-[10px] text-slate-500">
             {labels.length} label{labels.length === 1 ? '' : 's'} found · edits are saved on this device
           </p>

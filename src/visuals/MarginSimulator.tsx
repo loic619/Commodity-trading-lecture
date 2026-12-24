@@ -109,7 +109,7 @@ export default function MarginSimulator() {
           {!done && !busted ? (
             <div className="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/[0.04] p-3">
               <div className="mb-1 flex items-center justify-between gap-2">
-                <span className="font-mono text-xs text-amber-300">Day {day} settlement — move it, then fix it</span>
+                <span className="font-mono text-xs text-amber-300">Day {day} settlement, move it, then fix it</span>
                 <input
                   type="number" value={draft ?? String(live)} step={5}
                   onChange={e => {
@@ -139,9 +139,9 @@ export default function MarginSimulator() {
           )}
           {busted && (
             <div className="mt-3 rounded-xl border border-rose-500/50 bg-rose-500/[0.12] p-3 font-mono text-xs">
-              <div className="eyebrow mb-1 text-rose-400">FORCED OUT — credit line exhausted</div>
+              <div className="eyebrow mb-1 text-rose-400">FORCED OUT, credit line exhausted</div>
               <p className="leading-relaxed text-slate-300">
-                Today&rsquo;s settlement triggers one more margin call — the account must be topped back up — but cumulative variation margin ({sgn(cumulative)}) has exhausted the {usd(CREDIT)} funding line, so the call goes UNMET. That, and only that, is what forces the close-out: a margin call is never itself a liquidation — failing to FUND it is. Your clearing member (not the exchange) liquidates the 10 lots at {settles[settles.length - 1]?.toLocaleString('en-US')}; the loss is locked, and the physical coffee the hedge covered is still unsold: you are naked long, at the top. This is the Ashanti mechanism: the hedge didn&rsquo;t fail, the funding did.
+                Today&rsquo;s settlement triggers one more margin call, the account must be topped back up, but cumulative variation margin ({sgn(cumulative)}) has exhausted the {usd(CREDIT)} funding line, so the call goes UNMET. That, and only that, is what forces the close-out: a margin call is never itself a liquidation, failing to FUND it is. Your clearing member (not the exchange) liquidates the 10 lots at {settles[settles.length - 1]?.toLocaleString('en-US')}; the loss is locked, and the physical coffee the hedge covered is still unsold: you are naked long, at the top. This is the Ashanti mechanism: the hedge didn&rsquo;t fail, the funding did.
               </p>
             </div>
           )}
@@ -181,19 +181,19 @@ export default function MarginSimulator() {
           </div>
 
           <div className={`rounded-xl border p-4 font-mono text-xs tabular-nums ${cumulative >= 0 ? 'border-emerald-500/30 bg-emerald-500/[0.08]' : 'border-rose-500/40 bg-rose-500/[0.10]'}`}>
-            <div className="eyebrow mb-1">Cumulative cash{busted ? ' — FORCED OUT' : done ? ' — week complete' : ''}</div>
+            <div className="eyebrow mb-1">Cumulative cash{busted ? ', FORCED OUT' : done ? ', week complete' : ''}</div>
             <div className={`text-2xl font-bold ${cumulative >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{sgn(cumulative)}</div>
             <p className="mt-1.5 leading-relaxed text-slate-400">
               {cumulative < 0
-                ? 'Wired OUT while the physical stock gains the same on paper — paper doesn’t wire. This is margin-funding risk: the hedge is perfect and the cash is real.'
+                ? 'Wired OUT while the physical stock gains the same on paper, paper doesn’t wire. This is margin-funding risk: the hedge is perfect and the cash is real.'
                 : cumulative > 0
-                  ? 'Cash IN — the market fell, the short hedge pays you while the physical loses the same on paper. Symmetric, and just as misleading if you spend it.'
+                  ? 'Cash IN. The market fell, the short hedge pays you while the physical loses the same on paper. Symmetric, and just as misleading if you spend it.'
                   : 'Flat so far.'}
             </p>
           </div>
 
           <p className="text-[10px] leading-relaxed text-slate-500">
-            Short position: price up = pay, price down = receive, $100 per $1/t move. Keep funding the calls and nobody ever cuts you — run out of line, miss ONE call, and your clearing member lifts the hedge at the top: how &ldquo;hedged&rdquo; books blow up (Ashanti 1999, Metallgesellschaft 1993).
+            Short position: price up = pay, price down = receive, $100 per $1/t move. Keep funding the calls and nobody ever cuts you, run out of line, miss ONE call, and your clearing member lifts the hedge at the top: how &ldquo;hedged&rdquo; books blow up (Ashanti 1999, Metallgesellschaft 1993).
           </p>
         </div>
       </div>

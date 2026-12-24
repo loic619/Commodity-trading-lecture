@@ -5,7 +5,7 @@ import { useState } from 'react'
 const CASES = [
   {
     id: '1',
-    commodity: 'Arabica Coffee — ICE-US',
+    commodity: 'Arabica Coffee, ICE-US',
     unit: 'cents/lb',
     spot: '130.00 c/lb',
     forward: '135.00 c/lb (2-month forward)',
@@ -45,13 +45,13 @@ const CASES = [
   },
   {
     id: '3',
-    commodity: 'Robusta Coffee — ICE-EU',
+    commodity: 'Robusta Coffee, ICE-EU',
     unit: '$/MT',
     spot: '$2,500/MT',
     forward: '$2,545/MT (3-month forward)',
     financing: '4.0% per annum',
     storage: '$4.00/MT/month',
-    hint: 'All prices already in $/MT — no unit conversion needed.',
+    hint: 'All prices already in $/MT, no unit conversion needed.',
     steps: [
       'Storage: $4.00 × 3 months = $12.00/MT',
       'Financing: $2,500 × 4% × 3/12 = $25.00/MT',
@@ -106,7 +106,7 @@ export default function ArbitrageExercise() {
               <div className={`border-t px-4 py-3.5 ${c.answer ? 'border-emerald-500/30 bg-emerald-500/[0.06]' : 'border-white/10 bg-white/[0.02]'}`}>
                 <div className="flex items-center gap-3 mb-3">
                   <span className={`text-xs font-mono font-bold rounded-full px-3 py-1 border ${c.answer ? 'text-emerald-300 border-emerald-500/40 bg-emerald-500/10' : 'text-rose-300 border-rose-500/40 bg-rose-500/10'}`}>
-                    {c.answer ? '✓ YES — ARBITRAGE EXISTS' : '✗ NO — NO ARBITRAGE'}
+                    {c.answer ? '✓ YES, ARBITRAGE EXISTS' : '✗ NO, NO ARBITRAGE'}
                   </span>
                   {c.profit && <span className="text-emerald-300 font-mono text-xs">{c.profit}</span>}
                 </div>

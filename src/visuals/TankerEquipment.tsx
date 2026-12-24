@@ -10,13 +10,13 @@ type Item = { key: string; name: string; color: string; what: string; check: str
 const ITEMS: Item[] = [
   {
     key: 'mooring', name: 'Mooring winches & ropes', color: '#3b82f6',
-    what: 'Winches, fairleads and the rope/wire outfit at bow and stern. The terminal’s mooring plan (e.g. a 4-2-2 pattern: 4 headlines, 2 breasts, 2 springs each end) must be deliverable with the ship’s own equipment.',
-    check: 'OCIMF MEG4: rope condition, brake holding capacity, winch layout. A ship that cannot deploy the required pattern does not berth — and a parted line in a swell is the classic SSSCL stoppage.',
+    what: 'Winches, fairleads and the rope/wire outfit at bow and stern. The terminal’s mooring plan (e.g. A 4-2-2 pattern: 4 headlines, 2 breasts, 2 springs each end) must be deliverable with the ship’s own equipment.',
+    check: 'OCIMF MEG4: rope condition, brake holding capacity, winch layout. A ship that cannot deploy the required pattern does not berth. And a parted line in a swell is the classic SSSCL stoppage.',
   },
   {
     key: 'crane', name: 'Hose crane / derrick', color: '#f59e0b',
     what: 'The midship crane that lifts cargo hoses (or supports the shore arms) to the manifold. At SBM buoys and every STS operation, the ship’s crane does ALL the lifting.',
-    check: 'Minimum SWL at the manifold (typically 10 t for hose work), test certificates, reach over the manifold. No crane capacity, no buoy loading — a nomination filter, not a detail.',
+    check: 'Minimum SWL at the manifold (typically 10 t for hose work), test certificates, reach over the manifold. No crane capacity, no buoy loading: a nomination filter, not a detail.',
   },
   {
     key: 'manifold', name: 'Manifold & reducers', color: '#f43f5e',
@@ -26,7 +26,7 @@ const ITEMS: Item[] = [
   {
     key: 'gangway', name: 'Gangway & access', color: '#34d399',
     what: 'The accommodation ladder / gangway landing safe access between ship and shore, with net, lighting and watchkeeper.',
-    check: 'ISGOTT safe-access rules: surveyors, agents and the loading master must board safely or operations pause — cheap kit, expensive when it fails an inspection.',
+    check: 'ISGOTT safe-access rules: surveyors, agents and the loading master must board safely or operations pause: cheap kit, expensive when it fails an inspection.',
   },
   {
     key: 'fenders', name: 'Fenders & STS kit', color: '#22d3ee',
@@ -36,7 +36,7 @@ const ITEMS: Item[] = [
   {
     key: 'towing', name: 'Emergency towing & escort', color: '#8b5cf6',
     what: 'Emergency towing arrangements fore and aft (mandatory on tankers ≥ 20,000 dwt), plus the escort-tug fittings some terminals require.',
-    check: 'The vetting inspector sights them; ports like Rotterdam mandate escort readiness in the channel — one more line where hardware and clearance meet.',
+    check: 'The vetting inspector sights them; ports like Rotterdam mandate escort readiness in the channel: one more line where hardware and clearance meet.',
   },
 ]
 
@@ -47,7 +47,7 @@ export default function TankerEquipment() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">The deck from above — the hardware the terminal checks</div>
+      <div className="eyebrow mb-3 text-brand-cyan">The deck from above: the hardware the terminal checks</div>
 
       <svg viewBox="0 0 560 190" className="w-full" style={{ maxHeight: '210px' }}>
         {/* deck plan outline */}

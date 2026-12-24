@@ -76,8 +76,8 @@ export function parseNumber(raw: string): number | null {
       : s.replace(/,/g, '')                       // 1,234.56
   } else if (hasComma) {
     cleaned = /^-?\d{1,3}(,\d{3})+$/.test(s)
-      ? s.replace(/,/g, '')                       // 1,710 — grouping
-      : s.replace(',', '.')                       // 6,84 — decimal comma
+      ? s.replace(/,/g, '')                       // 1,710, grouping
+      : s.replace(',', '.')                       // 6,84, decimal comma
   }
   const n = Number(cleaned)
   return Number.isFinite(n) ? n : null
@@ -155,7 +155,7 @@ export default function Exercise({ spec }: { spec: ExerciseSpec }) {
                   {i + 1}
                 </span>
                 {/* A later step's wording quotes the figure the step before it
-                    asks for — "those 74 lots …". Printing a locked prompt
+                    asks for: "those 74 lots …". Printing a locked prompt
                     hands the student every answer in advance, so a step keeps
                     its wording until its turn. */}
                 {open ? (
@@ -216,7 +216,7 @@ export default function Exercise({ spec }: { spec: ExerciseSpec }) {
                   <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px]">
                     {s.wrong > 0 && (
                       <span className="text-rose-300">
-                        Not that — {s.wrong === 1 ? 'look at the hint and try once more.' : 'the working is one click away.'}
+                        Not that, {s.wrong === 1 ? 'look at the hint and try once more.' : 'the working is one click away.'}
                       </span>
                     )}
                     <button type="button" onClick={() => set(step.id, { wrong: Math.max(s.wrong, 1) })}

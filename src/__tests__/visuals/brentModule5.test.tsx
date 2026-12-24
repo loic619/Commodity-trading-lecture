@@ -45,14 +45,14 @@ describe('FixedVsFloating', () => {
     const { container } = render(<FixedVsFloating />)
     fireEvent.click(screen.getByLabelText('You buy the cargo: floating'))
     const text = container.textContent ?? ''
-    expect(text).toContain('No price risk — both legs float')
+    expect(text).toContain('No price risk, both legs float')
     expect(text).toContain('Do NOT hedge this')
   })
 
   test('fixed against fixed also carries none', () => {
     const { container } = render(<FixedVsFloating />)
     fireEvent.click(screen.getByLabelText('You sell it on: fixed'))
-    expect(container.textContent).toContain('No price risk — both legs are fixed')
+    expect(container.textContent).toContain('No price risk, both legs are fixed')
   })
 
   test('floating buy against fixed sell flips the direction', () => {
@@ -184,7 +184,7 @@ describe('PraIndex', () => {
   test('only in-window trades feed the assessment', () => {
     const { container } = render(<PraIndex />)
     fireEvent.click(screen.getByRole('button', { name: /14:48/ }))
-    expect(container.textContent).toContain('before the window — not assessable')
+    expect(container.textContent).toContain('before the window, not assessable')
   })
 
   test('excluding small clips moves the published number', () => {
@@ -245,7 +245,7 @@ describe('PriceToRefiner', () => {
     const { container } = render(<PriceToRefiner />)
     fireEvent.click(screen.getByRole('button', { name: /Grade differential/ }))
     const text = container.textContent ?? ''
-    expect(text).toContain('Unhedged — your margin')
+    expect(text).toContain('Unhedged, your margin')
     expect(text).toContain('the risk the desk is paid to carry')
   })
 

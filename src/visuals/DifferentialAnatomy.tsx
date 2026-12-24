@@ -26,20 +26,20 @@ type Opt = { label: string; usdPerT: number; note?: string }
 const PACKAGING: Opt[] = [
   { label: 'Bulk in container liner', usdPerT: 0, note: 'the cheapest way to move coffee, and the base every quote starts from' },
   { label: 'Big bags (1 t)', usdPerT: 15, note: 'easier to handle at the warehouse, and the bag costs money' },
-  { label: 'Jute bags (60 kg)', usdPerT: 25, note: 'what specialty and many roasters still demand — bags, labour, stuffing' },
+  { label: 'Jute bags (60 kg)', usdPerT: 25, note: 'what specialty and many roasters still demand, bags, labour, stuffing' },
 ]
 
 const FINANCING: Opt[] = [
   { label: 'CAD at sight', usdPerT: 0, note: 'cash against documents: paid on presentation, no credit given' },
   { label: 'CAD 30 days', usdPerT: 30, note: 'a month of the seller’s working capital' },
-  { label: 'CAD 60 days', usdPerT: 60, note: 'two months — and at 6% on $4,500/t that is about what it costs' },
+  { label: 'CAD 60 days', usdPerT: 60, note: 'two months, and at 6% on $4,500/t that is about what it costs' },
 ]
 
 const INCOTERM: Opt[] = [
-  { label: 'FOB Ho Chi Minh', usdPerT: 0, note: 'risk and cost stop on board — the base' },
+  { label: 'FOB Ho Chi Minh', usdPerT: 0, note: 'risk and cost stop on board, the base' },
   { label: 'CIF Antwerp', usdPerT: 150, note: 'ocean freight and insurance to the North European range' },
   { label: 'CIF Mediterranean', usdPerT: 250, note: 'the longer leg, and a thinner trade lane' },
-  { label: 'In-store Trieste', usdPerT: 350, note: 'landed, cleared and in the warehouse — the buyer collects' },
+  { label: 'In-store Trieste', usdPerT: 350, note: 'landed, cleared and in the warehouse, the buyer collects' },
   { label: 'DDP Vienna', usdPerT: 600, note: 'duty paid, trucked inland: the seller does everything' },
 ]
 
@@ -72,28 +72,28 @@ const COFFEES: Coffee[] = [
     // ran out, Europe could not source, and the differential did the work the
     // futures would not. Then the new crop landed.
     diffPath: [-150, -230, -300, -210, -120, -20, 140, 320, 500, 360, 180, 30],
-    qualityNote: 'Gd2, 5% defects — below the exchange’s Class 1 par, and that is what makes this the Gd2 base rather than another',
+    qualityNote: 'Gd2, 5% defects, below the exchange’s Class 1 par, and that is what makes this the Gd2 base rather than another',
   },
   {
     key: 'co', name: 'Colombia Supremo', origin: 'FOB Buenaventura, screen 17+',
     contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
     futuresPath: [268, 280, 296, 312, 330, 352, 368, 356, 340, 332, 326, 320],
     diffPath: [8, 14, 22, 30, 38, 44, 40, 34, 30, 26, 24, 27],
-    qualityNote: 'washed arabica, screen 17+ — a premium growth, and the premium is the base',
+    qualityNote: 'washed arabica, screen 17+. A premium growth, and the premium is the base',
   },
   {
     key: 'br', name: 'Brazil Santos 17/18', origin: 'FOB Santos, natural, strictly soft',
     contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
     futuresPath: [268, 280, 296, 312, 330, 352, 368, 356, 340, 332, 326, 320],
     diffPath: [14, 10, 4, -5, -14, -21, -18, -14, -11, -9, -10, -8],
-    qualityNote: 'a NATURAL — not tenderable against the C at all, which sets the base below par',
+    qualityNote: 'a NATURAL: not tenderable against the C at all, which sets the base below par',
   },
   {
     key: 'hn', name: 'Honduras SHG EP', origin: 'FOB Puerto Cortés, strictly high grown',
     contract: 'ICE US (New York) Mar', unit: '¢/lb', futures: 320,
     futuresPath: [268, 280, 296, 312, 330, 352, 368, 356, 340, 332, 326, 320],
     diffPath: [-6, -2, 4, 11, 18, 24, 26, 22, 18, 15, 13, 12],
-    qualityNote: 'high grown, European preparation, certified lots — the base carries all three',
+    qualityNote: 'high grown, European preparation, certified lots: the base carries all three',
   },
 ]
 
@@ -207,7 +207,7 @@ export default function DifferentialAnatomy() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Physical price = futures ± differential</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        Start with the picture. Two lines — what the exchange prints, and what this coffee actually sells for — and the gap between
+        Start with the picture. Two lines (what the exchange prints, and what this coffee actually sells for) and the gap between
         them. <strong className="text-slate-200">That gap is the differential.</strong> Watch it change sign.
       </p>
 
@@ -260,18 +260,18 @@ export default function DifferentialAnatomy() {
 
         <p className="mt-1 border-t border-white/[0.06] pt-2 text-xs leading-relaxed text-slate-400">
           Over the year the flat price moved <strong className="text-slate-200">{money(Math.max(...futures) - Math.min(...futures))}</strong>
-          {' '}— and the differential moved <strong className="text-amber-300">{money(dMax - dMin)}</strong>, from{' '}
+          {' '}, and the differential moved <strong className="text-amber-300">{money(dMax - dMin)}</strong>, from{' '}
           {crossed ? <>a discount of <strong className="text-rose-300">{signed(dMin)}</strong> in {troughMonth} to a premium of{' '}
             <strong className="text-emerald-300">{signed(dMax)}</strong> in {peakMonth}, straight through zero. That sign flip is a{' '}
             <strong className="text-slate-200">regime change</strong>, not noise: a discount while the new crop floods out, a premium
             once the old crop is gone and Europe cannot source.</>
             : <>a high of <strong className="text-emerald-300">{signed(dMax)}</strong> in {peakMonth} to a low of{' '}
-              <strong className="text-slate-200">{signed(dMin)}</strong> in {troughMonth} — a premium throughout, but never the same
+              <strong className="text-slate-200">{signed(dMin)}</strong> in {troughMonth}: a premium throughout, but never the same
               premium twice.</>}
           {' '}Hedge the futures leg and the grey line leaves your book. What stays is the amber one.
         </p>
         <p className="mt-1.5 font-mono text-[10px] leading-relaxed text-slate-500">
-          Illustrative paths, shaped on a real year — not a quote series: FOB differentials are assessed privately and no published
+          Illustrative paths, shaped on a real year, not a quote series: FOB differentials are assessed privately and no published
           tape exists.
         </p>
       </div>
@@ -279,13 +279,13 @@ export default function DifferentialAnatomy() {
       {/* the equation, now fed by the builder below */}
       <div className="mt-3 flex flex-wrap items-stretch gap-2">
         <div className="min-w-[150px] flex-1 rounded-lg border border-white/10 bg-white/[0.02] px-3 py-2.5">
-          <div className="font-mono text-[11px] uppercase tracking-wide text-slate-400">Futures — the reference</div>
+          <div className="font-mono text-[11px] uppercase tracking-wide text-slate-400">Futures, the reference</div>
           <div className="font-mono text-xl font-bold tabular-nums text-white">{money(c.futures)}</div>
           <div className="font-mono text-[10px] text-slate-500">{c.contract} · {c.unit}</div>
         </div>
         <div className="flex items-center font-mono text-xl text-slate-500">+</div>
         <div className="min-w-[150px] flex-1 rounded-lg border border-cyan-400/40 bg-cyan-400/[0.08] px-3 py-2.5">
-          <div className="font-mono text-[11px] uppercase tracking-wide text-cyan-300">Differential — as you built it</div>
+          <div className="font-mono text-[11px] uppercase tracking-wide text-cyan-300">Differential, as you built it</div>
           <div className="font-mono text-xl font-bold tabular-nums text-cyan-300">{eqDiff}</div>
           <div className="font-mono text-[10px] text-slate-500">{INCOTERM[inco].label} · {PACKAGING[pack].label.split(' ')[0]} · {FINANCING[fin].label}</div>
         </div>
@@ -302,12 +302,12 @@ export default function DifferentialAnatomy() {
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">Build the quote</div>
           <p className="mb-2.5 text-[11px] leading-relaxed text-slate-500">
-            The five axes are not a fixed decomposition — four of them are choices, and each has a price the desk knows by heart.
+            The five axes are not a fixed decomposition, four of them are choices, and each has a price the desk knows by heart.
           </p>
 
           <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-xs font-medium text-slate-200">Quality — the base for this grade</span>
+              <span className="text-xs font-medium text-slate-200">Quality: the base for this grade</span>
               <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-cyan-300">{signed(base)}</span>
             </div>
             <p className="mt-1 font-mono text-[10px] leading-relaxed text-slate-500">{c.qualityNote}. Today’s market, {MONTHS[N - 1]}.</p>
@@ -315,12 +315,12 @@ export default function DifferentialAnatomy() {
 
           <div className="mt-2.5 space-y-2.5">
             <Row title="Packaging" opts={PACKAGING} value={pack} onPick={setPack} axis="Packaging" />
-            <Row title="Financing — payment terms" opts={FINANCING} value={fin} onPick={setFin} axis="Financing" />
+            <Row title="Financing: payment terms" opts={FINANCING} value={fin} onPick={setFin} axis="Financing" />
             <Row title="Incoterm & logistics" opts={INCOTERM} value={inco} onPick={setInco} axis="Incoterm" />
 
             <div className="border-t border-white/[0.06] pt-2.5">
               <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                <span className="text-xs font-medium text-slate-200">Shipment date — which month you price against</span>
+                <span className="text-xs font-medium text-slate-200">Shipment date: which month you price against</span>
                 <span className={`shrink-0 font-mono text-xs font-bold tabular-nums ${spreadAdj > 0 ? 'text-emerald-300' : 'text-slate-500'}`}>
                   {spreadAdj === 0 ? 'base' : signed(spreadAdj)}
                 </span>
@@ -359,7 +359,7 @@ export default function DifferentialAnatomy() {
             <div className="font-mono text-xs font-bold uppercase tracking-wide text-violet-300">Why the buttons are the lesson</div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               Two quotes on the same coffee, the same day, can differ by{' '}
-              <strong className="text-white">{money(inUnit(600 + 25 + 60 + 200))}</strong> without either being wrong — DDP Vienna in
+              <strong className="text-white">{money(inUnit(600 + 25 + 60 + 200))}</strong> without either being wrong, DDP Vienna in
               jute at 60 days against Nov, versus FOB bulk at sight against Jan. A differential is only comparable against the
               <strong className="text-white"> full spec</strong>, and “the market is +30” is a sentence with four missing words.
             </p>
@@ -385,12 +385,12 @@ export default function DifferentialAnatomy() {
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
             <div className="mb-1.5 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">Why this is the whole job</div>
             <p className="text-xs leading-relaxed text-slate-300">
-              Hedge the futures leg and the first box cancels out of your book. What is left — what you bought, sold and
-              actually trade for a living — is the <strong className="text-cyan-300">second box</strong>. Every line inside it is a
+              Hedge the futures leg and the first box cancels out of your book. What is left: what you bought, sold and
+              actually trade for a living, is the <strong className="text-cyan-300">second box</strong>. Every line inside it is a
               commercial judgement someone at the desk made, and none of them appear on the screen.
             </p>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              You will still hear old-timers say <em>“LIFFE”</em> for the London contract — it has been ICE Futures Europe since 2013.
+              You will still hear old-timers say <em>“LIFFE”</em> for the London contract. It has been ICE Futures Europe since 2013.
             </p>
           </div>
         </div>

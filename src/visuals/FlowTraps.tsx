@@ -1,13 +1,13 @@
 export default function FlowTraps() {
   const traps = [
     {
-      label: 'PURE FX — CURRENCY ARBITRAGE',
+      label: 'PURE FX: CURRENCY ARBITRAGE',
       verdict: 'AUDIT FAILURE',
-      body: 'Arbitraging currencies? For 1,000 years, the Church condemned money making money without real physical risk. That is usury — grounds for excommunication and seizure of assets.',
+      body: 'Arbitraging currencies? For 1,000 years, the Church condemned money making money without real physical risk. That is usury: grounds for excommunication and seizure of assets.',
     },
     {
-      label: 'PURE LOGISTICS — OWNING SHIPS',
-      verdict: 'RISK FAILURE — RULE 3',
+      label: 'PURE LOGISTICS: OWNING SHIPS',
+      verdict: 'RISK FAILURE, RULE 3',
       body: 'Owning the ships? Heavy fixed assets (ship, cart) are systematically requisitioned by the State in times of war. The shipowner loses everything. The trader simply changes ships.',
     },
   ]

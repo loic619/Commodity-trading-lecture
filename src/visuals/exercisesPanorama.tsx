@@ -34,30 +34,30 @@ const SIZING: ExerciseSpec = {
       id: 'gap', kind: 'number', unit: 'tonnes', answer: 3, tol: 0,
       prompt: 'Those 74 lots cover how many tonnes more than you actually own?',
       hint: 'Convert the lots back into tonnes and compare with the physical.',
-      working: '74 lots × 10 t = 740 t of futures against 737 t of coffee. You are short 3 tonnes more than you are long — a small OVER-hedge.',
+      working: '74 lots × 10 t = 740 t of futures against 737 t of coffee. You are short 3 tonnes more than you are long, a small OVER-hedge.',
     },
     {
       id: 'pnl', kind: 'number', unit: '$', answer: 360, tol: 0,
-      prompt: 'London rallies $120/t — from $4,280 to $4,400 — before you price the physical. What does that 3-tonne overshoot cost you?',
-      hint: 'The 737 t nets out — physical gain against futures loss. Only the extra 3 t has nothing on the other side.',
+      prompt: 'London rallies $120/t (from $4,280 to $4,400) before you price the physical. What does that 3-tonne overshoot cost you?',
+      hint: 'The 737 t nets out: physical gain against futures loss. Only the extra 3 t has nothing on the other side.',
       working: '3 t × $120/t = $360, a loss. The hedged 737 t nets to nothing by construction: the coffee gains exactly what the futures lose. The overshoot is naked, and in a rally a naked short loses.',
     },
     {
       id: 'name', kind: 'choice',
       prompt: 'What is that 3-tonne overshoot, properly named?',
       options: [
-        'Basis risk — the physical and the futures did not move together',
+        'Basis risk. The physical and the futures did not move together',
         'An outright short position, taken by accident',
         'Rounding error, immaterial by definition',
         'A margin requirement',
       ],
       correctIndex: 1,
       hint: 'Ask what you would have to do to get rid of it, and what it is exposed to.',
-      working: 'It is a speculative short of 3 tonnes. Tiny here — but the same arithmetic on 73,700 t leaves 300 t naked, and nobody decided to take it. Basis risk is a different animal: that is the physical and the futures failing to move together, which happens on the hedged tonnage too.',
+      working: 'It is a speculative short of 3 tonnes. Tiny here. But the same arithmetic on 73,700 t leaves 300 t naked, and nobody decided to take it. Basis risk is a different animal: that is the physical and the futures failing to move together, which happens on the hedged tonnage too.',
     },
   ],
   takeaway:
-    'A hedge ratio is not a hedge until it is rounded to whole lots, and the rounding is a position someone owns. Decide deliberately whether to round up (slightly short) or down (slightly long) — do not let the calculator decide for you.',
+    'A hedge ratio is not a hedge until it is rounded to whole lots, and the rounding is a position someone owns. Decide deliberately whether to round up (slightly short) or down (slightly long), do not let the calculator decide for you.',
 }
 
 // ── 2. The hedge is right and the cash still leaves ───────────────────────
@@ -66,7 +66,7 @@ const MARGIN: ExerciseSpec = {
   eyebrow: 'Exercise · Walk the margin',
   minutes: 5,
   scenario:
-    'You are short 10 lots of London Robusta — 100 tonnes — sold at $4,500/t against coffee you own. The hedge is correct and you intend to keep it. The market then does this over three days.',
+    'You are short 10 lots of London Robusta, 100 tonnes, sold at $4,500/t against coffee you own. The hedge is correct and you intend to keep it. The market then does this over three days.',
   given: [
     { k: 'Position', v: 'short 10 lots = 100 t at $4,500/t' },
     { k: 'Settlement, day 1', v: '$4,590/t' },
@@ -78,7 +78,7 @@ const MARGIN: ExerciseSpec = {
       id: 'd1', kind: 'number', unit: '$', answer: 9000, tol: 0,
       prompt: 'How much cash leaves your account at the day-1 settlement?',
       hint: 'Variation margin settles the day’s move in cash. You are SHORT, and the price went up.',
-      working: '$4,590 − $4,500 = $90/t against you, × 100 t = $9,000, debited that evening. Not a paper loss — money wired out.',
+      working: '$4,590 − $4,500 = $90/t against you, × 100 t = $9,000, debited that evening. Not a paper loss, money wired out.',
     },
     {
       id: 'd2', kind: 'number', unit: '$', answer: 7000, tol: 0,
@@ -89,7 +89,7 @@ const MARGIN: ExerciseSpec = {
     {
       id: 'cum', kind: 'number', unit: '$', answer: 11000, tol: 0,
       prompt: 'After the day-3 settlement, how much are you down in cash in total?',
-      hint: 'Add the three days — or just compare the last settlement with your entry. They must agree.',
+      hint: 'Add the three days, or just compare the last settlement with your entry. They must agree.',
       working: '−9,000 + 7,000 − 9,000 = −$11,000. The shortcut: ($4,610 − $4,500) × 100 t = $11,000. Daily settlement is just that total, paid in instalments.',
     },
     {
@@ -97,13 +97,13 @@ const MARGIN: ExerciseSpec = {
       prompt: 'Your physical coffee is now worth about $11,000 more. When does that money reach you?',
       options: [
         'Daily, as the physical is marked to market alongside the futures',
-        'When the cargo is priced and invoiced — weeks or months later',
+        'When the cargo is priced and invoiced, weeks or months later',
         'Immediately, because the hedge nets the two legs for you',
         'Never: a hedge means neither leg pays out',
       ],
       correctIndex: 1,
       hint: 'Which of your two legs settles every evening, and which one settles once?',
-      working: 'The futures leg settles in cash every evening; the physical settles once, on invoice. The hedge protects the VALUE and does nothing for the TIMING — so a correct hedge in a rising market is a guaranteed cash drain until the coffee is sold.',
+      working: 'The futures leg settles in cash every evening; the physical settles once, on invoice. The hedge protects the VALUE and does nothing for the TIMING, so a correct hedge in a rising market is a guaranteed cash drain until the coffee is sold.',
     },
   ],
   takeaway:
@@ -128,7 +128,7 @@ const CARRY: ExerciseSpec = {
       id: 'fair', kind: 'number', unit: '$/t', answer: 4532, tol: 0.5,
       prompt: 'What SHOULD the 6-month future be worth, given the spot and the cost of carry?',
       hint: 'Fair forward = spot + everything it costs to hold the tonne until delivery.',
-      working: '$4,400 + (6 × $22) = $4,400 + $132 = $4,532/t. That is not a forecast of the price in six months — it is today’s price plus the bill for waiting.',
+      working: '$4,400 + (6 × $22) = $4,400 + $132 = $4,532/t. That is not a forecast of the price in six months. It is today’s price plus the bill for waiting.',
     },
     {
       id: 'edge', kind: 'number', unit: '$/t', answer: 68, tol: 0.5,
@@ -142,22 +142,22 @@ const CARRY: ExerciseSpec = {
       options: [
         'Buy the future and wait for it to converge down',
         'Buy spot, store it, and sell the future against it',
-        'Sell spot and buy the future — the cheap leg is the forward',
+        'Sell spot and buy the future. The cheap leg is the forward',
         'Nothing is available: $68 is inside normal bid/offer',
       ],
       correctIndex: 1,
       hint: 'You want to own the cheap thing and sell the dear thing. Which is which here?',
-      working: 'Cash-and-carry: buy the cheap spot at $4,400, pay the $132 of carry you have already costed, and deliver into the future at $4,600. The $68 is locked the moment both legs are on — it does not matter where the price goes afterwards.',
+      working: 'Cash-and-carry: buy the cheap spot at $4,400, pay the $132 of carry you have already costed, and deliver into the future at $4,600. The $68 is locked the moment both legs are on. It does not matter where the price goes afterwards.',
     },
     {
       id: 'rates', kind: 'number', unit: '$/t', answer: 2, tol: 0.5,
       prompt: 'Financing costs jump and your treasurer re-quotes the carry at $33/t per month. What is the edge now?',
       hint: 'Recompute the fair forward with the new carry and compare again with $4,600.',
-      working: '$4,400 + (6 × $33) = $4,598. Against $4,600 the edge is $2/t — gone, inside the costs of doing it. The arbitrage never lived in the price; it lived in your carry number.',
+      working: '$4,400 + (6 × $33) = $4,598. Against $4,600 the edge is $2/t, gone, inside the costs of doing it. The arbitrage never lived in the price; it lived in your carry number.',
     },
   ],
   takeaway:
-    'Contango is not a bullish forecast, it is the cost of waiting — and whether a contango is an opportunity depends entirely on whose financing you are using. The same screen is an arbitrage for a trader with a cheap line and a trap for one without.',
+    'Contango is not a bullish forecast, it is the cost of waiting, and whether a contango is an opportunity depends entirely on whose financing you are using. The same screen is an arbitrage for a trader with a cheap line and a trap for one without.',
 }
 
 // ── 4. The residual line ──────────────────────────────────────────────────
@@ -177,11 +177,11 @@ const BALANCE: ExerciseSpec = {
       id: 'ending', kind: 'number', unit: 'm bags', answer: 11.6, tol: 0.05,
       prompt: 'Close the sheet: what are the ending stocks?',
       hint: 'Beginning stocks + production = consumption + ending stocks. Rearrange for the only unknown.',
-      working: '14.1 + 174.9 − 177.4 = 11.6 m bags. The identity always balances; the only question is which line absorbed the difference — and here it is the one you just solved for.',
+      working: '14.1 + 174.9 − 177.4 = 11.6 m bags. The identity always balances; the only question is which line absorbed the difference, and here it is the one you just solved for.',
     },
     {
       id: 'stu', kind: 'number', unit: '%', answer: 6.5, tol: 0.1,
-      prompt: 'Express that carry-out as stocks-to-use — ending stocks as a percentage of consumption.',
+      prompt: 'Express that carry-out as stocks-to-use: ending stocks as a percentage of consumption.',
       hint: 'Ending stocks ÷ consumption × 100.',
       working: '11.6 ÷ 177.4 = 6.5%. Roughly 24 days of world consumption in store. Stocks-to-use is how the market compares a carry-out across seasons of different size.',
     },
@@ -195,11 +195,11 @@ const BALANCE: ExerciseSpec = {
       id: 'stu2', kind: 'number', unit: '%', answer: 2.0, tol: 0.1,
       prompt: 'And the new stocks-to-use?',
       hint: 'Same division, new numerator.',
-      working: '3.6 ÷ 177.4 = 2.0% — about a week of world consumption. At that level there is no cushion left to absorb anything else.',
+      working: '3.6 ÷ 177.4 = 2.0%: about a week of world consumption. At that level there is no cushion left to absorb anything else.',
     },
     {
       id: 'size', kind: 'choice',
-      prompt: 'Production fell 4.6%. By how much did the carry-out fall — and why does that matter for price?',
+      prompt: 'Production fell 4.6%. By how much did the carry-out fall, and why does that matter for price?',
       options: [
         'Also about 5%: the sheet moves proportionally',
         'About 69%: the residual line takes the whole shock, which is why a small crop loss is a large price move',
@@ -212,7 +212,7 @@ const BALANCE: ExerciseSpec = {
     },
   ],
   takeaway:
-    'The balance sheet always balances — the analysis is in knowing which line does the adjusting. Consumption is slow and production is the weather, so the carry-out absorbs everything, and a thin carry-out is what turns the next headline into a spike.',
+    'The balance sheet always balances. The analysis is in knowing which line does the adjusting. Consumption is slow and production is the weather, so the carry-out absorbs everything, and a thin carry-out is what turns the next headline into a spike.',
 }
 
 // ── 5. The screen price is the price of the first lot ─────────────────────
@@ -221,7 +221,7 @@ const BOOK: ExerciseSpec = {
   eyebrow: 'Exercise · Walk the order book',
   minutes: 4,
   scenario:
-    'You need to be short 25 lots of London Robusta before the close — the hedge against a cargo you have just bought. The screen shows $4,500 bid, and this is the depth behind it.',
+    'You need to be short 25 lots of London Robusta before the close. The hedge against a cargo you have just bought. The screen shows $4,500 bid, and this is the depth behind it.',
   given: [
     { k: 'To sell', v: '25 lots (250 t)' },
     { k: 'Best bid', v: '8 lots at $4,500' },
@@ -245,7 +245,7 @@ const BOOK: ExerciseSpec = {
       id: 'cost', kind: 'number', unit: '$', answer: 1710, tol: 5,
       prompt: 'On the full 250 tonnes, what did the walk down the book cost you?',
       hint: '25 lots is 250 tonnes.',
-      working: '$6.84/t × 250 t = $1,710 — paid instantly, invisibly, and not on any commission statement.',
+      working: '$6.84/t × 250 t = $1,710: paid instantly, invisibly, and not on any commission statement.',
     },
     {
       id: 'fix', kind: 'choice',
@@ -254,7 +254,7 @@ const BOOK: ExerciseSpec = {
         'Sending the order faster, before the bids disappear',
         'Working the order in clips, and accepting that the hedge goes on over minutes rather than instantly',
         'Using a larger lot size so fewer levels are consumed',
-        'Nothing — slippage is a fixed exchange fee',
+        'Nothing, slippage is a fixed exchange fee',
       ],
       correctIndex: 1,
       hint: 'The problem is the size of your order against the size of the book. Which option changes that relationship?',
@@ -262,7 +262,7 @@ const BOOK: ExerciseSpec = {
     },
   ],
   takeaway:
-    'The quoted price is the price of the first lot, not of your order. Any hedge large enough to matter moves the market it is hedging against — which is why liquidity is part of choosing a hedging instrument, not a detail of executing it.',
+    'The quoted price is the price of the first lot, not of your order. Any hedge large enough to matter moves the market it is hedging against, which is why liquidity is part of choosing a hedging instrument, not a detail of executing it.',
 }
 
 export function ExSizingHedge() { return <Exercise spec={SIZING} /> }

@@ -25,7 +25,7 @@ test('renders question and all 4 options', () => {
   expect(buttons[3]).toHaveTextContent('6')
 })
 
-test('answering does NOT auto-advance — the Next button carries the result', () => {
+test('answering does NOT auto-advance: the Next button carries the result', () => {
   render(<QuizQuestion question={question} questionNumber={1} total={5} onAnswer={onAnswer} />)
   fireEvent.click(screen.getAllByRole('button')[1]) // "4" = correct
   // No auto-advance: onAnswer only fires on the explicit Next click

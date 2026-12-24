@@ -14,7 +14,7 @@ type Mode = 'contango' | 'backwardation' | 'flat'
 const MODES: Record<Mode, { label: string; color: string; slope: number; note: string }> = {
   contango: {
     label: 'Contango', color: '#34d399', slope: 0.09,
-    note: 'Later is dearer. The August cargo prices into a higher part of the curve, so the LATE cargo is worth more — and a seller quoting both at the same differential is giving the early one away.',
+    note: 'Later is dearer. The August cargo prices into a higher part of the curve, so the LATE cargo is worth more, and a seller quoting both at the same differential is giving the early one away.',
   },
   backwardation: {
     label: 'Backwardation', color: '#f43f5e', slope: -0.09,
@@ -22,7 +22,7 @@ const MODES: Record<Mode, { label: string; color: string; slope: number; note: s
   },
   flat: {
     label: 'Flat curve', color: '#94a3b8', slope: 0,
-    note: 'The only case where two cargoes with the same formula really are worth the same — and it is the case that almost never holds.',
+    note: 'The only case where two cargoes with the same formula really are worth the same. And it is the case that almost never holds.',
   },
 }
 
@@ -56,7 +56,7 @@ export default function TimeValueCargo() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Same formula, different dates, different value</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        Two cargoes priced on <strong className="text-slate-200">identical terms</strong> — Dated Brent, five days after the B/L.
+        Two cargoes priced on <strong className="text-slate-200">identical terms</strong>: Dated Brent, five days after the B/L.
         One offered 2–4 August, one 21–25 August. They are not worth the same amount, and the difference is{' '}
         <strong className="text-slate-200">time value</strong>: in crude, that is traded as a CFD.
       </p>
@@ -133,7 +133,7 @@ export default function TimeValueCargo() {
           <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{m.note}</p>
           <p className="mt-2 border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-400">
             Backwardation and contango are only adjectives for the price of oil in the future relative to oil today. In crude that
-            structure is not an observation — it is a <strong className="text-slate-200">traded instrument</strong>, and the
+            structure is not an observation. It is a <strong className="text-slate-200">traded instrument</strong>, and the
             instrument is the CFD.
           </p>
         </div>

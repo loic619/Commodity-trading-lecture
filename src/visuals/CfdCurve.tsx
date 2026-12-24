@@ -7,7 +7,7 @@ export const textDef = defineVisualText({
   caption: {
     label: 'Caption',
     multiline: true,
-    value: 'Dated Brent trades below the forward, and the discount narrows over time — a contango-shaped CFD curve.',
+    value: 'Dated Brent trades below the forward, and the discount narrows over time, a contango-shaped CFD curve.',
   },
 })
 

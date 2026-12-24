@@ -3,7 +3,7 @@
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'From harvest chaos to the futures exchange — the chronology' },
+  heading: { label: 'Heading', value: 'From harvest chaos to the futures exchange, the chronology' },
   t1840s: {
     label: '1840s one-liner',
     multiline: true,
@@ -17,22 +17,22 @@ export const textDef = defineVisualText({
   t1850s: {
     label: '1850s one-liner',
     multiline: true,
-    value: 'The telegraph carries the Chicago quote across the country: one price, known by everyone, everywhere — the reference price scales.',
+    value: 'The telegraph carries the Chicago quote across the country: one price, known by everyone, everywhere, the reference price scales.',
   },
   t1865: {
     label: '1865 one-liner',
     multiline: true,
-    value: 'The CBOT standardises the "to-arrive" promises — fixed grades, lot sizes, delivery months — and requires MARGIN from both sides. The forward becomes a futures contract: tradeable and transferable.',
+    value: 'The CBOT standardises the "to-arrive" promises (fixed grades, lot sizes, delivery months) and requires MARGIN from both sides. The forward becomes a futures contract: tradeable and transferable.',
   },
   t1925: {
     label: '1925 one-liner',
     multiline: true,
-    value: 'A full clearing house guarantees every CBOT trade: the exchange steps between buyer and seller. The olive-oil failure — your counterparty walks away exactly when the contract is worth most — becomes structurally impossible.',
+    value: 'A full clearing house guarantees every CBOT trade: the exchange steps between buyer and seller. The olive-oil failure, your counterparty walks away exactly when the contract is worth most, becomes structurally impossible.',
   },
   today: {
     label: 'Today one-liner',
     multiline: true,
-    value: 'Every modern exchange — CME, ICE, LME — is the same three-part invention: a public price, a way to fix it in advance, and a guarantee that the promise holds.',
+    value: 'Every modern exchange (CME, ICE, LME) is the same three-part invention: a public price, a way to fix it in advance, and a guarantee that the promise holds.',
   },
 })
 

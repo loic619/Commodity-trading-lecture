@@ -121,7 +121,7 @@ export default function CfdSettlement() {
             <p className="text-xs leading-relaxed text-slate-300">
               Notice what is <strong className="text-white">absent</strong> from the settlement: the oil price. Drag every day up
               or down together and nothing changes, because both legs of the comparison move with the market. A CFD is a position
-              in the <strong className="text-cyan-300">relationship</strong> between Dated and the forward — which is to say, a
+              in the <strong className="text-cyan-300">relationship</strong> between Dated and the forward, which is to say, a
               position in market structure.
             </p>
           </div>

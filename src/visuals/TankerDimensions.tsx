@@ -7,8 +7,8 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 // charterer checks before fixing — click a dimension to see what it is and
 // which restriction it runs into. All labels editable via Graphic text.
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'The tanker, measured — every dimension is a restriction somewhere' },
-  caption: { label: 'Closing caption', multiline: true, value: 'Read the ship the way a terminal does: LOA against the berth length, beam against the canal lock, draft against the channel, air draft against the bridge, WLTHC against the shore arms. A vessel is never “too big” in the abstract — it is too big for a specific berth, on a specific tide, at a specific draft.' },
+  heading: { label: 'Heading', value: 'The tanker, measured. Every dimension is a restriction somewhere' },
+  caption: { label: 'Closing caption', multiline: true, value: 'Read the ship the way a terminal does: LOA against the berth length, beam against the canal lock, draft against the channel, air draft against the bridge, WLTHC against the shore arms. A vessel is never “too big” in the abstract. It is too big for a specific berth, on a specific tide, at a specific draft.' },
 })
 
 type Dim = {
@@ -21,13 +21,13 @@ type Dim = {
 
 const DIMS: Dim[] = [
   {
-    key: 'loa', name: 'LOA — Length Over All',
+    key: 'loa', name: 'LOA, Length Over All',
     what: 'The extreme length of the ship, bow tip to stern tip. The first number a berth asks for.',
     bites: 'Berth and lock length limits; some terminals cap LOA outright (e.g. “max LOA 250 m”). Panama locks historically capped LOA at 289.6 m.',
     color: '#3b82f6',
   },
   {
-    key: 'lbp', name: 'LBP — Length Between Perpendiculars',
+    key: 'lbp', name: 'LBP, Length Between Perpendiculars',
     what: 'Length between the forward perpendicular (where the bow cuts the waterline) and the rudder stock. The naval-architect’s length, used in stability and mooring calculations.',
     bites: 'Mooring-pattern fit: fairleads and winches are positioned off LBP, so a berth’s hook layout may reject a ship whose LOA looked fine.',
     color: '#22d3ee',
@@ -35,12 +35,12 @@ const DIMS: Dim[] = [
   {
     key: 'beam', name: 'Beam',
     what: 'Maximum breadth of the hull.',
-    bites: 'Canal locks (old Panama: 32.3 m — the original “Panamax” constraint), berth width between dolphins, and lightering alongside.',
+    bites: 'Canal locks (old Panama: 32.3 m: the original “Panamax” constraint), berth width between dolphins, and lightering alongside.',
     color: '#8b5cf6',
   },
   {
     key: 'draft', name: 'Draft',
-    what: 'Vertical distance from the waterline to the keel. Grows as cargo goes in — the loadline sets the legal maximum (see the capacity exercise below).',
+    what: 'Vertical distance from the waterline to the keel. Grows as cargo goes in: the loadline sets the legal maximum (see the capacity exercise below).',
     bites: 'Channel and berth depth, tide windows, river bars (draft restrictions are THE classic short-lift cause), under-keel clearance rules.',
     color: '#f59e0b',
   },
@@ -51,21 +51,21 @@ const DIMS: Dim[] = [
     color: '#34d399',
   },
   {
-    key: 'wlthc', name: 'WLTHC — Waterline To Top of Hatch Coaming',
-    what: 'Height of the cargo manifold connection above the water — quoted in ballast and loaded conditions.',
-    bites: 'Shore loading arms have a working envelope: too high in ballast (or too low fully laden) and the arms cannot connect — a vetting question on every terminal questionnaire (Q88).',
+    key: 'wlthc', name: 'WLTHC, Waterline To Top of Hatch Coaming',
+    what: 'Height of the cargo manifold connection above the water: quoted in ballast and loaded conditions.',
+    bites: 'Shore loading arms have a working envelope: too high in ballast (or too low fully laden) and the arms cannot connect: a vetting question on every terminal questionnaire (Q88).',
     color: '#f43f5e',
   },
   {
     key: 'manifold', name: 'Manifold',
     what: 'The bank of flanged connections amidships where cargo crosses ship/shore. Its position, spacing, and reducer sizes are standardised (OCIMF recommendations).',
-    bites: 'Berth fit again: the manifold must land within reach of the arms once moored — which fixes where along the berth the ship must sit.',
+    bites: 'Berth fit again: the manifold must land within reach of the arms once moored, which fixes where along the berth the ship must sit.',
     color: '#e2e8f0',
   },
   {
     key: 'freeboard', name: 'Freeboard',
     what: 'Waterline to main deck. The loadline convention is literally a MINIMUM-freeboard rule: reserve buoyancy the ship must keep.',
-    bites: 'Determines how much the ship may load in each loadline zone and season — the subject of the exercise below.',
+    bites: 'Determines how much the ship may load in each loadline zone and season: the subject of the exercise below.',
     color: '#94a3b8',
   },
 ]
@@ -141,7 +141,7 @@ export default function TankerDimensions() {
               i === sel ? 'bg-white/[0.08] text-white' : 'text-slate-400 hover:text-slate-200'
             }`}
             style={{ borderColor: i === sel ? dd.color : 'rgba(255,255,255,0.1)', color: i === sel ? dd.color : undefined }}>
-            {dd.name.split(' — ')[0]}
+            {dd.name.split(/[,:]/)[0]}
           </button>
         ))}
       </div>

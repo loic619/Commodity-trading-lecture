@@ -23,18 +23,18 @@ export default function FixedVsFloating() {
 
   const verdict = {
     neutral: {
-      label: buy === 'floating' ? 'No price risk — both legs float' : 'No price risk — both legs are fixed',
+      label: buy === 'floating' ? 'No price risk, both legs float' : 'No price risk, both legs are fixed',
       color: '#34d399',
       note: buy === 'floating'
         ? 'You own barrels and you owe barrels, and both reprice off the same published formula. When the market moves, both legs move together and the difference between them does not. You have a physical position and no flat-price exposure.'
         : 'Both sides are locked at a number. The margin between them was fixed the moment you signed, and nothing the market does afterwards changes it.',
-      hedge: 'Do NOT hedge this. There is no flat-price risk to remove, so a futures leg would not offset anything — it would create a brand-new exposure out of nothing. This is the single most common way a junior turns a flat book into a short one.',
+      hedge: 'Do NOT hedge this. There is no flat-price risk to remove, so a futures leg would not offset anything. It would create a brand-new exposure out of nothing. This is the single most common way a junior turns a flat book into a short one.',
     },
     long: {
       label: 'LONG the flat price',
       color: '#f43f5e',
-      note: 'You paid a fixed number for the cargo and you will be paid a floating one. If the market falls between now and the pricing period, you bought high and sell low — the loss is yours.',
-      hedge: 'Hedgeable, and this is the textbook case: SELL futures against it. An equal and opposite short neutralises the flat price, and what remains is the differential and the timing — which is what the rest of this module is about.',
+      note: 'You paid a fixed number for the cargo and you will be paid a floating one. If the market falls between now and the pricing period, you bought high and sell low: the loss is yours.',
+      hedge: 'Hedgeable, and this is the textbook case: SELL futures against it. An equal and opposite short neutralises the flat price, and what remains is the differential and the timing, which is what the rest of this module is about.',
     },
     short: {
       label: 'SHORT the flat price',
@@ -66,7 +66,7 @@ export default function FixedVsFloating() {
         ))}
       </div>
       <p className="mt-2 font-mono text-[10px] leading-relaxed text-slate-500">
-        {value === 'fixed' ? hint : 'prices off a published formula — Dated Brent ± a differential, averaged over a window'}
+        {value === 'fixed' ? hint : 'prices off a published formula: Dated Brent ± a differential, averaged over a window'}
       </p>
     </div>
   )
@@ -76,14 +76,14 @@ export default function FixedVsFloating() {
       <div className="eyebrow mb-1 text-brand-cyan">A physical position is not a price risk</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Barrels moving is not the same thing as money at risk. Flip each leg between{' '}
-        <strong className="text-amber-200">fixed</strong> and <strong className="text-cyan-200">floating</strong> — the cargo is
+        <strong className="text-amber-200">fixed</strong> and <strong className="text-cyan-200">floating</strong>: the cargo is
         identical in all four cases, and only the pricing basis changes.
       </p>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Leg label="You buy the cargo" value={buy} onChange={setBuy} hint="a number agreed today — $82.45/bbl" />
+        <Leg label="You buy the cargo" value={buy} onChange={setBuy} hint="a number agreed today, $82.45/bbl" />
         <div className="flex items-center justify-center font-mono text-lg text-slate-600">→</div>
-        <Leg label="You sell it on" value={sell} onChange={setSell} hint="a number agreed today — $83.10/bbl" />
+        <Leg label="You sell it on" value={sell} onChange={setSell} hint="a number agreed today, $83.10/bbl" />
       </div>
 
       {/* what a market move does to each leg */}
@@ -128,7 +128,7 @@ export default function FixedVsFloating() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         The rule to carry out of this: <strong className="text-slate-200">only when you have a price risk can you hedge</strong>.
-        Hedging a position that carries none does not reduce exposure — it manufactures one.
+        Hedging a position that carries none does not reduce exposure: it manufactures one.
       </p>
     </div>
   )

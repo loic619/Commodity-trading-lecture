@@ -21,25 +21,25 @@ const SITUATIONS: Situation[] = [
     key: 'warehouse',
     text: 'You own 500 t sitting in the warehouse and you have sold futures against it.',
     side: 'long',
-    why: 'Long physical, short futures — the textbook hedged owner. You own the gap between them, so you are LONG the basis.',
+    why: 'Long physical, short futures, the textbook hedged owner. You own the gap between them, so you are LONG the basis.',
   },
   {
     key: 'sold-forward',
     text: 'You sold 200 t to a roaster for March shipment and bought futures to cover it.',
     side: 'short',
-    why: 'Short physical, long futures — the mirror image. You owe the gap, so you are SHORT the basis and you want it to narrow.',
+    why: 'Short physical, long futures, the mirror image. You owe the gap, so you are SHORT the basis and you want it to narrow.',
   },
   {
     key: 'ptbf-unfixed',
     text: 'You bought 300 t FOB on a PTBF contract and have not fixed or hedged anything yet.',
     side: 'none',
-    why: 'Nothing is priced yet. You own a differential you agreed, but with no futures leg on either side there is no basis POSITION — what you have is an unhedged commitment to take delivery.',
+    why: 'Nothing is priced yet. You own a differential you agreed, but with no futures leg on either side there is no basis POSITION, what you have is an unhedged commitment to take delivery.',
   },
   {
     key: 'exporter',
     text: 'You are an exporter: you bought cherry locally in dong and sold FOB as a differential, hedged on the screen.',
     side: 'long',
-    why: 'You bought physical and sold futures, exactly as in the first case — the local currency and the FOB wrapper change nothing. Long the basis.',
+    why: 'You bought physical and sold futures, exactly as in the first case: the local currency and the FOB wrapper change nothing. Long the basis.',
   },
 ]
 
@@ -77,7 +77,7 @@ export default function BasisCompass() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Which way is good for you?</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Two words, reversed in every exam. Fix them once here — this slide is about{' '}
+        Two words, reversed in every exam. Fix them once here: this slide is about{' '}
         <strong className="text-slate-200">direction only</strong>, not how much.
       </p>
 
@@ -173,14 +173,14 @@ export default function BasisCompass() {
                   <span className="ml-1.5 text-xs leading-relaxed text-slate-300">
                     {wins
                       ? `Being ${side.label.toLowerCase()} means you want it to ${side.wants}, and it did.`
-                      : `Being ${side.label.toLowerCase()} means you want it to ${side.wants} — this went the other way.`}
+                      : `Being ${side.label.toLowerCase()} means you want it to ${side.wants}: this went the other way.`}
                   </span>
                 </div>
               </div>
             </div>
           ) : (
             <div className="rounded-xl border border-violet-500/40 bg-violet-500/[0.08] p-3.5">
-              <div className="font-mono text-sm font-bold text-violet-300">No basis position — yet</div>
+              <div className="font-mono text-sm font-bold text-violet-300">No basis position, yet</div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{sit.why}</p>
             </div>
           )}
@@ -189,7 +189,7 @@ export default function BasisCompass() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">The hook, if you forget everything else</div>
             <p className="text-xs leading-relaxed text-slate-300">
               <strong className="text-slate-100">You own the physical, so you own the gap.</strong> The gap getting bigger is good for
-              you. Everything else — strengthen, weaken, long basis, short basis — falls out of that one sentence.
+              you. Everything else (strengthen, weaken, long basis, short basis) falls out of that one sentence.
             </p>
           </div>
         </div>

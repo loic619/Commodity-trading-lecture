@@ -98,7 +98,7 @@ export default function LaytimeDemurrage() {
             <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
               {exception
                 ? '“Laytime: 50% of C/P laytime · demurrage rate as per C/P, prorated for part cargo.” Tap to revert.'
-                : 'Prorated laytime at full C/P rate — mirrors the charter party. Tap to apply Buyer D’s generous clause.'}
+                : 'Prorated laytime at full C/P rate, mirrors the charter party. Tap to apply Buyer D’s generous clause.'}
             </p>
           </button>
         </div>
@@ -125,7 +125,7 @@ export default function LaytimeDemurrage() {
             <p className="text-slate-400 mt-1.5 leading-relaxed">
               {protectedOk
                 ? 'Back-to-back: what you collect exactly covers the Owners’ claim. Zero exposure.'
-                : 'One generous clause breaks the match — the trader eats the gap on a single voyage.'}
+                : 'One generous clause breaks the match: the trader eats the gap on a single voyage.'}
             </p>
           </div>
         </div>

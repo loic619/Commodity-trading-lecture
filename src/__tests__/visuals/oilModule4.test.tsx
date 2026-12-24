@@ -22,7 +22,7 @@ describe('PriceFeedbackLoop', () => {
     expect(container.textContent).not.toContain('Brent jumps $20/bbl')
   })
 
-  test('each leg carries its lag — the point of the slide', () => {
+  test('each leg carries its lag: the point of the slide', () => {
     const { container } = render(<PriceFeedbackLoop />)
     fireEvent.click(screen.getByRole('button', { name: /next step/ }))
     expect(container.textContent).toContain('2. Demand responds')
@@ -144,9 +144,9 @@ describe('CapacityUtilisation', () => {
     const { container } = render(<CapacityUtilisation />)
     const util = screen.getByLabelText('Refinery utilisation rate, percent')
     fireEvent.change(util, { target: { value: '95' } })
-    expect(container.textContent).toContain('Tight — margins blow out')
+    expect(container.textContent).toContain('Tight: margins blow out')
     fireEvent.change(util, { target: { value: '70' } })
-    expect(container.textContent).toContain('Overcapacity — closures follow')
+    expect(container.textContent).toContain('Overcapacity, closures follow')
   })
 
   test('each region has a different slate, and the shares sum to 100', () => {

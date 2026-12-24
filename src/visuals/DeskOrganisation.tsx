@@ -13,7 +13,7 @@ const OFFICES = [
     owns: 'Owns the P&L',
     does: 'Prices, executes and manages positions; talks to counterparties; decides the book’s risk within its limits.',
     day: 'Markets at 08:00, differentials quoted by phone, hedges on screen, a position report at the close.',
-    entry: 'Entry: deal-desk / origination analyst, junior trader — often reached THROUGH the back office (see below).',
+    entry: 'Entry: deal-desk / origination analyst, junior trader: often reached THROUGH the back office (see below).',
     icon: (
       <g fill="none" stroke="#f59e0b" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <rect x="6" y="8" width="28" height="19" rx="2" />
@@ -33,7 +33,7 @@ const OFFICES = [
     owns: 'Owns the limits & the marks',
     does: 'Independently values every position (mark-to-market), checks exposures against limits, vets counterparty credit, polices the rules.',
     day: 'The overnight VaR run, a limit-breach conversation with a trader, validating the desk’s P&L before it is published.',
-    entry: 'Entry: risk analyst, product controller — quantitative profiles feel at home here.',
+    entry: 'Entry: risk analyst, product controller: quantitative profiles feel at home here.',
     icon: (
       <g fill="none" stroke="#22d3ee" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 6 l11 4 v9 c0 8-5 13-11 15 c-6-2-11-7-11-15 v-9 z" />
@@ -52,7 +52,7 @@ const OFFICES = [
     owns: 'Owns the trade actually happening',
     does: 'Confirms every trade with the counterparty, moves the margin cash, issues invoices, chases bills of lading, warrants and quality certificates, books the vessel space.',
     day: 'A confirmation mismatch to resolve before noon, a margin wire, a ship loading in HCM that needs its documents tonight.',
-    entry: 'Entry: operations / trade-support analyst — the classic FIRST job in a trade house, and the best schooling in how cargo really moves.',
+    entry: 'Entry: operations / trade-support analyst, the classic FIRST job in a trade house, and the best schooling in how cargo really moves.',
     icon: (
       <g fill="none" stroke="#34d399" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 6 h15 l7 7 v21 H9 z M24 6 v7 h7" />
@@ -110,13 +110,13 @@ export default function DeskOrganisation() {
         <div className="rounded-xl border border-white/10 bg-white/[0.04] p-3">
           <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-brand-cyan">The classic career path</div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            In commodity houses the road to a trading book usually runs <span className="text-white font-semibold">through the back office</span>: operations → execution/logistics → junior trader. The trader who has chased a bill of lading through a port strike prices freight, demurrage and documentary risk better than one who has only seen screens. Middle office is its own career too — senior risk officers sit at the table where the firm’s limits are set.
+            In commodity houses the road to a trading book usually runs <span className="text-white font-semibold">through the back office</span>: operations → execution/logistics → junior trader. The trader who has chased a bill of lading through a port strike prices freight, demurrage and documentary risk better than one who has only seen screens. Middle office is its own career too, senior risk officers sit at the table where the firm’s limits are set.
           </p>
         </div>
         <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.05] p-3">
           <div className="font-mono text-[10px] font-bold uppercase tracking-wide text-rose-300">Why the walls exist: Barings, 1995</div>
           <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
-            Nick Leeson ran <span className="text-white font-semibold">both</span> the trading desk and the settlements office in Singapore — so nobody independent confirmed his trades, and losses hid in account 88888 until they reached £827m and sank a 233-year-old bank. One person on both sides of the wall is how operational losses happen; the three-office separation is the control.
+            Nick Leeson ran <span className="text-white font-semibold">both</span> the trading desk and the settlements office in Singapore, so nobody independent confirmed his trades, and losses hid in account 88888 until they reached £827m and sank a 233-year-old bank. One person on both sides of the wall is how operational losses happen; the three-office separation is the control.
           </p>
         </div>
       </div>

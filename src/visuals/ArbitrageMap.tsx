@@ -22,14 +22,14 @@ type Arb = {
 const ARBS: Arb[] = [
   {
     key: 'origin', name: 'Origin', color: '#22d3ee',
-    question: 'Same use, two origins — which one does the roaster’s blend cheaper?',
+    question: 'Same use, two origins, which one does the roaster’s blend cheaper?',
     unit: '$/t',
     legs: [
       { label: 'Buy Vietnam Gd2, FOB HCM', detail: 'London Jan − $30', v: -30 },
       { label: 'Sell into the European instant blend', detail: 'the slot values it at London + $10', v: 10 },
       { label: 'Freight and finance to destination', detail: 'HCM → Antwerp, plus the money while it sails', v: -22 },
     ],
-    risk: 'The buyer has to ACCEPT the substitution. A roaster reformulating from Brazilian conilon to Vietnamese Gd2 is changing a recipe, and recipes are sticky — the edge is real only for the volume that is genuinely interchangeable.',
+    risk: 'The buyer has to ACCEPT the substitution. A roaster reformulating from Brazilian conilon to Vietnamese Gd2 is changing a recipe, and recipes are sticky. The edge is real only for the volume that is genuinely interchangeable.',
   },
   {
     key: 'quality', name: 'Quality', color: '#34d399',
@@ -41,18 +41,18 @@ const ARBS: Arb[] = [
       { label: 'Blend and re-screen', detail: 'labour, shrinkage, re-bagging', v: -12 },
       { label: 'Sell the blend as certifiable', detail: 'Class 1 spec: London − $20', v: -20 },
     ],
-    risk: 'You are long the blend until it passes. Miss the defect count by one and the whole parcel drops out of the exchange grade — and with it the tenderable floor under its differential. This trade is an operational bet, not a price view.',
+    risk: 'You are long the blend until it passes. Miss the defect count by one and the whole parcel drops out of the exchange grade, and with it the tenderable floor under its differential. This trade is an operational bet, not a price view.',
   },
   {
     key: 'logistic', name: 'Logistic', color: '#a78bfa',
-    question: 'Same coffee, two warehouses — is the basis difference worth the detour?',
+    question: 'Same coffee, two warehouses, is the basis difference worth the detour?',
     unit: '$/t',
     legs: [
-      { label: 'Sell where it sits — instore Rotterdam', detail: 'the market bids London + $8', v: 8 },
-      { label: 'Sell after the move — instore Hamburg', detail: 'receipts trade at London + $20', v: 20 },
+      { label: 'Sell where it sits: instore Rotterdam', detail: 'the market bids London + $8', v: 8 },
+      { label: 'Sell after the move: instore Hamburg', detail: 'receipts trade at London + $20', v: 20 },
       { label: 'Reroute: inland haul and re-warehousing', detail: 'truck, in/out handling, new weighing', v: -5 },
     ],
-    risk: 'Time. The basis difference that justified the detour can close while the truck is moving — and you pay the handling either way. Logistic arbitrage is the one where the edge decays fastest.',
+    risk: 'Time. The basis difference that justified the detour can close while the truck is moving. And you pay the handling either way. Logistic arbitrage is the one where the edge decays fastest.',
   },
 ]
 
@@ -72,7 +72,7 @@ export default function ArbitrageMap() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Three ways to trade a differential</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        A physical desk does not take a view on the coffee price — it takes a view on the <strong className="text-slate-200">gap</strong>{' '}
+        A physical desk does not take a view on the coffee price. It takes a view on the <strong className="text-slate-200">gap</strong>{' '}
         between two differentials. There are only three kinds of gap.
       </p>
 
@@ -129,7 +129,7 @@ export default function ArbitrageMap() {
           <p className="text-sm leading-relaxed text-slate-300">{arb.risk}</p>
           <p className="mt-3 border-t border-white/10 pt-2.5 text-xs leading-relaxed text-slate-400">
             None of these is risk-free, which is why the word “arbitrage” is doing a lot of work here. What they have in common is that
-            the flat price is <strong className="text-slate-200">hedged out of all three</strong> — you are trading one differential
+            the flat price is <strong className="text-slate-200">hedged out of all three</strong>: you are trading one differential
             against another, and the futures screen never tells you whether you were right.
           </p>
         </div>

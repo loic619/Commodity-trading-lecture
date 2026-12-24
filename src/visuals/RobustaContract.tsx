@@ -3,11 +3,11 @@
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'ICE Robusta Coffee (RC) — a deliverable, physically-settled benchmark' },
+  heading: { label: 'Heading', value: 'ICE Robusta Coffee (RC): a deliverable, physically-settled benchmark' },
   leftTitle: { label: 'Left panel · title', value: 'Contract at a glance' },
   rightTitle: { label: 'Right panel · title', value: 'Quality ladder' },
   spec1: { label: 'Spec · symbol / size', value: 'RC · 10 tonnes per lot' },
-  spec2: { label: 'Spec · quotation', value: 'US dollars per tonne (min. move $1/t)' },
+  spec2: { label: 'Spec · quotation', value: 'US dollars per tonne (min. Move $1/t)' },
   spec3: { label: 'Spec · delivery months', value: 'Jan · Mar · May · Jul · Sep · Nov' },
   spec4: { label: 'Spec · settlement', multiline: true, value: 'Physical delivery against an open futures position, via a Clearing Member' },
   spec5: { label: 'Spec · delivery points', multiline: true, value: 'ICE-registered warehouses in the EU, UK & USA' },
@@ -36,7 +36,7 @@ export default function RobustaContract() {
       <div className="eyebrow text-brand-cyan mb-4">{t('heading')}</div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* LEFT — contract specs */}
+        {/* LEFT, contract specs */}
         <div className="glass glass-hover relative overflow-hidden rounded-2xl p-5 flex flex-col">
           <span className="absolute left-0 top-0 h-full w-[3px] bg-emerald-500" />
           <h3 className="text-emerald-400 font-semibold tracking-tight text-sm uppercase mb-3">{t('leftTitle')}</h3>
@@ -59,7 +59,7 @@ export default function RobustaContract() {
           </div>
         </div>
 
-        {/* RIGHT — quality ladder */}
+        {/* RIGHT, quality ladder */}
         <div className="glass glass-hover relative overflow-hidden rounded-2xl p-5 flex flex-col">
           <span className="absolute left-0 top-0 h-full w-[3px] bg-amber-500" />
           <h3 className="text-amber-400 font-semibold tracking-tight text-sm uppercase mb-3">{t('rightTitle')}</h3>

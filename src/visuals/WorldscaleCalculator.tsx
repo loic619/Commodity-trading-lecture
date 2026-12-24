@@ -23,8 +23,8 @@ function Slider({ label, value, min, max, step, onChange, display, amber }: {
 const STANDARD_TANKER: [string, string][] = [
   ['Capacity', '75,000 MT dwt'],
   ['Average speed', '12.5 knots'],
-  ['Bunkers — steaming', '30 mt/day'],
-  ['Bunkers — in port', '5 mt/port'],
+  ['Bunkers, steaming', '30 mt/day'],
+  ['Bunkers, in port', '5 mt/port'],
   ['Port time', '4 days / voyage'],
   ['Fixed hire', '$16,000 / day'],
 ]
@@ -49,7 +49,7 @@ export default function WorldscaleCalculator() {
         {/* LEFT: controls + standard tanker */}
         <div className="space-y-3">
           <div className="eyebrow mb-1">Voyage Inputs</div>
-          <Slider label="Flat rate — WS100 ($/MT)" value={flat} min={1} max={40} step={0.01} onChange={setFlat} display={`$${fmt2(flat)}`} />
+          <Slider label="Flat rate: WS100 ($/MT)" value={flat} min={1} max={40} step={0.01} onChange={setFlat} display={`$${fmt2(flat)}`} />
           <Slider label="Cargo size (MT)" value={cargo} min={20000} max={300000} step={5000} onChange={setCargo} display={`${fmt0(cargo)} MT`} />
 
           <div className="border-t border-white/10 pt-3">
@@ -83,7 +83,7 @@ export default function WorldscaleCalculator() {
             </div>
             <div className="mt-2">
               <span className={`chip ${premium ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-emerald-400'}`}>
-                {premium ? `WS${ws} — ${ws}% of flat (premium)` : `WS${ws} — ${ws}% of flat (discount)`}
+                {premium ? `WS${ws}, ${ws}% of flat (premium)` : `WS${ws}, ${ws}% of flat (discount)`}
               </span>
             </div>
           </div>

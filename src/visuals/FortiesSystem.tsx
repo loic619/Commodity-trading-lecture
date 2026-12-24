@@ -9,7 +9,7 @@ export const textDef = defineVisualText({
   caption: {
     label: 'Caption',
     multiline: true,
-    value: '≈150 North Sea fields funnel through one pipeline to one export point — so a single outage moves the global Brent benchmark.',
+    value: '≈150 North Sea fields funnel through one pipeline to one export point. So a single outage moves the global Brent benchmark.',
   },
 })
 

@@ -17,32 +17,32 @@ export type InboxGrade = { label: string; cls: string; box: string }
 
 const EMAILS: Email[] = [
   {
-    time: '06:30', from: 'Linh Pham', dept: 'Risk', subject: 'Overnight check — position sheet attached',
+    time: '06:30', from: 'Linh Pham', dept: 'Risk', subject: 'Overnight check, position sheet attached',
     body: `Morning,
 
-London Jan settled 4,800 last night — up $95 on the dry-weather story out of Brazil.
+London Jan settled 4,800 last night: up $95 on the dry-weather story out of Brazil.
 
 Position sheet attached:
-· 600 t unsold stock — outright $4,698/t, hedged 60 lots Jan
-· 1,200 t sold PTBF, unfixed at Jan +115 — hedged 120 lots Jan
-· 400 t March purchases — outright $4,725/t, hedged 40 lots Mar
+· 600 t unsold stock: outright $4,698/t, hedged 60 lots Jan
+· 1,200 t sold PTBF, unfixed at Jan +115, hedged 120 lots Jan
+· 400 t March purchases: outright $4,725/t, hedged 40 lots Mar
 Net: short 220 lots.
 
 Please confirm the book before the local market opens.
 
 Best regards,
 Linh Pham
-Risk & Product Control — HCM Desk
+Risk & Product Control, HCM Desk
 Saigon Merchants Co. · +84 28 3915 4410`,
     replies: [
-      { label: 'Confirmed: net flat zero — the 1,200 t sold PTBF stay hedged until the roaster fixes.',
-        full: `Hi Linh,\n\nConfirmed — book reads net flat zero. The 1,200 t sold PTBF are unfixed, so they stay hedged with the short until the roaster fixes: that is exactly why we run 220 lots and not 100.\n\nSigned off, watching the open.\n\nThanks,`,
+      { label: 'Confirmed: net flat zero. The 1,200 t sold PTBF stay hedged until the roaster fixes.',
+        full: `Hi Linh,\n\nConfirmed, book reads net flat zero. The 1,200 t sold PTBF are unfixed, so they stay hedged with the short until the roaster fixes: that is exactly why we run 220 lots and not 100.\n\nSigned off, watching the open.\n\nThanks,`,
         delta: 0, feedback: 'Risk signs off. The sold-but-unfixed line is exactly why the hedge is 220 lots, not 100.' },
-      { label: 'We look over-hedged — the 1,200 t are already SOLD. Cut 120 lots.',
-        full: `Linh — we look over-hedged: the 1,200 t are SOLD, so I'll lift 120 lots to bring the short back to 100.\n\nDoing it now.`,
-        delta: -12000, feedback: 'You lifted 120 lots at the open; London added $10 before the desk head made you reinstate. −$12,000. A PTBF-unfixed sale floats with London — sold is not fixed.' },
-      { label: 'Looks fine, no time to check — local market is opening.',
-        full: `Linh — looks fine at a glance, local market's opening, I'll check the detail later.`,
+      { label: 'We look over-hedged. The 1,200 t are already SOLD. Cut 120 lots.',
+        full: `Linh. We look over-hedged: the 1,200 t are SOLD, so I'll lift 120 lots to bring the short back to 100.\n\nDoing it now.`,
+        delta: -12000, feedback: 'You lifted 120 lots at the open; London added $10 before the desk head made you reinstate. −$12,000. A PTBF-unfixed sale floats with London, sold is not fixed.' },
+      { label: 'Looks fine, no time to check, local market is opening.',
+        full: `Linh: looks fine at a glance, local market's opening, I'll check the detail later.`,
         delta: -1000, feedback: 'Risk escalates the unconfirmed book to the desk head. You spend the afternoon in a meeting that one reply would have avoided. −$1,000 in lost trading time.' },
     ],
   },
@@ -59,21 +59,21 @@ I need an answer before the 09:00 treasury call.
 Regards,
 Marc Keller
 Group CFO
-Saigon Merchants Co. — Geneva · +41 22 715 8800`,
+Saigon Merchants Co.: Geneva · +41 22 715 8800`,
     replies: [
-      { label: 'The physical gained the same $95/t on paper — margin is the cash cost of zero price risk. Confirm headroom for another $400/t.',
-        full: `Dear Marc,\n\nIt is not a loss — it is timing. Our physical stock gained the same $95/t the futures lost; variation margin is simply the cash side of a hedge that is working exactly as designed.\n\nWhat I need from you: confirm the revolver has headroom for another ~$400/t of adverse move, so we are never forced to lift the hedge in a squeeze.\n\nBest regards,`,
+      { label: 'The physical gained the same $95/t on paper, margin is the cash cost of zero price risk. Confirm headroom for another $400/t.',
+        full: `Dear Marc,\n\nIt is not a loss: it is timing. Our physical stock gained the same $95/t the futures lost; variation margin is simply the cash side of a hedge that is working exactly as designed.\n\nWhat I need from you: confirm the revolver has headroom for another ~$400/t of adverse move, so we are never forced to lift the hedge in a squeeze.\n\nBest regards,`,
         delta: 0, feedback: 'The CFO confirms $880k of headroom. This conversation, had early, is what keeps the hedge alive in a squeeze.' },
-      { label: 'Agreed, it’s bleeding — lift 100 lots until the market calms down.',
-        full: `Marc — agreed, the cash bleed is ugly. I'll lift 100 lots of the short to stop it until the market calms down.`,
-        delta: -15000, feedback: 'You lifted into the rally; London added $15 before you re-hedged. −$15,000, and the book ran naked flat risk all morning. The margin call was never a loss — this is.' },
-      { label: 'Ignore it — the cash comes back at expiry.',
-        full: `Marc — nothing to worry about, the margin comes back to us at expiry. Ignore it.`,
+      { label: 'Agreed, it’s bleeding: lift 100 lots until the market calms down.',
+        full: `Marc, agreed, the cash bleed is ugly. I'll lift 100 lots of the short to stop it until the market calms down.`,
+        delta: -15000, feedback: 'You lifted into the rally; London added $15 before you re-hedged. −$15,000, and the book ran naked flat risk all morning. The margin call was never a loss: this is.' },
+      { label: 'Ignore it. The cash comes back at expiry.',
+        full: `Marc, nothing to worry about, the margin comes back to us at expiry. Ignore it.`,
         delta: -2000, feedback: 'Treasury freezes the credit line pending review. You spend the day trading with one hand tied. −$2,000.' },
     ],
   },
   {
-    time: '08:30', from: 'Duc Tran', dept: 'Supplier — Dak Lak', subject: 'Offer: 200 t Gd2, prompt',
+    time: '08:30', from: 'Duc Tran', dept: 'Supplier: Dak Lak', subject: 'Offer: 200 t Gd2, prompt',
     body: `Chao anh,
 
 I have 200 t Gd2, prompt delivery, clean cup, good preparation. Price 121,000 VND/kg.
@@ -84,46 +84,46 @@ Good coffee moves fast this week. This price is for today only.
 
 Cam on,
 Duc Tran
-Farmer collector — Dak Lak
+Farmer collector, Dak Lak
 +84 90 345 2211`,
     replies: [
-      { label: 'Counter at 119,500 — settle at 120,200 VND/kg.',
-        full: `Chao anh Duc,\n\nThank you. 121,000 is above my level — I can work at 119,500 to start, and I expect we settle around 120,200 VND/kg.\n\nAt 120,200 (= $4,714/t, implied Jan −86 against the FOB bid at −60) the parcel makes sense for us. Confirm and it's done.\n\nCam on,`,
+      { label: 'Counter at 119,500, settle at 120,200 VND/kg.',
+        full: `Chao anh Duc,\n\nThank you. 121,000 is above my level. I can work at 119,500 to start, and I expect we settle around 120,200 VND/kg.\n\nAt 120,200 (= $4,714/t, implied Jan −86 against the FOB bid at −60) the parcel makes sense for us. Confirm and it's done.\n\nCam on,`,
         delta: 0, feedback: 'Settled 120,200 = $4,714/t = implied Jan −86. Against the FOB bid at −60 that is a +$26/t origination margin on 200 t: +$5,200 booked into today’s P&L.' },
-      { label: 'Accept 121,000 — good coffee is scarce this morning.',
-        full: `Chao anh Duc — agreed at 121,000 VND/kg, good coffee is tight this week. Booked. Cam on,`,
+      { label: 'Accept 121,000, good coffee is scarce this morning.',
+        full: `Chao anh Duc, agreed at 121,000 VND/kg, good coffee is tight this week. Booked. Cam on,`,
         delta: -6200, feedback: '121,000 = $4,745/t = implied −55, against an FOB market at −60. You bought ABOVE the market: −$5/t, versus +$26/t available with one counter. −$6,200 against the day.' },
-      { label: 'Decline — the book is full enough.',
-        full: `Chao anh Duc — thank you, but the book is full enough today. Next time. Cam on,`,
+      { label: 'Decline: the book is full enough.',
+        full: `Chao anh Duc, thank you, but the book is full enough today. Next time. Cam on,`,
         delta: -5200, feedback: 'Duc sells to your competitor at 120,300. The +$5,200 origination that anchored today’s P&L goes to their book instead.' },
     ],
   },
   {
-    time: '08:35', from: 'Sarah Nguyen', dept: 'Desk head', subject: 'RE: bought 200 t — hedge?',
+    time: '08:35', from: 'Sarah Nguyen', dept: 'Desk head', subject: 'RE: bought 200 t, hedge?',
     body: `Saw the fill.
 
-You are long 200 t outright — the only unhedged tonnage on this book. London pre-open is live.
+You are long 200 t outright: the only unhedged tonnage on this book. London pre-open is live.
 
 What are you doing with it?
 
 S.
-—
+--
 Sarah Nguyen · Head of Desk, Asia
 sent from mobile`,
     replies: [
       { label: 'Selling 20 lots Jan now at the pre-open.',
-        full: `Sarah,\n\nHedging it now — selling 20 lots Jan at the pre-open against the 200 t. Book goes flat again: short 240 lots against 2,400 t priced-but-unfixed.\n\nThe long lived four minutes.\n\nDone,`,
+        full: `Sarah,\n\nHedging it now: selling 20 lots Jan at the pre-open against the 200 t. Book goes flat again: short 240 lots against 2,400 t priced-but-unfixed.\n\nThe long lived four minutes.\n\nDone,`,
         delta: 0, feedback: 'Done at 4,800. Book fully hedged again: short 240 lots against 2,400 t of priced-but-unfixed length. Flat risk lived for four minutes.' },
-      { label: 'Holding — the dry-weather story should add another $50 by the close.',
-        full: `Sarah — holding the 200 t unhedged for now, the dry-weather story should add ~$50 into the close. I'll hedge higher.`,
+      { label: 'Holding. The dry-weather story should add another $50 by the close.',
+        full: `Sarah, holding the 200 t unhedged for now, the dry-weather story should add ~$50 into the close. I'll hedge higher.`,
         delta: -6000, feedback: 'London faded $30 into the London open before you capitulated. −$6,000. The desk rule exists because views belong in the spec book, not the hedge book.' },
       { label: 'Hedging half, keeping 100 t for the rally.',
-        full: `Sarah — compromise: hedging 100 t now, keeping 100 t long for the rally.`,
+        full: `Sarah: compromise: hedging 100 t now, keeping 100 t long for the rally.`,
         delta: -3000, feedback: 'The unhedged half cost $30/t: −$3,000. Half a discipline is still a position.' },
     ],
   },
   {
-    time: '15:10', from: 'Jonas Brandt', dept: 'Roaster — Hamburg', subject: 'Fixing 300 t against our PTBF contract',
+    time: '15:10', from: 'Jonas Brandt', dept: 'Roaster: Hamburg', subject: 'Fixing 300 t against our PTBF contract',
     body: `Dear Sir or Madam,
 
 Referring to our January PTBF contract, we would like to fix 300 t now. Our screen shows 4,760.
@@ -137,24 +137,24 @@ Head of Green Coffee Buying
 Brandt & Söhne Kaffeerösterei GmbH · Hamburg
 T +49 40 3609 7100`,
     replies: [
-      { label: 'EFP at 4,760 — one registered transaction, 30 of my short lots transfer to you.',
+      { label: 'EFP at 4,760: one registered transaction, 30 of my short lots transfer to you.',
         full: `Dear Mr Brandt,\n\nWe will fix your 300 t via an EFP at 4,760: one registered exchange-for-physical transaction, 30 of our short lots transfer to you against the physical.\n\nYour invoice fixes at 4,760 + the agreed differential; our hedge steps down to 210 lots. No legging, no slippage.\n\nBest regards,`,
-        delta: 0, feedback: 'Invoice fixes at 4,760 + diff; your hedge drops to 210 lots against 2,100 t unfixed — the hedge tracks unfixed length tonne for tonne. Zero slippage.' },
+        delta: 0, feedback: 'Invoice fixes at 4,760 + diff; your hedge drops to 210 lots against 2,100 t unfixed: the hedge tracks unfixed length tonne for tonne. Zero slippage.' },
       { label: 'I’ll buy my futures back on screen, you fix separately.',
-        full: `Dear Mr Brandt — I'll buy my 30 lots back on the screen and you fix your 300 t separately on your side. Best regards,`,
-        delta: -2400, feedback: 'The market ticked $8 between your buy-back and their fixing. −$2,400 — exactly the legging gap the EFP exists to remove.' },
+        full: `Dear Mr Brandt, I'll buy my 30 lots back on the screen and you fix your 300 t separately on your side. Best regards,`,
+        delta: -2400, feedback: 'The market ticked $8 between your buy-back and their fixing. −$2,400: exactly the legging gap the EFP exists to remove.' },
       { label: 'Let’s do the paperwork later this week.',
-        full: `Dear Mr Brandt — no problem, let's handle the fixing paperwork later this week when things are calmer. Best regards,`,
+        full: `Dear Mr Brandt, no problem, let's handle the fixing paperwork later this week when things are calmer. Best regards,`,
         delta: -1500, feedback: 'The fixing deadline squeezed the execution and annoyed a good counterparty: −$1,500 and a colder phone line next season.' },
     ],
   },
   {
-    time: '15:40', from: 'Pieter Janssens', dept: 'Sales — EU', subject: 'Instore bid +125 · freight quote $72 valid today',
+    time: '15:40', from: 'Pieter Janssens', dept: 'Sales: EU', subject: 'Instore bid +125 · freight quote $72 valid today',
     body: `Hi,
 
 Two things before the EU close:
 
-1. Instore Antwerp bids Jan +125 for prompt Gd2 — the buyer is real.
+1. Instore Antwerp bids Jan +125 for prompt Gd2: the buyer is real.
 2. Forwarder quotes next month HCM → Antwerp at $72/t, valid TODAY only (Tet space is tightening fast).
 
 Your fresh 200 t works: buy −86, sale +125, costs 72 + 100 → +$39/t landed.
@@ -163,41 +163,41 @@ Instructions?
 
 Cheers,
 Pieter Janssens
-Sales & Operations — Antwerp office
+Sales & Operations, Antwerp office
 Saigon Merchants Europe BV`,
     replies: [
-      { label: 'Offer 200 t at +130 — and book the freight NOW while the offer works.',
-        full: `Pieter,\n\nTwo instructions:\n1. Offer the 200 t instore Antwerp at +130 (the buyer is at +125, we lift a touch).\n2. Book the $72 freight NOW, today, while the quote is live — an unbooked freight quote is an open position.\n\nLock both. Cheers,`,
-        delta: 0, feedback: 'The +130 offer trades before the close (+$43/t landed) and the freight is locked at $72. An unbooked freight quote is an open position — you closed it.' },
-      { label: 'Offer at +130, hold the freight — rates might ease after Tet.',
-        full: `Pieter — offer the 200 t at +130. Hold off booking the freight though; box rates may ease after Tet. Cheers,`,
+      { label: 'Offer 200 t at +130, and book the freight NOW while the offer works.',
+        full: `Pieter,\n\nTwo instructions:\n1. Offer the 200 t instore Antwerp at +130 (the buyer is at +125, we lift a touch).\n2. Book the $72 freight NOW, today, while the quote is live. An unbooked freight quote is an open position.\n\nLock both. Cheers,`,
+        delta: 0, feedback: 'The +130 offer trades before the close (+$43/t landed) and the freight is locked at $72. An unbooked freight quote is an open position: you closed it.' },
+      { label: 'Offer at +130, hold the freight, rates might ease after Tet.',
+        full: `Pieter: offer the 200 t at +130. Hold off booking the freight though; box rates may ease after Tet. Cheers,`,
         delta: -2400, feedback: 'The offer traded, but next week the box costs $84. −$12/t on 200 t = −$2,400: you earned the diff and gave a third of it back to the forwarder.' },
       { label: 'Hit the +125 bid now, sort freight tomorrow.',
-        full: `Pieter — just hit the +125 bid now to lock the sale; we'll sort the freight tomorrow. Cheers,`,
+        full: `Pieter: just hit the +125 bid now to lock the sale; we'll sort the freight tomorrow. Cheers,`,
         delta: -3400, feedback: 'You left $5/t on the table (−$1,000) and tomorrow’s freight costs $12 more (−$2,400). Speed is not the same thing as execution.' },
     ],
   },
   {
-    time: '17:30', from: 'Linh Pham', dept: 'Risk', subject: 'EOD — desk report due',
+    time: '17:30', from: 'Linh Pham', dept: 'Risk', subject: 'EOD, desk report due',
     body: `Closing time.
 
-I need the day's P&L decomposed — flat / basis / origination / costs — and the positions checked against limits before you leave the floor.
+I need the day's P&L decomposed, flat / basis / origination / costs, and the positions checked against limits before you leave the floor.
 
 The report is due with the desk head by 18:00 sharp.
 
 Thanks,
 Linh Pham
-Risk & Product Control — HCM Desk
+Risk & Product Control, HCM Desk
 Saigon Merchants Co.`,
     replies: [
       { label: 'Flat $0 (fully hedged) · basis +$2,000 (diff −60→−58 on 1,000 t open) · origination +$5,200 · costs −$2,900 → +$4,300.',
-        full: `Linh — EOD P&L, decomposed:\n\n· Flat (fully hedged):   $0\n· Basis:                +$2,000  (diff −60 → −58 on 1,000 t open)\n· Origination:          +$5,200  (the Dak Lak parcel)\n· Costs:                −$2,900\n─────────────────────────────\n· NET:                  +$4,300\n\nThe flat line is zero BY DESIGN — every dollar came from differentials. Positions within limits. Signing off.\n\nThanks,`,
-        delta: 0, feedback: 'Signed. The flat line reads zero BY DESIGN — every dollar today came from differentials. That decomposition is what this desk is paid for.' },
-      { label: 'Book +$209,000 — the stock gained on the rally.',
-        full: `Linh — great day: booking +$209,000, the stock gained $95/t on the rally. Report attached.`,
+        full: `Linh, EOD P&L, decomposed:\n\n· Flat (fully hedged):   $0\n· Basis:                +$2,000  (diff −60 → −58 on 1,000 t open)\n· Origination:          +$5,200  (the Dak Lak parcel)\n· Costs:                −$2,900\n─────────────────────────────\n· NET:                  +$4,300\n\nThe flat line is zero BY DESIGN: every dollar came from differentials. Positions within limits. Signing off.\n\nThanks,`,
+        delta: 0, feedback: 'Signed. The flat line reads zero BY DESIGN: every dollar today came from differentials. That decomposition is what this desk is paid for.' },
+      { label: 'Book +$209,000: the stock gained on the rally.',
+        full: `Linh: great day: booking +$209,000, the stock gained $95/t on the rally. Report attached.`,
         delta: -2000, feedback: 'Risk unwinds it in five minutes: the stock’s gain is offset by the hedge, that’s the point. Misreporting flat P&L on a hedged book earns you a warning letter. −$2,000 (compliance review).' },
-      { label: 'P&L is up, details tomorrow — catching my ride.',
-        full: `Linh — P&L's up on the day, I'll send the full decomposition first thing tomorrow. Catching my ride.`,
+      { label: 'P&L is up, details tomorrow, catching my ride.',
+        full: `Linh, P&L's up on the day, I'll send the full decomposition first thing tomorrow. Catching my ride.`,
         delta: -1000, feedback: 'The report is the product. Risk files a late-report note; your limit request next month just got harder. −$1,000.' },
     ],
   },
@@ -257,7 +257,7 @@ function EmailEditor({ orig, eff, index, setField }: {
   return (
     <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.03] p-4">
       <div className="mb-3 flex items-center gap-2 font-mono text-[11px] text-amber-200">
-        ✎ Editing email {index + 1} — changes save to this browser instantly
+        ✎ Editing email {index + 1}: changes save to this browser instantly
       </div>
       <div className="grid grid-cols-3 gap-2">
         <label><span className={EDIT_LBL}>Time</span>
@@ -389,7 +389,7 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-[230px_1fr] gap-4">
-        {/* Inbox list — everything readable, unanswered marked unread. With a
+        {/* Inbox list: everything readable, unanswered marked unread. With a
             gate, the post-open emails stay locked until the market opens. */}
         <div className="space-y-1">
           {EMAILS.map((e, i) => {
@@ -408,7 +408,7 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
                 {locked ? (
                   <div className="w-full rounded-lg border border-white/5 bg-white/[0.01] p-2 opacity-50" title="Opens when the market opens">
                     <div className="flex items-center justify-between font-mono text-[10px]">
-                      <span className="text-slate-600">🔒 —:—</span>
+                      <span className="text-slate-600">🔒 --:--</span>
                     </div>
                     <div className="truncate font-mono text-[11px] text-slate-600">Locked until the market opens</div>
                     <div className="truncate text-[11px] text-slate-700">···</div>
@@ -433,7 +433,7 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
           })}
         </div>
 
-        {/* Reading pane — or the content editor when editing */}
+        {/* Reading pane, or the content editor when editing */}
         {editing ? (
           <EmailEditor
             orig={emails[selected]}
@@ -452,7 +452,7 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
 
           {answer === null ? (
             <div className="mt-4 space-y-2">
-              <div className="eyebrow">Your reply — select one, then Send</div>
+              <div className="eyebrow">Your reply, select one, then Send</div>
               {email.replies.map((r, ri) => (
                 <button key={ri} type="button" onClick={() => setPending(ri)} aria-pressed={pending === ri}
                   className={`flex w-full items-start gap-2 rounded-lg border px-3 py-2.5 text-left text-xs font-medium transition-all ${
@@ -479,7 +479,7 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
                 <span className={`font-mono font-bold ${email.replies[answer].delta === 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
                   {email.replies[answer].delta === 0 ? '±$0' : fmt(email.replies[answer].delta)}
                 </span>{' '}
-                — {email.replies[answer].feedback}
+               , {email.replies[answer].feedback}
               </div>
               {nextUnanswered !== -1 ? (
                 <button onClick={() => setSelected(nextUnanswered)}
@@ -515,9 +515,9 @@ export function InboxSim({ emails, base, header, baseLine, grades, visibleCount,
 }
 
 function gradeTrader(total: number, base: number): InboxGrade {
-  if (total >= base) return { label: 'Clean day — the desk head signs without reading twice', cls: 'text-emerald-300', box: 'border-emerald-500/30 bg-emerald-500/[0.08]' }
-  if (total >= 0) return { label: 'Survived — reread the feedback before tomorrow’s open', cls: 'text-amber-300', box: 'border-amber-500/40 bg-amber-500/[0.10]' }
-  return { label: 'The desk lost money on a fully hedged book — impressive, in the wrong way', cls: 'text-rose-300', box: 'border-rose-500/40 bg-rose-500/[0.10]' }
+  if (total >= base) return { label: 'Clean day: the desk head signs without reading twice', cls: 'text-emerald-300', box: 'border-emerald-500/30 bg-emerald-500/[0.08]' }
+  if (total >= 0) return { label: 'Survived: reread the feedback before tomorrow’s open', cls: 'text-amber-300', box: 'border-amber-500/40 bg-amber-500/[0.10]' }
+  return { label: 'The desk lost money on a fully hedged book: impressive, in the wrong way', cls: 'text-rose-300', box: 'border-rose-500/40 bg-rose-500/[0.10]' }
 }
 
 export default function TraderInbox() {
@@ -525,7 +525,7 @@ export default function TraderInbox() {
     <InboxSim
       emails={EMAILS}
       base={BASE_PNL}
-      header="Inbox — Tuesday 12 November · HCM desk"
+      header="Inbox: Tuesday 12 November · HCM desk"
       baseLine="The clean day (flat $0 · basis +$2,000 · origination +$5,200 · costs −$2,900)"
       grades={gradeTrader}
       storageKey="trader-inbox"

@@ -31,7 +31,7 @@ const REGIONS: Region[] = [
       { p: 'Fuel oil', pct: 4 },
       { p: 'LPG / naphtha / other', pct: 19 },
     ],
-    note: 'The gasoline barrel. Deep FCC capacity, cheap domestic crude and a driving culture: 41% of the barrel comes out as motor gasoline, a share no other region comes close to. It is also why US refiners are the natural buyers of heavy, sour crude — the coking capacity is there to break it down.',
+    note: 'The gasoline barrel. Deep FCC capacity, cheap domestic crude and a driving culture: 41% of the barrel comes out as motor gasoline, a share no other region comes close to. It is also why US refiners are the natural buyers of heavy, sour crude. The coking capacity is there to break it down.',
   },
   {
     key: 'eu', name: 'Europe', color: '#34d399',
@@ -42,7 +42,7 @@ const REGIONS: Region[] = [
       { p: 'Fuel oil', pct: 10 },
       { p: 'LPG / naphtha / other', pct: 16 },
     ],
-    note: 'The diesel barrel, built by thirty years of tax policy favouring diesel cars. Europe is structurally short diesel and long gasoline — so it imports middle distillate and exports gasoline, largely to West Africa and the US east coast. The imbalance is a permanent trade flow, not a cycle.',
+    note: 'The diesel barrel, built by thirty years of tax policy favouring diesel cars. Europe is structurally short diesel and long gasoline. So it imports middle distillate and exports gasoline, largely to West Africa and the US east coast. The imbalance is a permanent trade flow, not a cycle.',
   },
   {
     key: 'asia', name: 'Asia-Pacific', color: '#f59e0b',
@@ -53,7 +53,7 @@ const REGIONS: Region[] = [
       { p: 'Naphtha', pct: 14 },
       { p: 'Jet / LPG / other', pct: 15 },
     ],
-    note: 'The heaviest slate of the three, and the largest naphtha share — because Asia is where the petrochemical industry is. Simpler configurations in parts of the region mean more fuel oil comes off the bottom, which is also why Singapore is the world fuel-oil hub.',
+    note: 'The heaviest slate of the three, and the largest naphtha share, because Asia is where the petrochemical industry is. Simpler configurations in parts of the region mean more fuel oil comes off the bottom, which is also why Singapore is the world fuel-oil hub.',
   },
 ]
 
@@ -66,18 +66,18 @@ export default function CapacityUtilisation() {
   const idle = CAPACITY - throughput
 
   const margin = util > 90
-    ? { label: 'Tight — margins blow out', color: '#f43f5e', note: 'With almost no idle capacity, a single unplanned outage cannot be covered. Product cracks spike and refiners earn multiples of a normal margin. This is 2022.' }
+    ? { label: 'Tight: margins blow out', color: '#f43f5e', note: 'With almost no idle capacity, a single unplanned outage cannot be covered. Product cracks spike and refiners earn multiples of a normal margin. This is 2022.' }
     : util > 84
       ? { label: 'Healthy', color: '#34d399', note: 'Enough slack to absorb turnarounds, not enough to give product away. The normal operating range for a profitable refining system.' }
       : util > 76
-        ? { label: 'Soft — margins compressed', color: '#f59e0b', note: 'Idle capacity competes for the same demand, so cracks narrow toward cash cost. The marginal refinery starts asking whether it is worth running at all.' }
-        : { label: 'Overcapacity — closures follow', color: '#64748b', note: 'This is the 1980s, and arguably today in parts of the Atlantic basin. Sustained overcapacity does not correct through price; it corrects through refineries shutting permanently.' }
+        ? { label: 'Soft, margins compressed', color: '#f59e0b', note: 'Idle capacity competes for the same demand, so cracks narrow toward cash cost. The marginal refinery starts asking whether it is worth running at all.' }
+        : { label: 'Overcapacity, closures follow', color: '#64748b', note: 'This is the 1980s, and arguably today in parts of the Atlantic basin. Sustained overcapacity does not correct through price; it corrects through refineries shutting permanently.' }
 
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Capacity, throughput and the shape of the barrel</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Three numbers that are never equal — <strong className="text-slate-200">capacity &gt; consumption &gt; throughput</strong> —
+        Three numbers that are never equal: <strong className="text-slate-200">capacity &gt; consumption &gt; throughput</strong>,
         and the gap between them is the utilisation rate that decides whether refining is a good business this year.
       </p>
 
@@ -94,7 +94,7 @@ export default function CapacityUtilisation() {
               </div>
               <div>
                 <div className="mb-1 flex justify-between font-mono text-xs">
-                  <span className="text-cyan-300">Throughput — what is actually run</span>
+                  <span className="text-cyan-300">Throughput, what is actually run</span>
                   <span className="font-bold tabular-nums text-cyan-300">{throughput.toFixed(1)} mb/d</span>
                 </div>
                 <div className="h-5 rounded bg-white/[0.06]">
@@ -178,7 +178,7 @@ export default function CapacityUtilisation() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         Click through the three regions and watch the gasoline bar shrink as the diesel bar grows. Same crude, different kit,
-        different slate — and the mismatch between what each region makes and what it burns is precisely what creates the
+        different slate. And the mismatch between what each region makes and what it burns is precisely what creates the
         product trade flows a desk arbitrages.
       </p>
     </div>

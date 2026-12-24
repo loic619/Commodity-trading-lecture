@@ -34,7 +34,7 @@ export default function ModulePage({ params }: Props) {
       <ModuleTabs activeSlug={slug} visible={unlockedSlugs()} />
 
       <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-6">
-        {/* Hero. The course is named; the module is NOT numbered — a number
+        {/* Hero. The course is named; the module is NOT numbered, a number
             would tell a student that the modules before it exist. */}
         <section className="animate-fade-up">
           <div className="flex flex-wrap items-center gap-3">
@@ -46,11 +46,11 @@ export default function ModulePage({ params }: Props) {
           </h2>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-400">
             {topics.length} sessions · {Math.round(totalMin / 60 * 10) / 10} hours of material. Work through lectures,
-            interactive tools and quizzes — read the whole module at a glance, then dive in.
+            interactive tools and quizzes, read the whole module at a glance, then dive in.
           </p>
         </section>
 
-        {/* Module objectives — what you will know after this module */}
+        {/* Module objectives, what you will know after this module */}
         <section className="mt-8">
           <div className="mb-4 flex items-center gap-3">
             <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-300">What you’ll know after this module</h3>

@@ -82,7 +82,7 @@ test('VoyageEstimator: freight follows flat × WS/100 × tonnes and TCE reacts t
 
 test('TankerCargoSystem: clicking a system explains it', () => {
   const { container } = render(<TankerCargoSystem />)
-  fireEvent.click(screen.getByRole('button', { name: 'IGS — inert gas' }))
+  fireEvent.click(screen.getByRole('button', { name: 'IGS, inert gas' }))
   expect(container.textContent).toContain('No working IGS, no berth')
   fireEvent.click(screen.getByRole('button', { name: 'Heating coils' }))
   expect(container.textContent).toContain('unpumpable')
@@ -96,7 +96,7 @@ test('TankerEquipment: hardware chips show the vetting reason', () => {
   expect(container.textContent).toContain('MEG4')
 })
 
-test('CapacityDraftNotions: three tabs — loadlines, salinity, tides', () => {
+test('CapacityDraftNotions: three tabs: loadlines, salinity, tides', () => {
   const { container } = render(<CapacityDraftNotions />)
   expect(container.textContent).toContain('deepest permitted: tropical zone AND fresh water')
   fireEvent.click(screen.getByRole('button', { name: 'Salinity' }))
@@ -140,6 +140,6 @@ test('DisputeLadder and TcTimeline render their key concepts', () => {
   expect(a.container.textContent).toContain('New York Convention')
   a.unmount()
   const b = render(<TcTimeline />)
-  fireEvent.click(screen.getByRole('button', { name: 'Redelivery — and overlap' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Redelivery, and overlap' }))
   expect(b.container.textContent).toContain('overlap')
 })

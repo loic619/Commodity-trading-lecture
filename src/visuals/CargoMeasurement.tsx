@@ -36,7 +36,7 @@ export function ShipShoreFigures() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Where the numbers every later claim references are made</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        The independent inspector — SGS, Intertek, Saybolt — is appointed jointly under the sale contract, measures shore tanks
+        The independent inspector (SGS, Intertek, Saybolt) is appointed jointly under the sale contract, measures shore tanks
         and meters, samples the cargo and issues the certificates. The ship measures too, and the two figures{' '}
         <strong className="text-slate-200">will not agree</strong>. What matters is by how much.
       </p>
@@ -89,7 +89,7 @@ export function ShipShoreFigures() {
         <div className="space-y-2.5">
           <div className={`rounded-xl border p-3.5 ${protest ? 'border-rose-500/50 bg-rose-500/[0.10]' : 'border-emerald-500/40 bg-emerald-500/[0.08]'}`}>
             <div className={`font-mono text-sm font-bold ${protest ? 'text-rose-300' : 'text-emerald-300'}`}>
-              {protest ? 'Outside tolerance — note of protest, on the spot' : 'Inside tolerance — no protest required'}
+              {protest ? 'Outside tolerance (note of protest, on the spot' : 'Inside tolerance) no protest required'}
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {protest
@@ -111,7 +111,7 @@ export function ShipShoreFigures() {
             </div>
             <p className="text-xs leading-relaxed text-slate-300">{SAMPLES[sample].v}</p>
             <p className="mt-2 border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-300">
-              <strong className="text-slate-100">Samples are evidence.</strong> Sealed, labelled and retained — because in a
+              <strong className="text-slate-100">Samples are evidence.</strong> Sealed, labelled and retained, because in a
               quality dispute at discharge, the load-port samples decide whether the cargo changed on board or was always
               off-spec. That is a very different conversation, and a very different payer.
             </p>
@@ -139,11 +139,11 @@ type Role = { key: string; name: string; what: string; consequence: string }
 const ROLES: Role[] = [
   {
     key: 'receipt', name: 'A receipt', what: 'For the cargo as loaded: quantity, apparent condition, and the date.',
-    consequence: 'The quantity on it is what the buyer pays for. If it disagrees with the ship’s figures the Master may sign under protest or clause the B/L — and a claused B/L usually breaks the letter of credit, which is why the pressure to sign clean is commercial and intense.',
+    consequence: 'The quantity on it is what the buyer pays for. If it disagrees with the ship’s figures the Master may sign under protest or clause the B/L, and a claused B/L usually breaks the letter of credit, which is why the pressure to sign clean is commercial and intense.',
   },
   {
     key: 'contract', name: 'Evidence of the contract of carriage', what: 'The terms on which the carrier holds and delivers the goods.',
-    consequence: 'It is evidence of the contract, not the contract itself — which matters when the B/L terms and the charter party disagree, and a third-party holder relies on the B/L.',
+    consequence: 'It is evidence of the contract, not the contract itself: which matters when the B/L terms and the charter party disagree, and a third-party holder relies on the B/L.',
   },
   {
     key: 'title', name: 'A document of title', what: 'The paper that IS the cargo. Endorse and deliver it and you have sold the goods afloat.',
@@ -153,9 +153,9 @@ const ROLES: Role[] = [
 
 const CHECKS = [
   { k: 'B/L figures vs ship’s figures', v: 'If they diverge, the Master signs under protest or clauses the B/L. Clean or claused is a commercial decision with a letter of credit attached.' },
-  { k: 'The B/L date', v: 'The shipment-period trigger in the sale contract. Backdating is fraud, full stop — and it is the request a young operator will eventually be asked to accommodate.' },
+  { k: 'The B/L date', v: 'The shipment-period trigger in the sale contract. Backdating is fraud, full stop. And it is the request a young operator will eventually be asked to accommodate.' },
   { k: 'Parties and destination', v: 'Consignee, notify party, and whether it reads "to order". Per the charterer’s instructions, IF consistent with the charter party and the mate’s receipts.' },
-  { k: 'Freight clause', v: 'Freight prepaid or freight collect — which decides whether the receiver can take delivery without paying the owner first.' },
+  { k: 'Freight clause', v: 'Freight prepaid or freight collect, which decides whether the receiver can take delivery without paying the owner first.' },
 ]
 
 export function BillOfLading() {
@@ -208,14 +208,14 @@ export function BillOfLading() {
         <div className="rounded-xl border border-violet-500/40 bg-violet-500/[0.08] p-3.5">
           <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-violet-300">e-Docs</div>
           <p className="text-xs leading-relaxed text-slate-300">
-            Electronic bills — Bolero, essDOCS, and now MLETR-based statutory regimes — replicate receipt, contract and title
+            Electronic bills (Bolero, essDOCS, and now MLETR-based statutory regimes) replicate receipt, contract and title
             cryptographically. That kills the courier lag which made{' '}
             <strong className="text-white">discharge against a letter of indemnity</strong> routine, and adoption is accelerating
             trade lane by trade lane.
           </p>
           <p className="mt-2 border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-300">
             The operator&apos;s job is unchanged: the <strong className="text-white">data</strong> on the document, paper or
-            digital, must be right at issue. Errors compound at every hand the document passes through — and a document of title
+            digital, must be right at issue. Errors compound at every hand the document passes through, and a document of title
             passes through a lot of hands.
           </p>
         </div>

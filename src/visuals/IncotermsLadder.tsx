@@ -43,8 +43,8 @@ const TERMS: Term[] = [
       { label: 'Insurance', who: 'buyer', note: 'not required of either party' },
       { label: 'Import clearance & duty', who: 'buyer' },
     ],
-    the: 'Risk and cost both end when the goods are handed to the buyer’s carrier — at the terminal, or loaded on the truck at the seller’s premises.',
-    trap: 'This is the term ICC actually recommends for containers, and almost nobody in coffee uses it. Under FOB the seller carries risk until the box is on board — but they lost physical control of it days earlier, at the container yard.',
+    the: 'Risk and cost both end when the goods are handed to the buyer’s carrier: at the terminal, or loaded on the truck at the seller’s premises.',
+    trap: 'This is the term ICC actually recommends for containers, and almost nobody in coffee uses it. Under FOB the seller carries risk until the box is on board. But they lost physical control of it days earlier, at the container yard.',
   },
   {
     key: 'fob', name: 'FOB', full: 'Free On Board', mode: 'sea', riskAt: 36, costTo: 36,
@@ -55,18 +55,18 @@ const TERMS: Term[] = [
       { label: 'Import clearance & duty', who: 'buyer' },
     ],
     the: 'Risk and cost both transfer once the goods are on board the vessel at the port of shipment. The buyer books and pays the freight.',
-    trap: 'The old “ship’s rail” test was retired in Incoterms 2010 — the criterion since then is ON BOARD. And FOB is formally a maritime bulk term: for containers ICC says use FCA, though coffee practice stubbornly keeps saying FOB.',
+    trap: 'The old “ship’s rail” test was retired in Incoterms 2010. the criterion since then is ON BOARD. And FOB is formally a maritime bulk term: for containers ICC says use FCA, though coffee practice stubbornly keeps saying FOB.',
   },
   {
     key: 'cfr', name: 'CFR', full: 'Cost and Freight', mode: 'sea', riskAt: 36, costTo: 72,
     duties: [
       { label: 'Export clearance', who: 'seller' },
       { label: 'Main carriage (freight)', who: 'seller', note: 'to the destination port' },
-      { label: 'Insurance', who: 'buyer', note: 'CFR requires none — this is the gap' },
+      { label: 'Insurance', who: 'buyer', note: 'CFR requires none: this is the gap' },
       { label: 'Import clearance & duty', who: 'buyer' },
     ],
     the: 'The seller pays freight all the way to the destination port, but risk still transfers on board at origin.',
-    trap: 'Cost and risk part ways here, and no insurance is required of anyone. A cargo lost mid-ocean is the BUYER’s loss, on a voyage the SELLER booked — and possibly with no policy behind it.',
+    trap: 'Cost and risk part ways here, and no insurance is required of anyone. A cargo lost mid-ocean is the BUYER’s loss, on a voyage the SELLER booked, and possibly with no policy behind it.',
   },
   {
     key: 'cif', name: 'CIF', full: 'Cost, Insurance and Freight', mode: 'sea', riskAt: 36, costTo: 72,
@@ -76,8 +76,8 @@ const TERMS: Term[] = [
       { label: 'Insurance', who: 'seller', note: 'minimum cover only (Clause C)' },
       { label: 'Import clearance & duty', who: 'buyer' },
     ],
-    the: 'CFR plus insurance: the seller pays freight AND insures the voyage — yet risk still transfers on board at origin.',
-    trap: 'Two traps. Risk transfers at origin even though the seller pays to destination — that split is the whole point of CIF. And CIF obliges only MINIMUM cover (Institute Cargo Clauses C); if you want all-risks you must say so in the contract.',
+    the: 'CFR plus insurance: the seller pays freight AND insures the voyage, yet risk still transfers on board at origin.',
+    trap: 'Two traps. Risk transfers at origin even though the seller pays to destination. That split is the whole point of CIF. And CIF obliges only MINIMUM cover (Institute Cargo Clauses C); if you want all-risks you must say so in the contract.',
   },
   {
     key: 'cip', name: 'CIP', full: 'Carriage and Insurance Paid To', mode: 'any', riskAt: 18, costTo: 100,
@@ -99,7 +99,7 @@ const TERMS: Term[] = [
       { label: 'Import clearance & duty', who: 'buyer', note: 'this is what “duty unpaid” means' },
     ],
     the: 'The seller delivers to a named place in the buyer’s country, ready for unloading. Risk runs with the goods the whole way.',
-    trap: '“Delivered” does not mean “cleared”. Import clearance and duty stay with the buyer — that is DAP versus DDP, and getting it wrong strands a cargo at customs.',
+    trap: '“Delivered” does not mean “cleared”. Import clearance and duty stay with the buyer. That is DAP versus DDP, and getting it wrong strands a cargo at customs.',
   },
 ]
 
@@ -130,7 +130,7 @@ export default function IncotermsLadder() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Incoterms — where cost stops, and where risk stops</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Incoterms, where cost stops, and where risk stops</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Every Incoterm answers two separate questions, and students collapse them into one. Pick a term and watch the two bars: for the
         C-terms they end in <strong className="text-slate-200">different places</strong>.
@@ -166,7 +166,7 @@ export default function IncotermsLadder() {
           </g>
         ))}
 
-        {/* the gap between the two transfer points — the whole lesson */}
+        {/* the gap between the two transfer points, the whole lesson */}
         {split && (
           <rect x={px(Math.min(term.riskAt, term.costTo))} y={Y_COST - 14} width={px(Math.max(term.riskAt, term.costTo)) - px(Math.min(term.riskAt, term.costTo))}
             height={Y_RISK - Y_COST + 28} fill={RISK} fillOpacity={0.08} />
@@ -202,7 +202,7 @@ export default function IncotermsLadder() {
 
         {split && (
           <text x={(px(term.riskAt) + px(term.costTo)) / 2} y={Y_RISK + 34} textAnchor="middle" fill="#fbbf24" fontSize={12} fontWeight="bold" className="font-mono">
-            cost and risk part ways — the seller pays for a voyage the buyer is carrying
+            cost and risk part ways. The seller pays for a voyage the buyer is carrying
           </text>
         )}
         {!split && (
@@ -215,7 +215,7 @@ export default function IncotermsLadder() {
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
           <div className="font-mono text-sm font-bold text-slate-100">
-            {term.name} — {term.full}
+            {term.name}, {term.full}
           </div>
           <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{term.the}</p>
           <div className="mt-3 space-y-1.5">
@@ -244,7 +244,7 @@ export default function IncotermsLadder() {
               <button type="button" onClick={() => setSel(term.key === 'fob' ? 'fca' : 'cip')} className="font-bold text-cyan-300 underline underline-offset-2">
                 {term.key === 'fob' ? 'FCA' : 'CIP'}
               </button>{' '}
-              instead — risk transfers when the box is handed to the carrier, which is when the seller actually loses control of it.
+              instead, risk transfers when the box is handed to the carrier, which is when the seller actually loses control of it.
             </p>
           )}
         </div>

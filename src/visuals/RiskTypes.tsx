@@ -22,13 +22,13 @@ const RISKS: Risk[] = [
   {
     key: 'counterparty', tag: '6a', label: 'Counterparty', color: '#f43f5e',
     owner: 'Credit & the trade finance desk',
-    definition: 'Your buyer or seller fails to perform — and they fail precisely when the price has moved against them, which is exactly when you need them most.',
+    definition: 'Your buyer or seller fails to perform. And they fail precisely when the price has moved against them, which is exactly when you need them most.',
     mitigation: [
       'Credit lines sized per counterparty and monitored daily',
       'Letters of credit (LC) confirmed by a bank you trust',
       'Trade credit insurance on the receivable',
       'Prepayment, or cash against documents, for weak names',
-      'Clearing — on the futures leg the clearing house replaces the name',
+      'Clearing: on the futures leg the clearing house replaces the name',
     ],
     realCase: 'Olive oil, 2023: suppliers on fixed-price forward contracts simply walked away when the market doubled. The contract was worth nothing more than the counterparty’s solvency.',
   },
@@ -38,7 +38,7 @@ const RISKS: Risk[] = [
     definition: 'Delays, vessel problems, port congestion, strikes, a closed canal. The cargo exists but it is not where the contract says it will be.',
     mitigation: [
       'Logistics clauses and realistic shipment windows in the contract',
-      'Robust charter party terms — laytime, demurrage, who pays for what',
+      'Robust charter party terms, laytime, demurrage, who pays for what',
       'Buffer stock at destination, and alternative routings costed in advance',
       'Freight booked as a cost AND tracked as an exposure',
     ],
@@ -47,21 +47,21 @@ const RISKS: Risk[] = [
   {
     key: 'quality', tag: '6c', label: 'Quality', color: '#34d399',
     owner: 'Operations & the lab',
-    definition: 'What arrives does not match the contract specification — moisture, defect count, screen size, foreign matter. You own goods you cannot deliver against your sale.',
+    definition: 'What arrives does not match the contract specification: moisture, defect count, screen size, foreign matter. You own goods you cannot deliver against your sale.',
     mitigation: [
       'Pre-shipment inspection by an independent surveyor',
       'Clear quality clauses with tolerances and price adjustments',
       'Arbitration mechanisms named in the contract (GCA, ECF)',
-      'Blending capacity at destination — the quality arbitrage, used defensively',
+      'Blending capacity at destination: the quality arbitrage, used defensively',
     ],
-    realCase: 'A parcel one defect-count over the Grade 2 line is not tenderable at the exchange, so the exchange floor under its differential disappears — and the discount is whatever the one buyer who wants it decides.',
+    realCase: 'A parcel one defect-count over the Grade 2 line is not tenderable at the exchange, so the exchange floor under its differential disappears. And the discount is whatever the one buyer who wants it decides.',
   },
   {
     key: 'geographic', tag: '6d', label: 'Geographic', color: '#22d3ee',
     owner: 'Origination & senior management',
     definition: 'Country-specific risk: export bans, FX controls that trap your money, infrastructure failure, instability at origin.',
     mitigation: [
-      'Diversified sourcing — never one origin for a critical volume',
+      'Diversified sourcing: never one origin for a critical volume',
       'Political risk insurance on pre-finance at origin',
       'Local entity and local banking relationships',
       'Caps on exposure per country, approved at board level',
@@ -78,11 +78,11 @@ const RISKS: Risk[] = [
       'Contract clauses allocating the cost of a new tariff or regulation',
       'Readiness for regimes like the EUDR, which reprice compliant and non-compliant coffee differently',
     ],
-    realCase: 'The EUDR splits one commodity into two markets — compliant and non-compliant — and the spread between them is a new, regulation-created differential.',
+    realCase: 'The EUDR splits one commodity into two markets, compliant and non-compliant, and the spread between them is a new, regulation-created differential.',
   },
   {
     key: 'price', tag: '6f', label: 'Price / differential', color: '#fbbf24',
-    owner: 'The trading desk — and only this one',
+    owner: 'The trading desk, and only this one',
     definition: 'The market moves against your unhedged tonnage. Hedge the flat price and what remains is the differential: smaller, but it is the one risk a physical desk is actually paid to carry.',
     mitigation: [
       'Futures hedging against the flat-price component',
@@ -100,9 +100,9 @@ export default function RiskTypes() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Six risks — and which desk owns each one</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Six risks, and which desk owns each one</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        Only the last of these is a market risk. The other five are run by people who are not traders — which is why the front office
+        Only the last of these is a market risk. The other five are run by people who are not traders, which is why the front office
         is the smallest part of the building. Click a risk.
       </p>
 

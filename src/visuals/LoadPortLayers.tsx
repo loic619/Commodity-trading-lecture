@@ -18,7 +18,7 @@ const PHYSICAL: Group[] = [
     key: 'facilities', name: 'Port facilities', color: '#22d3ee',
     items: [
       { k: 'Berth type', v: 'Sea berth or river berth; SBM/CBM buoy moorings against conventional jetties. Each has its own mooring crew, weather limits and approach.' },
-      { k: 'Berths and their cargo systems', v: 'How many, and what each one can actually handle — arms or hoses, their size, their pressure rating.' },
+      { k: 'Berths and their cargo systems', v: 'How many, and what each one can actually handle: arms or hoses, their size, their pressure rating.' },
       { k: 'Shore tankage and pumping', v: 'The shore’s capacity sets YOUR loading rate, not the ship’s. A ship that can load 8,000 m³/hr into a terminal that can deliver 4,000 loads at 4,000.' },
     ],
     lesson: 'The rate in the charter party is an allowance. The rate at the berth is a physical fact, and it is usually the shore’s.',
@@ -27,7 +27,7 @@ const PHYSICAL: Group[] = [
     key: 'mooring', name: 'Mooring arrangements', color: '#34d399',
     items: [
       { k: 'Terminal plan vs ship’s equipment', v: 'The winches and ropes from the fixture module, now against a specific jetty’s bollard layout and the terminal’s required pattern.' },
-      { k: 'Tugs', v: 'How many required, and — separately — how many are actually available on your dates.' },
+      { k: 'Tugs', v: 'How many required, and, separately, how many are actually available on your dates.' },
       { k: 'SBM operations', v: 'Dedicated crews, and daylight windows at many terminals. A night arrival at an SBM can simply wait for morning.' },
     ],
     lesson: 'Tug shortage and a missed tide window are two of the commonest berthing delays, and both are foreseeable from the port file.',
@@ -35,7 +35,7 @@ const PHYSICAL: Group[] = [
   {
     key: 'restrictions', name: 'Berth restrictions', color: '#a78bfa',
     items: [
-      { k: 'Maximum dimensions', v: 'LOA, beam, draft, displacement — and air draft under the loading gantries, which catches ships that pass every other test.' },
+      { k: 'Maximum dimensions', v: 'LOA, beam, draft, displacement, and air draft under the loading gantries, which catches ships that pass every other test.' },
       { k: 'WLTHC limits', v: 'What the arms can take at the manifold. A mismatch here stops the operation at the rail.' },
       { k: 'Operating windows', v: 'Daylight-only berthing, tide windows, and weather cut-offs on swell and wind speed.' },
     ],
@@ -48,7 +48,7 @@ const PHYSICAL: Group[] = [
       { k: 'Bars at river ports', v: 'A sill she must cross loaded, which can cap the lift well below the berth’s own draft limit.' },
       { k: 'Anchorage congestion', v: 'Where she waits, how long, and whether that waiting time counts.' },
     ],
-    lesson: 'The approach, not the berth, is frequently the binding constraint — and it is the one least often checked.',
+    lesson: 'The approach, not the berth, is frequently the binding constraint. And it is the one least often checked.',
   },
 ]
 
@@ -61,7 +61,7 @@ export function PortPhysicalLayer() {
       <div className="eyebrow mb-1 text-brand-cyan">By the time she tenders NOR there should be no physical surprises left</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         Every load port is a bundle of physical constraints, and the operator&apos;s tool is the{' '}
-        <strong className="text-slate-200">port information file</strong> — terminal regulations, port guides, the agent&apos;s
+        <strong className="text-slate-200">port information file</strong>: terminal regulations, port guides, the agent&apos;s
         pre-arrival questionnaire. Four groups to have mapped before arrival.
       </p>
 
@@ -99,12 +99,12 @@ type Admin = { key: string; name: string; color: string; items: string[]; stops:
 const ADMIN: Admin[] = [
   {
     key: 'clearing', name: 'Clearing', color: '#22d3ee',
-    items: ['Inward clearance and customs entry', 'Immigration', 'Free pratique — health clearance, historically the quarantine flag'],
+    items: ['Inward clearance and customs entry', 'Immigration', 'Free pratique: health clearance, historically the quarantine flag'],
     stops: 'Free pratique is usually granted by radio today, but NOR validity can hang on it. A NOR tendered before pratique can be challenged months later, and the challenge is about hours of laytime.',
   },
   {
     key: 'financial', name: 'Financial', color: '#34d399',
-    items: ['Port dues and agency fees', 'Advance funding — agents work on prepaid proforma disbursement accounts', 'Letter-of-credit conditions touching shipment dates and documents'],
+    items: ['Port dues and agency fees', 'Advance funding, agents work on prepaid proforma disbursement accounts', 'Letter-of-credit conditions touching shipment dates and documents'],
     stops: 'An unfunded agent is a ship that does not sail. This is the most avoidable delay in the whole port call and it still happens, because the funding sits with a different department from the operation.',
   },
   {
@@ -115,7 +115,7 @@ const ADMIN: Admin[] = [
 ]
 
 const WHO_PAYS = [
-  { k: 'Ship’s port costs', who: 'Owner', why: 'On a voyage charter they are inside the freight — the owner priced them when they quoted the WS level.' },
+  { k: 'Ship’s port costs', who: 'Owner', why: 'On a voyage charter they are inside the freight: the owner priced them when they quoted the WS level.' },
   { k: 'Cargo-side costs', who: 'Charterer', why: 'The costs that exist because of the cargo rather than the ship.' },
   { k: 'Taxes and dues "on cargo" vs "on vessel"', who: 'Contested', why: 'This is the middle ground, and the rider clause wording decides it. A dues line that could be read either way will be read both ways, by two parties, three months apart.' },
 ]
@@ -129,7 +129,7 @@ export function PortAdminLayer() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-1 text-brand-cyan">Paper stops a ship as surely as a draft restriction</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
-        The administrative layer runs in parallel with the physical one, and it is the one that catches people — because none of
+        The administrative layer runs in parallel with the physical one, and it is the one that catches people, because none of
         it is visible from the bridge.
       </p>
 

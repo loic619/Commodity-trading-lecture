@@ -9,12 +9,12 @@ import { useState } from 'react'
 type Tab = 'loadlines' | 'salinity' | 'tides'
 
 const MARKS: { key: string; label: string; note: string; dy: number; color: string }[] = [
-  { key: 'TF', label: 'TF — Tropical Fresh', note: 'deepest permitted: tropical zone AND fresh water', dy: -30, color: '#22d3ee' },
-  { key: 'F', label: 'F — Fresh', note: 'summer zone, fresh water (summer + FWA)', dy: -19, color: '#22d3ee' },
-  { key: 'T', label: 'T — Tropical', note: 'tropical zone, salt water (+1/48 of summer draft)', dy: -10, color: '#34d399' },
-  { key: 'S', label: 'S — Summer', note: 'the reference mark: summer zone, salt water', dy: 0, color: '#f59e0b' },
-  { key: 'W', label: 'W — Winter', note: 'winter zone (−1/48 of summer draft)', dy: 10, color: '#3b82f6' },
-  { key: 'WNA', label: 'WNA — Winter North Atlantic', note: 'small ships, North Atlantic in winter: shallower still', dy: 19, color: '#8b5cf6' },
+  { key: 'TF', label: 'TF: Tropical Fresh', note: 'deepest permitted: tropical zone AND fresh water', dy: -30, color: '#22d3ee' },
+  { key: 'F', label: 'F: Fresh', note: 'summer zone, fresh water (summer + FWA)', dy: -19, color: '#22d3ee' },
+  { key: 'T', label: 'T: Tropical', note: 'tropical zone, salt water (+1/48 of summer draft)', dy: -10, color: '#34d399' },
+  { key: 'S', label: 'S: Summer', note: 'the reference mark: summer zone, salt water', dy: 0, color: '#f59e0b' },
+  { key: 'W', label: 'W: Winter', note: 'winter zone (−1/48 of summer draft)', dy: 10, color: '#3b82f6' },
+  { key: 'WNA', label: 'WNA: Winter North Atlantic', note: 'small ships, North Atlantic in winter: shallower still', dy: 19, color: '#8b5cf6' },
 ]
 
 export default function CapacityDraftNotions() {
@@ -35,7 +35,7 @@ export default function CapacityDraftNotions() {
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="eyebrow text-brand-cyan">Load lines · salinity · charts &amp; tides — drawn</div>
+        <div className="eyebrow text-brand-cyan">Load lines · salinity · charts &amp; tides, drawn</div>
         <div className="flex gap-1.5">
           {([['loadlines', 'Load lines'], ['salinity', 'Salinity'], ['tides', 'Charts & tides']] as [Tab, string][]).map(([k, label]) => (
             <button key={k} type="button" onClick={() => setTab(k)}
@@ -64,10 +64,10 @@ export default function CapacityDraftNotions() {
           </svg>
           <div>
             <p className="text-xs leading-relaxed text-slate-400">
-              The Plimsoll disc and its comb are painted amidships — a MINIMUM-freeboard rule: each line is the deepest
+              The Plimsoll disc and its comb are painted amidships. A MINIMUM-freeboard rule: each line is the deepest
               legal waterline for a zone and season. The world&rsquo;s oceans are carved into <span className="text-slate-200">tropical,
               summer and winter zones</span> (with seasonal dates), and the governing mark for the voyage is the harshest
-              zone the ship will CROSS while loaded — a winter-zone passage caps the whole lift.
+              zone the ship will CROSS while loaded: a winter-zone passage caps the whole lift.
             </p>
             <div className="mt-2 space-y-1">
               {MARKS.map(m => (
@@ -85,7 +85,7 @@ export default function CapacityDraftNotions() {
         <div>
           <svg viewBox="0 0 560 150" className="w-full" style={{ maxHeight: '170px' }}>
             {[{ x0: 40, rho: 'Salt water · ρ 1.025', wl: 70, note: 'floats AT her summer mark', c: '#f59e0b' },
-              { x0: 300, rho: 'Fresh water · ρ 1.000', wl: 58, note: 'SAME weight — sinks deeper by the FWA', c: '#22d3ee' }].map((sc, i) => (
+              { x0: 300, rho: 'Fresh water · ρ 1.000', wl: 58, note: 'SAME weight: sinks deeper by the FWA', c: '#22d3ee' }].map((sc, i) => (
               <g key={i}>
                 <rect x={sc.x0 - 10} y={sc.wl} width={240} height={150 - sc.wl} fill="#0e7490" opacity="0.12" />
                 <line x1={sc.x0 - 10} y1={sc.wl} x2={sc.x0 + 230} y2={sc.wl} stroke={sc.c} strokeWidth="1" strokeDasharray="5 3" opacity="0.7" />
@@ -101,10 +101,10 @@ export default function CapacityDraftNotions() {
             ))}
           </svg>
           <p className="mt-2 text-xs leading-relaxed text-slate-400">
-            Fresh water is less buoyant, so the identical ship sits deeper — her summer mark goes UNDER water. That is
+            Fresh water is less buoyant, so the identical ship sits deeper. Her summer mark goes UNDER water. That is
             legal in the river: the <span className="text-slate-200">FWA (fresh water allowance ≈ displacement ÷ 4×TPC)</span> is
             exactly how far she may submerge the mark, because she RISES back to it on reaching the sea. Brackish water
-            interpolates via the <span className="text-slate-200">DWA</span>. Loading upriver, salinity is free cargo — the
+            interpolates via the <span className="text-slate-200">DWA</span>. Loading upriver, salinity is free cargo, the
             exercise below prices it in tonnes.
           </p>
         </div>
@@ -141,8 +141,8 @@ export default function CapacityDraftNotions() {
           <p className="mt-2 text-xs leading-relaxed text-slate-400">
             The chart gives depth at <span className="text-slate-200">datum</span> (a conservative low); the tide adds water
             on a predictable curve. The ship can only sail while <span className="text-slate-200">datum + tide ≥ draft + under-keel
-            clearance</span> — the green <span className="text-emerald-300">tide window</span>. Shrink the range and watch the
-            window close: deep-loaded sailings are BOOKED on these windows, and missing one costs a full tidal cycle —
+            clearance</span>: the green <span className="text-emerald-300">tide window</span>. Shrink the range and watch the
+            window close: deep-loaded sailings are BOOKED on these windows, and missing one costs a full tidal cycle,
             or the cargo that made the ship this deep.
           </p>
         </div>

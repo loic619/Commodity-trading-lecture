@@ -74,7 +74,7 @@ export const CC = {
   spread: 90,           // forward − nearby, now
   storagePerMonth: 5,   // $/t/month (the warehouse tariff)
   months: 2,            // storage/financing period to the second contract
-  financeRate: 0.08,    // 8% p.a. on the physical value
+  financeRate: 0.08,    // 8% p.a. On the physical value
   lots: 10,
   lotT: 10,
 }

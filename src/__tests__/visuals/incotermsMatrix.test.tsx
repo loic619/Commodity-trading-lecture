@@ -24,7 +24,7 @@ const ROW = {
   onCarriage: 8, unloading: 9,
 }
 
-describe('IncotermsMatrix — the obligations are right', () => {
+describe('IncotermsMatrix. The obligations are right', () => {
   test('EXW puts even export clearance on the buyer', () => {
     const { container } = render(<IncotermsMatrix />)
     const c = cellsFor(container, 'EXW')
@@ -55,7 +55,7 @@ describe('IncotermsMatrix — the obligations are right', () => {
     const insured = ['CIF', 'CIP']
     const notInsured = ['EXW', 'FCA', 'FAS', 'FOB', 'CPT', 'CFR', 'DAP', 'DPU', 'DDP']
     for (const t of insured) expect(cellsFor(container, t)[ROW.insurance]).toBe('S')
-    for (const t of notInsured) expect(cellsFor(container, t)[ROW.insurance]).toBe('—')
+    for (const t of notInsured) expect(cellsFor(container, t)[ROW.insurance]).toBe('·')
   })
 
   test('DDP is the only term where the seller clears import and pays duty', () => {
@@ -74,7 +74,7 @@ describe('IncotermsMatrix — the obligations are right', () => {
   })
 })
 
-describe('IncotermsMatrix — the lesson it is built to carry', () => {
+describe('IncotermsMatrix. The lesson it is built to carry', () => {
   test('CIF: the seller keeps paying after the risk has gone', () => {
     const { container } = render(<IncotermsMatrix />)
     // CIF is the default selection
@@ -84,7 +84,7 @@ describe('IncotermsMatrix — the lesson it is built to carry', () => {
     expect(text).toContain('MINIMUM cover only')
   })
 
-  test('CIP requires all-risks where CIF requires minimum — the examinable pair', () => {
+  test('CIP requires all-risks where CIF requires minimum: the examinable pair', () => {
     const { container } = render(<IncotermsMatrix />)
     fireEvent.click(screen.getByRole('button', { name: /^CIP/ }))
     expect(container.textContent).toContain('ALL-RISKS')

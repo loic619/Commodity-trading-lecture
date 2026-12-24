@@ -15,11 +15,11 @@ type Prod = { key: string; name: string; bblPerMt: number; quoted: string; note:
 
 const PRODUCTS: Prod[] = [
   { key: 'brent', name: 'Brent crude', bblPerMt: 7.55, quoted: '$/bbl worldwide', note: 'Crude is the easy one: everyone quotes it in dollars a barrel, everywhere.' },
-  { key: 'dubai', name: 'Dubai crude', bblPerMt: 7.30, quoted: '$/bbl worldwide', note: 'Heavier than Brent, so fewer barrels to the tonne — the conversion factor is itself a density measurement.' },
+  { key: 'dubai', name: 'Dubai crude', bblPerMt: 7.30, quoted: '$/bbl worldwide', note: 'Heavier than Brent, so fewer barrels to the tonne. The conversion factor is itself a density measurement.' },
   { key: 'naphtha', name: 'Naphtha', bblPerMt: 8.90, quoted: '$/MT', note: 'The lightest cut on the list and so the most barrels per tonne. Naphtha is quoted in tonnes almost everywhere, including Asia.' },
   { key: 'gasoline', name: 'Gasoline', bblPerMt: 8.33, quoted: '¢/gal in the US, $/MT in Europe', note: 'The product where the regional convention gap bites hardest: a US trader thinks in cents a gallon and a European one in dollars a tonne, for the identical cargo.' },
   { key: 'jet', name: 'Jet / kerosene', bblPerMt: 7.90, quoted: '$/bbl or $/MT, by region', note: 'Quoted in barrels in the US and the Gulf, tonnes in Europe. Jet cargoes cross those regions constantly, so the conversion is a daily habit.' },
-  { key: 'gasoil', name: 'Gas oil / diesel', bblPerMt: 7.45, quoted: '$/MT in Europe, ¢/gal in the US', note: 'The ICE Gasoil contract settles in $/MT while NYMEX ULSD settles in ¢/gal — the same molecule, two exchanges, two units.' },
+  { key: 'gasoil', name: 'Gas oil / diesel', bblPerMt: 7.45, quoted: '$/MT in Europe, ¢/gal in the US', note: 'The ICE Gasoil contract settles in $/MT while NYMEX ULSD settles in ¢/gal: the same molecule, two exchanges, two units.' },
   { key: 'fueloil', name: 'Fuel oil', bblPerMt: 6.35, quoted: '$/MT worldwide', note: 'The heaviest, so the fewest barrels per tonne. Fuel oil is a tonnes market everywhere, which is why bunker prices are always quoted per tonne.' },
 ]
 
@@ -27,7 +27,7 @@ const MARKETS = [
   { name: 'US Gulf & East Coast', unit: '¢/gallon', note: 'the gasoline and diesel benchmark markets' },
   { name: 'NWE / ARA', unit: '$/MT', note: 'Amsterdam–Rotterdam–Antwerp, the European barge hub' },
   { name: 'Mediterranean', unit: '$/MT', note: 'cargoes basis Italy, feeding Southern Europe and North Africa' },
-  { name: 'Asia-Pacific', unit: 'mixed', note: 'Singapore — $/bbl for some cuts, $/MT for fuel oil and naphtha' },
+  { name: 'Asia-Pacific', unit: 'mixed', note: 'Singapore: $/bbl for some cuts, $/MT for fuel oil and naphtha' },
 ]
 
 export default function ProductUnits() {
@@ -45,7 +45,7 @@ export default function ProductUnits() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The unit minefield — four markets, three conventions</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The unit minefield, four markets, three conventions</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Crude is <strong className="text-slate-200">$/bbl</strong> everywhere. Products are not: Europe quotes{' '}
         <strong className="text-slate-200">$/MT</strong>, the US quotes <strong className="text-slate-200">¢/gallon</strong>, and
@@ -130,7 +130,7 @@ export default function ProductUnits() {
               ))}
             </div>
             <p className="mt-2 border-t border-white/10 pt-2 text-xs leading-relaxed text-slate-300">
-              One tonne price, a <strong className="text-white">${(hi - lo).toFixed(2)}/bbl</strong> spread in what it means —
+              One tonne price, a <strong className="text-white">${(hi - lo).toFixed(2)}/bbl</strong> spread in what it means,
               purely because density differs. Lighter product, more barrels to the tonne, lower dollars per barrel. Quote the wrong
               factor on a 30,000 t cargo and the error is six figures.
             </p>

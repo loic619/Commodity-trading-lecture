@@ -100,8 +100,8 @@ export default function GpwCalculator() {
             </div>
             <p className="text-slate-400 mt-1.5 leading-relaxed">
               {positive
-                ? 'Positive margin — distilling this crude into products pays.'
-                : 'Negative margin — the crude costs more than its product slate is worth; runs get cut.'}
+                ? 'Positive margin, distilling this crude into products pays.'
+                : 'Negative margin. The crude costs more than its product slate is worth; runs get cut.'}
             </p>
           </div>
         </div>

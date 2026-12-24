@@ -29,10 +29,10 @@ test('a perfectly handled day closes at +$4,300', () => {
   expect(container.textContent).toContain('Overnight check')
   expect(screen.getByRole('button', { name: /17:30/ })).toBeEnabled()
   fireEvent.click(screen.getByRole('button', { name: /17:30/ }))
-  expect(container.textContent).toContain('EOD — desk report due')
+  expect(container.textContent).toContain('EOD, desk report due')
   fireEvent.click(screen.getByRole('button', { name: /06:30/ }))
   // Emails read like emails: signatures included
-  expect(container.textContent).toContain('Risk & Product Control — HCM Desk')
+  expect(container.textContent).toContain('Risk & Product Control, HCM Desk')
   best.forEach((r, i) => {
     pick(r)
     if (i < best.length - 1) fireEvent.click(screen.getByRole('button', { name: /Open next email/ }))
@@ -43,7 +43,7 @@ test('a perfectly handled day closes at +$4,300', () => {
   expect(text).toContain('Clean day')
 })
 
-test('a reply must be selected then SENT — one click never commits it', () => {
+test('a reply must be selected then SENT: one click never commits it', () => {
   const { container } = render(<TraderInbox />)
   // Selecting a reply does NOT reveal the feedback yet
   fireEvent.click(screen.getByRole('button', { name: /Cut 120 lots/ }))
@@ -80,11 +80,11 @@ test('answered emails can be revisited from the inbox list', () => {
 // Correct replies, matched on the date-INDEPENDENT part of each label so the
 // test passes whatever contract months today resolves to.
 const analystBest = [
-  /Confirmed — book is fully hedged/,
+  /Confirmed: book is fully hedged/,
   /Wire \$150,000/,
   /File both numbers/,
   /TENDER it into the expiring/,
-  /at market — the front, most nearby/,
+  /at market, the front, most nearby/,
   /find the cheapest exit/,
   /Cash-and-carry: take delivery/,
 ]
@@ -125,11 +125,11 @@ test('AnalystInbox: pre-market first, coffee break, then the market opens and re
   expect(text).toContain('Clean first day')
 })
 
-test('AnalystInbox: a market order walks the ask ladder — 10 lots at several prices', () => {
+test('AnalystInbox: a market order walks the ask ladder: 10 lots at several prices', () => {
   const { container } = render(<AnalystInbox />)
   fireEvent.click(screen.getAllByRole('button', { name: /Open the market/ })[0])
   fireEvent.click(screen.getByRole('button', { name: /15:45/ }))
-  pick(/at market — the front, most nearby/)
+  pick(/at market, the front, most nearby/)
   const text = container.textContent ?? ''
   // The confirmation shows the walk up the offer ladder, not one clean price
   expect(text).toContain('4 lots @ 2,997')
@@ -138,7 +138,7 @@ test('AnalystInbox: a market order walks the ask ladder — 10 lots at several p
   expect(text).toContain('slippage')
 })
 
-test('AnalystInbox: formatted replies — the cash-and-carry maths is spelled out', () => {
+test('AnalystInbox: formatted replies. The cash-and-carry maths is spelled out', () => {
   const { container } = render(<AnalystInbox />)
   // Open the market, then jump to the final decision email
   fireEvent.click(screen.getAllByRole('button', { name: /Open the market/ })[0])
@@ -170,7 +170,7 @@ test('AnalystInbox edit mode: the instructor can rewrite an email and its answer
   expect(container.textContent).toContain('CUSTOM SUBJECT ✎')
   expect(container.textContent).toContain('Reset edits (2)')
   // Playing it through shows the edited feedback
-  pick(/Confirmed — book is fully hedged/)
+  pick(/Confirmed: book is fully hedged/)
   expect(container.textContent).toContain('My own explanation.')
   // Reset restores the defaults
   fireEvent.click(screen.getByRole('button', { name: /Reset edits/ }))

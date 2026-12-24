@@ -83,8 +83,8 @@ export default function Black76Pricer() {
     const v = Math.round(n)
     return (v < 0 ? '−$' : '$') + Math.abs(v).toLocaleString('en-US')
   }
-  const n4 = (n: number) => (Number.isFinite(n) ? n.toFixed(4) : '—')
-  const n3 = (n: number) => (Number.isFinite(n) ? n.toFixed(3) : '—')
+  const n4 = (n: number) => (Number.isFinite(n) ? n.toFixed(4) : '·')
+  const n3 = (n: number) => (Number.isFinite(n) ? n.toFixed(3) : '·')
 
   // Premium against strike, so the crossing point is visible.
   const kLo = F * 0.6
@@ -103,9 +103,9 @@ export default function Black76Pricer() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">Black-76 — options on futures, Robusta $/t</div>
+      <div className="eyebrow mb-1 text-brand-cyan">Black-76: options on futures, Robusta $/t</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
-        The futures price already embeds carry, so no storage or yield terms appear — that is the whole difference from
+        The futures price already embeds carry, so no storage or yield terms appear. That is the whole difference from
         Black-Scholes. Move the inputs and watch the arithmetic, not just the answer.
       </p>
 
@@ -131,7 +131,7 @@ export default function Black76Pricer() {
             {/* discounted intrinsic: the gap up to the call curve is time value */}
             <path d={intrinsic} fill="none" stroke="#475569" strokeWidth={1.25} strokeDasharray="4 4" />
 
-            {/* F — where the curves must cross */}
+            {/* F, where the curves must cross */}
             <line x1={sx(F)} y1={MT} x2={sx(F)} y2={MT + PH} stroke="rgba(255,255,255,0.22)" strokeWidth={1} strokeDasharray="4 4" />
             <text x={sx(F)} y={MT - 6} textAnchor="middle" fill="#94a3b8" fontSize={10} className="font-mono">F</text>
 
@@ -148,11 +148,11 @@ export default function Black76Pricer() {
           </svg>
 
           <div className="mt-2 space-y-2.5 border-t border-white/10 pt-3">
-            <Slider label="F — futures price ($/t)" value={F} min={3000} max={6000} step={50} onChange={setF} display={usd(F)} />
-            <Slider label="K — strike ($/t)" value={K} min={3000} max={6000} step={50} onChange={setK} display={usd(K)} />
-            <Slider label="σ — implied volatility" value={sigma} min={0.1} max={0.8} step={0.01} onChange={setSigma} display={`${(sigma * 100).toFixed(0)}%`} />
-            <Slider label="T — time to expiry (years)" value={T} min={0.02} max={1.5} step={0.01} onChange={setT} display={`${T.toFixed(2)}y`} />
-            <Slider label="r — risk-free rate" value={r} min={0} max={0.1} step={0.005} onChange={setR} display={`${(r * 100).toFixed(1)}%`} />
+            <Slider label="F: futures price ($/t)" value={F} min={3000} max={6000} step={50} onChange={setF} display={usd(F)} />
+            <Slider label="K: strike ($/t)" value={K} min={3000} max={6000} step={50} onChange={setK} display={usd(K)} />
+            <Slider label="σ: implied volatility" value={sigma} min={0.1} max={0.8} step={0.01} onChange={setSigma} display={`${(sigma * 100).toFixed(0)}%`} />
+            <Slider label="T: time to expiry (years)" value={T} min={0.02} max={1.5} step={0.01} onChange={setT} display={`${T.toFixed(2)}y`} />
+            <Slider label="r: risk-free rate" value={r} min={0} max={0.1} step={0.005} onChange={setR} display={`${(r * 100).toFixed(1)}%`} />
           </div>
         </div>
 
@@ -193,7 +193,7 @@ export default function Black76Pricer() {
             <p className="mt-1.5 leading-relaxed text-slate-400">
               {Math.abs(F - K) < 1
                 ? 'At the money, K = F, so both sides are zero: the call and the put are worth exactly the same. That is not a coincidence, it is the parity relation.'
-                : 'Equal by construction, at every strike. Any deviation in the market is pure arbitrage — buy the cheap side, sell the dear one, hedge with the future.'}
+                : 'Equal by construction, at every strike. Any deviation in the market is pure arbitrage, buy the cheap side, sell the dear one, hedge with the future.'}
             </p>
           </div>
 
@@ -207,7 +207,7 @@ export default function Black76Pricer() {
               {Math.abs(F - K) < F * 0.02
                 ? <>Within a few dollars of the model&apos;s {usd(m.call)}. Learn this one: it lets you price an at-the-money option in
                   your head and catch a broker&apos;s fat finger before you hit the bid.</>
-                : <>This approximation is for at-the-money options only — slide K back to F to see it bite.</>}
+                : <>This approximation is for at-the-money options only: slide K back to F to see it bite.</>}
             </p>
           </div>
 
@@ -215,7 +215,7 @@ export default function Black76Pricer() {
             <div className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-violet-300">Quoted in price, traded in vol</div>
             <p className="text-xs leading-relaxed text-slate-300">
               Implied volatility is the σ that makes this formula match the premium the market is actually showing. Run the model
-              backwards and σ is the only unknown — which is why desks quote options in vol, not dollars. And the σ is not one number:
+              backwards and σ is the only unknown, which is why desks quote options in vol, not dollars. And the σ is not one number:
               commodity surfaces <strong className="text-white">smile and skew</strong>, and in coffee out-of-the-money{' '}
               <strong className="text-white">calls</strong> usually carry the higher vol, because the market pays up for frost and
               drought tail risk. The smile is the market pricing what Black&apos;s lognormal world leaves out.

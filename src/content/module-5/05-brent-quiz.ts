@@ -14,10 +14,10 @@ const topic: Topic = {
           'Basis / differential risk between Dated Forties and the Brent futures contract',
           'Flat-price risk on crude',
           'Counterparty credit risk on the exchange',
-          'No risk remains — the hedge is perfect',
+          'No risk remains: the hedge is perfect',
         ],
         correctIndex: 0,
-        explanation: 'The futures hedge neutralises flat price, but not the gap between Dated Forties and Brent futures. The residual is basis/differential risk (plus some timing risk) — exactly what DFLs, CFDs and swaps exist to manage.',
+        explanation: 'The futures hedge neutralises flat price, but not the gap between Dated Forties and Brent futures. The residual is basis/differential risk (plus some timing risk): exactly what DFLs, CFDs and swaps exist to manage.',
       },
       {
         id: 'q2',
@@ -43,7 +43,7 @@ const topic: Topic = {
         question: 'In the fuel-oil swap example, the floating average settled at $653.25 vs a fixed $630.00 over 5,000 MT. Who pays whom, and how much?',
         options: [
           'Buyer pays seller $116,250',
-          'No payment — they net to zero',
+          'No payment: they net to zero',
           'Seller pays buyer $23,250',
           'Seller (sold fixed) pays buyer $116,250',
         ],

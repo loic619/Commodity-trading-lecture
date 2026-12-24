@@ -15,17 +15,17 @@ const SCEN: Record<Scen, {
   clean: {
     label: 'Clean discharge', color: '#34d399', hours: 22,
     psi: h => 102 + 6 * Math.sin(h / 3),
-    verdict: 'Cargo out in 22 hours at warranted pressure: no excess time, nothing to allocate. The log still gets signed — a clean voyage file is what makes the next dispute winnable.',
+    verdict: 'Cargo out in 22 hours at warranted pressure: no excess time, nothing to allocate. The log still gets signed. A clean voyage file is what makes the next dispute winnable.',
   },
   shore: {
     label: 'Shore restricts', color: '#f59e0b', hours: 34,
     psi: h => (h > 8 && h < 26 ? 104 : 100 + 4 * Math.sin(h / 2)),
-    verdict: 'The terminal limited the rate (long lines, tanks nearly full) while the SHIP HELD ≥100 psi at the manifold throughout — the warranty is satisfied. The 10 excess hours count as laytime/demurrage: CHARTERER/receiver pays. Weapon: the hourly pumping log + the Master’s note of protest recording the restriction.',
+    verdict: 'The terminal limited the rate (long lines, tanks nearly full) while the SHIP HELD ≥100 psi at the manifold throughout: the warranty is satisfied. The 10 excess hours count as laytime/demurrage: CHARTERER/receiver pays. Weapon: the hourly pumping log + the Master’s note of protest recording the restriction.',
   },
   ship: {
     label: 'Ship underperforms', color: '#f43f5e', hours: 34,
     psi: h => (h > 6 ? 62 + 8 * Math.sin(h / 2.5) : 96),
-    verdict: 'No shore restriction, but the pumps could not hold the warranted pressure: the warranty is BREACHED. The 10 excess hours are the OWNER’s — deducted from laytime, demurrage claims for them fail — and liquid ROB left on board opens a shortage claim on top. Weapon (for receivers): the same log, plus the absence of any restriction letter.',
+    verdict: 'No shore restriction, but the pumps could not hold the warranted pressure: the warranty is BREACHED. The 10 excess hours are the OWNER’s (deducted from laytime, demurrage claims for them fail) and liquid ROB left on board opens a shortage claim on top. Weapon (for receivers): the same log, plus the absence of any restriction letter.',
   },
 }
 
@@ -41,7 +41,7 @@ export default function PumpingPressure() {
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="eyebrow text-brand-cyan">The pumping warranty — 24 h OR 100 psi</div>
+        <div className="eyebrow text-brand-cyan">The pumping warranty: 24 h OR 100 psi</div>
         <div className="flex gap-1.5">
           {(Object.keys(SCEN) as Scen[]).map(k => (
             <button key={k} type="button" onClick={() => setScen(k)}
@@ -77,19 +77,19 @@ export default function PumpingPressure() {
         <text x={X0 - 6} y={yP(100) - 26} textAnchor="end" fill="#64748b" fontSize="7" fontFamily="monospace" transform={`rotate(-90 ${X0 - 6} ${yP(100) - 26})`}>manifold psi</text>
         {s.hours > 24 && (
           <text x={(xH(24) + xH(s.hours)) / 2} y={Y0 + 12} textAnchor="middle" fill={s.color} fontSize="7.5" fontFamily="monospace" fontWeight="bold">
-            {s.hours - 24} h excess — whose?
+            {s.hours - 24} h excess, whose?
           </text>
         )}
       </svg>
 
       <div className="mt-2 rounded-xl border p-3" style={{ borderColor: s.color + '55', backgroundColor: s.color + '0d' }}>
-        <div className="font-mono text-xs font-bold" style={{ color: s.color }}>{s.label} — {s.hours} h total</div>
+        <div className="font-mono text-xs font-bold" style={{ color: s.color }}>{s.label}, {s.hours} h total</div>
         <p className="mt-1 text-xs leading-relaxed text-slate-300">{s.verdict}</p>
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
         Every hour of a slow discharge is silently allocated by a pressure gauge: read the warranty as an either/or,
-        and win the allocation DURING the operation — with an hourly pumping log signed by both sides — not in the
+        and win the allocation DURING the operation, with an hourly pumping log signed by both sides, not in the
         claims correspondence afterwards.
       </p>
     </div>

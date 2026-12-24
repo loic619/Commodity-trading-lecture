@@ -20,42 +20,42 @@ const STEPS: Step[] = [
     tag: 'The final consumer buys SPOT',
     color: '#22d3ee',
     diagram: 'retail',
-    body: 'A consumer buys a pack of coffee today, at the price printed on it. So the goods must physically BE on the shelf, with a known purchase cost, before any selling price can be displayed. And a supermarket cannot reprice its shelves every morning: it negotiates huge volumes for a long period — six months, a year — at a FIXED price.',
+    body: 'A consumer buys a pack of coffee today, at the price printed on it. So the goods must physically BE on the shelf, with a known purchase cost, before any selling price can be displayed. And a supermarket cannot reprice its shelves every morning: it negotiates huge volumes for a long period (six months, a year) at a FIXED price.',
   },
   {
     title: 'The factory inherits a fixed price',
     tag: 'Sell fixed → buy fixed',
     color: '#3b82f6',
     diagram: 'factory',
-    body: 'The manufacturer has now SOLD a year of production at a flat price. Whatever it pays for its raw material, the revenue side is frozen. The only rational answer is symmetry: if you sold flat, you must buy flat — cover the sale with a purchase at a known price, and the margin is locked.',
+    body: 'The manufacturer has now SOLD a year of production at a flat price. Whatever it pays for its raw material, the revenue side is frozen. The only rational answer is symmetry: if you sold flat, you must buy flat, cover the sale with a purchase at a known price, and the margin is locked.',
   },
   {
     title: 'But buying it all now creates a NEW risk',
     tag: 'The counterparty trap',
     color: '#f43f5e',
     diagram: 'trap',
-    body: 'Suppose the factory buys the whole year forward at a fixed price. Six months later the market has doubled. Its supplier is now committed to deliver at half the market — and the temptation to default, renegotiate or simply disappear becomes enormous. Buying too much, too early, at a fixed price does not remove risk: it converts price risk into COUNTERPARTY risk (the olive-oil lesson, in one sentence).',
+    body: 'Suppose the factory buys the whole year forward at a fixed price. Six months later the market has doubled. Its supplier is now committed to deliver at half the market, and the temptation to default, renegotiate or simply disappear becomes enormous. Buying too much, too early, at a fixed price does not remove risk: it converts price risk into COUNTERPARTY risk (the olive-oil lesson, in one sentence).',
   },
   {
     title: 'So separate the two decisions',
     tag: 'Volume now, price later',
     color: '#f59e0b',
     diagram: 'split',
-    body: 'The escape is to notice that a purchase contract does two things at once — it secures the GOODS and it sets the PRICE — and that they need not happen on the same day. Secure the volume now (the cargo is booked, the origin committed, the logistics planned) and fix the price later, ideally at the last minute, when the exposure is short and the counterparty has little incentive to walk away.',
+    body: 'The escape is to notice that a purchase contract does two things at once, it secures the GOODS and it sets the PRICE, and that they need not happen on the same day. Secure the volume now (the cargo is booked, the origin committed, the logistics planned) and fix the price later, ideally at the last minute, when the exposure is short and the counterparty has little incentive to walk away.',
   },
   {
     title: 'Dismantle the price into two components',
     tag: 'And you have just invented PTBF',
     color: '#34d399',
     diagram: 'ptbf',
-    body: 'To fix a price later you must first agree HOW it will be fixed. Split it in two: a FLOATING reference that anyone can observe and that moves every day (the futures price), plus a FIXED premium or discount against that reference for this particular coffee — origin, quality, port, timing. Sign the differential today, fix the futures leg later. That contract has a name: Price To Be Fixed — PTBF.',
+    body: 'To fix a price later you must first agree HOW it will be fixed. Split it in two: a FLOATING reference that anyone can observe and that moves every day (the futures price), plus a FIXED premium or discount against that reference for this particular coffee, origin, quality, port, timing. Sign the differential today, fix the futures leg later. That contract has a name: Price To Be Fixed, PTBF.',
   },
   {
     title: 'And the other end of the chain?',
     tag: 'The trader is the converter',
     color: '#8b5cf6',
     diagram: 'producer',
-    body: 'Producers have the mirror problem: fixed costs, a harvest that arrives all at once, and a strong preference to sell at a known price when production is finished. The factory wants to fix late; the producer wants to be paid now. The commodity trader stands between them, buying and selling in a form each side can accept — and in doing so converts a FLAT PRICE risk into a DIFFERENTIAL risk that it keeps and manages. That conversion is the business.',
+    body: 'Producers have the mirror problem: fixed costs, a harvest that arrives all at once, and a strong preference to sell at a known price when production is finished. The factory wants to fix late; the producer wants to be paid now. The commodity trader stands between them, buying and selling in a form each side can accept, and in doing so converts a FLAT PRICE risk into a DIFFERENTIAL risk that it keeps and manages. That conversion is the business.',
   },
 ]
 
@@ -123,11 +123,11 @@ function Diagram({ kind }: { kind: Step['diagram'] }) {
 
       {kind === 'split' && (
         <g>
-          <Box x={150} y={16} w={220} h={40} label="ONE CONTRACT — two decisions" color="#94a3b8" />
+          <Box x={150} y={16} w={220} h={40} label="ONE CONTRACT, two decisions" color="#94a3b8" />
           <Arrow x1={210} y1={58} x2={130} y2={84} />
           <Arrow x1={310} y1={58} x2={390} y2={84} />
-          <Box x={30} y={88} w={190} h={48} label="SECURE THE VOLUME" sub="now — cargo, origin, logistics" color="#34d399" />
-          <Box x={300} y={88} w={190} h={48} label="FIX THE PRICE" sub="later — at the last minute" color="#f59e0b" />
+          <Box x={30} y={88} w={190} h={48} label="SECURE THE VOLUME" sub="now: cargo, origin, logistics" color="#34d399" />
+          <Box x={300} y={88} w={190} h={48} label="FIX THE PRICE" sub="later: at the last minute" color="#f59e0b" />
         </g>
       )}
 
@@ -136,7 +136,7 @@ function Diagram({ kind }: { kind: Step['diagram'] }) {
           <Box x={170} y={12} w={180} h={38} label="INVOICE PRICE" color="#e2e8f0" />
           <Arrow x1={230} y1={52} x2={140} y2={76} />
           <Arrow x1={290} y1={52} x2={380} y2={76} />
-          <Box x={26} y={80} w={200} h={52} label="FLOATING REFERENCE" sub="the futures price — moves daily" color="#3b82f6" />
+          <Box x={26} y={80} w={200} h={52} label="FLOATING REFERENCE" sub="the futures price, moves daily" color="#3b82f6" />
           <Box x={296} y={80} w={200} h={52} label="FIXED DIFFERENTIAL" sub="origin · quality · port · timing" color="#34d399" />
           <text x={260} y={70} textAnchor="middle" fill={C.ink} fontSize="11" fontFamily="monospace" fontWeight="bold">=</text>
           <text x={260} y={146} textAnchor="middle" fill="#34d399" fontSize="9.5" fontFamily="monospace" fontWeight="bold">fixed LATER  +  agreed TODAY   →   Price To Be Fixed</text>
@@ -164,7 +164,7 @@ export default function PtbfInvention() {
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="eyebrow text-brand-cyan">Inventing the PTBF contract — step by step</div>
+        <div className="eyebrow text-brand-cyan">Inventing the PTBF contract, step by step</div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setI(n => Math.max(0, n - 1))} disabled={i === 0}
             className={`chip !py-0.5 font-mono text-xs ${i === 0 ? 'cursor-not-allowed opacity-40' : 'cursor-pointer hover:border-white/30'}`}>← Prev</button>
@@ -196,7 +196,7 @@ export default function PtbfInvention() {
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
         Nobody designed PTBF in a committee: it falls out of the constraints. A shelf that cannot reprice forces a fixed
-        sale; a fixed sale forces a fixed purchase; a fixed purchase taken too early creates default risk — and the only
+        sale; a fixed sale forces a fixed purchase; a fixed purchase taken too early creates default risk, and the only
         way out is to buy the goods now and the price later. Everything else in this course is machinery serving that
         one idea.
       </p>

@@ -187,35 +187,35 @@ export default function RollYield() {
         }`}>
           {contango && pos === 'long' ? (
             <>
-              <div className="font-bold mb-1 text-rose-400">CONTANGO × LONG — the roll taxes you</div>
+              <div className="font-bold mb-1 text-rose-400">CONTANGO × LONG, the roll taxes you</div>
               every month you sell the cheap expiring contract and buy the dearer next one: the curve charges the long rent for holding paper barrels. This is why long-only index investors underperform spot in contango (the oil ETF USO in 2020’s super-contango is the textbook casualty)
             </>
           ) : contango && pos === 'short' ? (
             <>
-              <div className="font-bold mb-1 text-emerald-400">CONTANGO × SHORT — the roll pays you</div>
-              the mirror image: each month you buy back the expiring contract cheap and re-sell the next one dear, collecting the carry. In a contango market the roll works FOR the short — one reason producers’ rolling short hedges sit comfortably in contango
+              <div className="font-bold mb-1 text-emerald-400">CONTANGO × SHORT: the roll pays you</div>
+              the mirror image: each month you buy back the expiring contract cheap and re-sell the next one dear, collecting the carry. In a contango market the roll works FOR the short. One reason producers’ rolling short hedges sit comfortably in contango
             </>
           ) : backwardation && pos === 'long' ? (
             <>
-              <div className="font-bold mb-1 text-emerald-400">BACKWARDATION × LONG — the roll pays you</div>
-              rolling down the inverted curve pays the long: you keep re-buying the next contract at a discount and it converges UP to spot — the backwardated market pays holders of the front
+              <div className="font-bold mb-1 text-emerald-400">BACKWARDATION × LONG: the roll pays you</div>
+              rolling down the inverted curve pays the long: you keep re-buying the next contract at a discount and it converges UP to spot. The backwardated market pays holders of the front
             </>
           ) : backwardation && pos === 'short' ? (
             <>
-              <div className="font-bold mb-1 text-rose-400">BACKWARDATION × SHORT — the roll taxes you</div>
-              the short keeps re-selling the next contract at a discount and watching it converge up: a rolling short hedge in backwardation pays the shortage premium away, month after month — this is the hedger’s cost of a tight market
+              <div className="font-bold mb-1 text-rose-400">BACKWARDATION × SHORT, the roll taxes you</div>
+              the short keeps re-selling the next contract at a discount and watching it converge up: a rolling short hedge in backwardation pays the shortage premium away, month after month. This is the hedger’s cost of a tight market
             </>
           ) : (
             <>
               <div className="font-bold mb-1 text-slate-300">FLAT CURVE</div>
-              with zero carry each roll is free — the strategy simply tracks spot, long or short
+              with zero carry each roll is free: the strategy simply tracks spot, long or short
             </>
           )}
         </div>
       </div>
 
       <p className="text-slate-500 text-xs font-mono mt-3">Spot never moved. The whole P&amp;L is the roll. Rule of thumb: <span className="text-emerald-400">backwardation favours the LONG</span>, <span className="text-rose-300">contango favours the SHORT</span>.</p>
-      <p className="text-slate-600 text-[10px] mt-1 leading-relaxed">Assumes the curve keeps its shape while each contract converges to spot — the pure roll-down case. In practice the realised roll yield also depends on how the curve itself moves between rolls.</p>
+      <p className="text-slate-600 text-[10px] mt-1 leading-relaxed">Assumes the curve keeps its shape while each contract converges to spot, the pure roll-down case. In practice the realised roll yield also depends on how the curve itself moves between rolls.</p>
     </div>
   )
 }

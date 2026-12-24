@@ -22,7 +22,7 @@ export const textDef = defineVisualText({
   broker: { label: 'Broker chip', value: 'broker · Marex, London' },
   step1: { label: 'Arrow ① label', value: '① the roaster calls the fix at the screen price' },
   step2: { label: 'Arrow ② label', value: '② EFP · his LONG 10 lots transfer @ 4,200' },
-  step2b: { label: 'Arrow ② sublabel', value: 'offsets the exporter’s SHORT — both futures books go flat' },
+  step2b: { label: 'Arrow ② sublabel', value: 'offsets the exporter’s SHORT: both futures books go flat' },
   step3: { label: 'Arrow ③ label', value: '③ 4,200 + 120 → the invoice' },
   docTitle: { label: 'Document · title', value: 'PTBF CONTRACT' },
   docSpec: { label: 'Document · spec line', value: '100 t robusta · Jan + $120 · buyer’s call' },
@@ -31,19 +31,19 @@ export const textDef = defineVisualText({
   docStamp: { label: 'Document · stamp', value: 'FIXED' },
   aAfter: {
     label: 'Exporter · after', multiline: true,
-    value: 'Futures flat — his short is offset by the roaster’s long via the EFP. Invoice fixed at 4,200 + 120 = $4,320/t; add the $300/t gain on the 4,500 hedge → $4,620/t net, as per PTBF.',
+    value: 'Futures flat. His short is offset by the roaster’s long via the EFP. Invoice fixed at 4,200 + 120 = $4,320/t; add the $300/t gain on the 4,500 hedge → $4,620/t net, as per PTBF.',
   },
   bAfter: {
     label: 'Roaster · after', multiline: true,
-    value: 'Futures flat — his long is delivered into the EFP. Purchase fixed at $4,320/t; the −$50/t on the 4,250 hedge makes $4,370/t effective — exactly what he locked in October (4,250 + 120).',
+    value: 'Futures flat. His long is delivered into the EFP. Purchase fixed at $4,320/t; the −$50/t on the 4,250 hedge makes $4,370/t effective: exactly what he locked in October (4,250 + 120).',
   },
   registered: {
     label: 'Registered note', multiline: true,
-    value: 'One transaction, negotiated privately through the broker and registered with the exchange at one agreed price (4,200): the roaster’s long and the exporter’s short offset each other, and the same number fixes the physical invoice — both legs crystallise simultaneously. No screen, no legging risk, no slippage between the legs.',
+    value: 'One transaction, negotiated privately through the broker and registered with the exchange at one agreed price (4,200): the roaster’s long and the exporter’s short offset each other, and the same number fixes the physical invoice, both legs crystallise simultaneously. No screen, no legging risk, no slippage between the legs.',
   },
   efs: {
     label: 'EFS note', multiline: true,
-    value: 'EFS — Exchange of Futures for Swaps — is the identical mechanism with the paper leg being an OTC swap position instead of futures: the physical deal is exchanged against a swap at an agreed level. Same purpose: both legs at one price, in one registered step.',
+    value: 'EFS, Exchange of Futures for Swaps, is the identical mechanism with the paper leg being an OTC swap position instead of futures: the physical deal is exchanged against a swap at an agreed level. Same purpose: both legs at one price, in one registered step.',
   },
 })
 
@@ -114,7 +114,7 @@ export default function EfpDiagram() {
           <line x1="214" y1="252" x2="330" y2="252" stroke="rgba(255,255,255,0.09)" strokeWidth="1" strokeDasharray="2 3" />
           <line x1="214" y1="264" x2="330" y2="264" stroke="rgba(255,255,255,0.09)" strokeWidth="1" strokeDasharray="2 3" />
 
-          {/* the price line — the blank the EFP fills */}
+          {/* the price line: the blank the EFP fills */}
           <text x="214" y="286" fill="#22d3ee" fontSize="8" fontFamily="monospace" fontWeight="bold">{t('docPriceLabel')}:</text>
           <text x="252" y="286" fill="#fbbf24" fontSize="11" fontFamily="monospace" fontWeight="bold">{t('docPriceValue')}</text>
           <text x="214" y="302" fill="#64748b" fontSize="7" fontFamily="monospace">= EFP 4,200 + differential 120</text>

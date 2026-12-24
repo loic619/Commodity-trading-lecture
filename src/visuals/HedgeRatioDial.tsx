@@ -9,7 +9,7 @@ import { useState } from 'react'
 
 const VOLUME = 1000      // t of physical the desk owns
 const LOT = 10           // t per London Robusta lot
-const BASIS_RISK = 30    // $/t typical adverse differential move — unaffected by the ratio
+const BASIS_RISK = 30    // $/t typical adverse differential move, unaffected by the ratio
 
 export default function HedgeRatioDial() {
   const [ratio, setRatio] = useState(100)
@@ -30,20 +30,20 @@ export default function HedgeRatioDial() {
 
   // Where the ratio sits against the commercial mandate.
   const verdict = ratio < 50
-    ? { text: 'Below any commercial mandate — this is a price view wearing a hedge costume.', color: '#f43f5e' }
+    ? { text: 'Below any commercial mandate. This is a price view wearing a hedge costume.', color: '#f43f5e' }
     : ratio < 70
       ? { text: 'Light. Defensible only with an explicit, approved bullish view on file.', color: '#f59e0b' }
       : ratio <= 100
         ? { text: 'The commercial range. Desks typically mandate 70–100% on committed volume.', color: '#34d399' }
-        : { text: 'Over-hedged — the excess lots are an outright short position, not protection.', color: '#f43f5e' }
+        : { text: 'Over-hedged. The excess lots are an outright short position, not protection.', color: '#f43f5e' }
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The coverage ratio — 1,000 t of physical Robusta</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The coverage ratio: 1,000 t of physical Robusta</div>
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         The hedge ratio is the share of your exposure you choose to cover.{' '}
         <strong className="text-slate-200">Hedge ratio = lots × lot size ÷ physical volume.</strong> Move the dial and watch what each
-        setting actually buys — and what it leaves behind.
+        setting actually buys, and what it leaves behind.
       </p>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.1fr]">
@@ -115,7 +115,7 @@ export default function HedgeRatioDial() {
                 <span className={`font-bold ${flatPnl >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{usd(flatPnl)}</span>
               </div>
               <div className="text-[11px] text-slate-500">
-                = the {open >= 0 ? 'open' : 'over-hedged'} {Math.abs(open).toLocaleString('en-US')} t × ${Math.abs(move)} — the covered
+                = the {open >= 0 ? 'open' : 'over-hedged'} {Math.abs(open).toLocaleString('en-US')} t × ${Math.abs(move)}, the covered
                 tonnage nets to zero by construction
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function HedgeRatioDial() {
               <span className="font-bold text-rose-300">{usd(basisPnl)}</span>
             </div>
             <p className="mt-1.5 leading-relaxed text-slate-400">
-              Hedging converts flat-price risk into basis risk — it does not remove risk. At 100% you have the{' '}
+              Hedging converts flat-price risk into basis risk: it does not remove risk. At 100% you have the{' '}
               <strong className="text-amber-200">most</strong> basis exposure, not the least.
             </p>
           </div>
@@ -136,10 +136,10 @@ export default function HedgeRatioDial() {
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
             <div className="mb-1.5 font-mono text-xs font-bold uppercase tracking-wide text-slate-200">The trade-off, in one line each</div>
             <ul className="space-y-1.5 text-xs leading-relaxed text-slate-300">
-              <li><strong className="text-cyan-300">100%</strong> — full flat-price protection, full basis risk, and full opportunity cost if the market rallies.</li>
-              <li><strong className="text-amber-300">50%</strong> — partial protection, and a deliberate speculative position in the other half.</li>
-              <li><strong className="text-rose-300">0%</strong> — outright. Not acceptable for a desk with real physical commitments.</li>
-              <li><strong className="text-slate-200">Above 100%</strong> — the excess is a naked short. This is the error the next section fixes with a proper ratio.</li>
+              <li><strong className="text-cyan-300">100%</strong>, full flat-price protection, full basis risk, and full opportunity cost if the market rallies.</li>
+              <li><strong className="text-amber-300">50%</strong>: partial protection, and a deliberate speculative position in the other half.</li>
+              <li><strong className="text-rose-300">0%</strong>, outright. Not acceptable for a desk with real physical commitments.</li>
+              <li><strong className="text-slate-200">Above 100%</strong>. The excess is a naked short. This is the error the next section fixes with a proper ratio.</li>
             </ul>
           </div>
         </div>

@@ -14,15 +14,15 @@ type Ev = {
 const EVENTS: Ev[] = [
   {
     key: 'delivery', name: 'Delivery', color: '#22d3ee', from: 0, to: 0,
-    note: 'The ship enters the charter at the agreed range/window. The independent ON-HIRE SURVEY records her condition and bunkers on board (BOD) — the charterer buys that fuel at the CP price. The meter starts here.',
+    note: 'The ship enters the charter at the agreed range/window. The independent ON-HIRE SURVEY records her condition and bunkers on board (BOD). The charterer buys that fuel at the CP price. The meter starts here.',
   },
   {
     key: 'hire1', name: 'Hire running', color: '#34d399', from: 0, to: 3.4,
-    note: 'Hire is payable IN ADVANCE (per 15 days or month), punctually: the classic forms give the owner a WITHDRAWAL right for late payment — softened by anti-technicality notices, but a missed payment in a rising market is how charterers lose ships.',
+    note: 'Hire is payable IN ADVANCE (per 15 days or month), punctually: the classic forms give the owner a WITHDRAWAL right for late payment, softened by anti-technicality notices, but a missed payment in a rising market is how charterers lose ships.',
   },
   {
     key: 'offhire1', name: 'Off-hire: breakdown', color: '#f43f5e', from: 3.4, to: 3.9,
-    note: 'Main-engine breakdown: the ship fails the charterer, so hire STOPS for the time (and bunkers) lost. The off-hire clause is a LIST read literally — an event not on it (congestion, charterer’s own delays) does not stop hire however inconvenient.',
+    note: 'Main-engine breakdown: the ship fails the charterer, so hire STOPS for the time (and bunkers) lost. The off-hire clause is a LIST read literally, an event not on it (congestion, charterer’s own delays) does not stop hire however inconvenient.',
   },
   {
     key: 'hire2', name: 'Hire running', color: '#34d399', from: 3.9, to: 7.2,
@@ -37,8 +37,8 @@ const EVENTS: Ev[] = [
     note: 'The charterer may only order a last voyage REASONABLY EXPECTED to redeliver within the period ("legitimate last voyage"). An order that could never make redelivery may be refused outright; a legitimate voyage that overruns anyway pays market rate for the overrun.',
   },
   {
-    key: 'redelivery', name: 'Redelivery — and overlap', color: '#22d3ee', from: 12, to: 12,
-    note: 'Back at the agreed range, like condition, OFF-HIRE SURVEY: the owner buys back the bunkers remaining (BOR) at CP prices — min/max quantities stop either side gaming a fuel-price move. Redeliver LATE (overlap) and the owner recovers at least MARKET rate for the overrun.',
+    key: 'redelivery', name: 'Redelivery, and overlap', color: '#22d3ee', from: 12, to: 12,
+    note: 'Back at the agreed range, like condition, OFF-HIRE SURVEY: the owner buys back the bunkers remaining (BOR) at CP prices, min/max quantities stop either side gaming a fuel-price move. Redeliver LATE (overlap) and the owner recovers at least MARKET rate for the overrun.',
   },
 ]
 
@@ -50,7 +50,7 @@ export default function TcTimeline() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">Twelve months on hire — every day on somebody&rsquo;s account</div>
+      <div className="eyebrow mb-3 text-brand-cyan">Twelve months on hire: every day on somebody&rsquo;s account</div>
 
       <svg viewBox="0 0 560 120" className="w-full" style={{ maxHeight: '140px' }}>
         {/* base bar */}

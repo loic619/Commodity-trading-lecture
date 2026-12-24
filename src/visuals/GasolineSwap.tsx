@@ -5,17 +5,17 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 export const textDef = defineVisualText({
   heading: { label: 'Heading', value: 'A real-life OTC swap: NWE gasoline' },
   sellerName: { label: 'Swap seller', value: 'TotalEnergies (TOTSA, Geneva desk)' },
-  sellerRole: { label: 'Seller role', value: 'Refiner — long physical gasoline production. Sells the swap: receives fixed, pays floating.' },
+  sellerRole: { label: 'Seller role', value: 'Refiner, long physical gasoline production. Sells the swap: receives fixed, pays floating.' },
   buyerName: { label: 'Swap buyer', value: 'NordFuel GmbH (German road-fuel distributor)' },
   buyerRole: { label: 'Buyer role', value: 'Buys gasoline all month at market. Buys the swap: pays fixed, receives floating.' },
   brokerName: { label: 'Broker', value: 'PVM Oil Associates, London' },
   brokerRole: { label: 'Broker role', value: 'Matches the two principals by phone/screen, never takes a position, earns ~$0.10/MT from each side.' },
-  index: { label: 'Index', value: 'Argus Eurobob oxy gasoline barges FOB ARA — monthly average' },
+  index: { label: 'Index', value: 'Argus Eurobob oxy gasoline barges FOB ARA, monthly average' },
   volume: { label: 'Volume', value: '5,000 MT' },
   period: { label: 'Period', value: 'February (cal-month)' },
   fixed: { label: 'Fixed price', value: '$780/MT' },
-  quote: { label: 'The broker call', multiline: true, value: '"Total offers Feb Eurobob barges at 780, 5 kt" — PVM broadcasts it to the market; NordFuel lifts the offer. Done. The trade is bilateral between the two principals under their ISDA master agreement; PVM drops out with its brokerage.' },
-  settlement: { label: 'Settlement walk-through', multiline: true, value: 'February’s Argus average prints $802/MT. Floating (802) > fixed (780), so Total pays NordFuel 22 × 5,000 = $110,000. Check both books: NordFuel paid ~802 for its physical all month, receives 22 back → net $780/MT, fixed as planned. Total sold its physical output at ~802, pays 22 away → net $780/MT: the refiner locked its selling value. Same machine as the futures hedge — but the index, size and period were negotiated, not standardised.' },
+  quote: { label: 'The broker call', multiline: true, value: '"Total offers Feb Eurobob barges at 780, 5 kt": PVM broadcasts it to the market; NordFuel lifts the offer. Done. The trade is bilateral between the two principals under their ISDA master agreement; PVM drops out with its brokerage.' },
+  settlement: { label: 'Settlement walk-through', multiline: true, value: 'February’s Argus average prints $802/MT. Floating (802) > fixed (780), so Total pays NordFuel 22 × 5,000 = $110,000. Check both books: NordFuel paid ~802 for its physical all month, receives 22 back → net $780/MT, fixed as planned. Total sold its physical output at ~802, pays 22 away → net $780/MT: the refiner locked its selling value. Same machine as the futures hedge. But the index, size and period were negotiated, not standardised.' },
   caption: { label: 'Caption', multiline: true, value: 'Names are real market participants used for realism; the terms are illustrative. Many such swaps are now given up for clearing (ICE/CME "swap futures"), which keeps the OTC flexibility but replaces bilateral credit risk with margin.' },
 })
 
@@ -26,7 +26,7 @@ export default function GasolineSwap() {
     <div className="glass mt-5 p-5 text-white">
       <div className="eyebrow mb-4">{t('heading')}</div>
 
-      {/* Who's who: principal — broker — principal */}
+      {/* Who's who: principal, broker, principal */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.05] p-3">
           <div className="font-mono text-xs font-bold text-amber-300">{t('sellerName')}</div>

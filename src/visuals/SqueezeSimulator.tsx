@@ -199,7 +199,7 @@ export default function SqueezeSimulator() {
           {/* Chart */}
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4" style={{ minHeight: '260px' }}>
             <div className="eyebrow mb-3">
-              Forward Curve — Spot to 6 Months
+              Forward Curve, Spot to 6 Months
             </div>
             <ResponsiveContainer width="100%" height={230}>
               <LineChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>

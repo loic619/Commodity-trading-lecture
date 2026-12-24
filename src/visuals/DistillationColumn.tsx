@@ -3,7 +3,7 @@
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'Crude oil — fractional distillation' },
+  heading: { label: 'Heading', value: 'Crude oil, fractional distillation' },
   tempTop: { label: 'Top temperature', value: '~150°C' },
   tempBottom: { label: 'Bottom temperature', value: '~370°C' },
   feedLabel: { label: 'Feed label', value: 'Heated crude feed' },
@@ -17,7 +17,7 @@ export const textDef = defineVisualText({
   p4Use: { label: 'Fraction 4 · use', value: 'Road transport, heating, power' },
   p5Name: { label: 'Fraction 5 · name', value: 'Atmospheric residue / Fuel oil' },
   p5Use: { label: 'Fraction 5 · use', value: 'Shipping, bitumen, further conversion' },
-  caption: { label: 'Caption', multiline: true, value: 'Lighter fractions boil off higher and cooler; the heavy residue stays at the bottom. Straight-run cuts are then treated (desulphurised), converted (cracking — FCC, hydrocracker, coker), modified (reforming, isomerisation), combined (alkylation) and blended to spec.' },
+  caption: { label: 'Caption', multiline: true, value: 'Lighter fractions boil off higher and cooler; the heavy residue stays at the bottom. Straight-run cuts are then treated (desulphurised), converted (cracking: FCC, hydrocracker, coker), modified (reforming, isomerisation), combined (alkylation) and blended to spec.' },
 })
 
 type Cut = { y: number; key: 'p1' | 'p2' | 'p3' | 'p4' | 'p5'; color: string }

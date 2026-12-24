@@ -22,12 +22,12 @@ const DANCE: Msg[] = [
   {
     from: 'charterer', label: 'Firm order', ws: null, dem: null,
     body: '80,000 t ± 5% MOLCO crude, Bonny → UKC, laycan 12–14 March, WS guide, 2.5% total commission.',
-    rule: 'The order opens the negotiation but commits to no price. Principals never speak directly — every message goes through the broker, which is what makes a reply time enforceable.',
+    rule: 'The order opens the negotiation but commits to no price. Principals never speak directly. Every message goes through the broker, which is what makes a reply time enforceable.',
   },
   {
     from: 'owner', label: 'Firm offer', ws: 135, dem: 50_000,
     body: 'WS135, Asbatankvoy, 72 hrs SHINC, demurrage $50,000 pdpr, reply 15:00.',
-    rule: 'FIRM means firm. The owner cannot trade against their own live offer until 15:00 — doing so is a reputation-ending move in a market where everyone fixes with everyone, repeatedly.',
+    rule: 'FIRM means firm. The owner cannot trade against their own live offer until 15:00, doing so is a reputation-ending move in a market where everyone fixes with everyone, repeatedly.',
   },
   {
     from: 'charterer', label: 'Counter', ws: 118, dem: 42_000,
@@ -47,7 +47,7 @@ const DANCE: Msg[] = [
   {
     from: 'owner', label: 'On subs', ws: 122, dem: 48_000,
     body: 'Accept WS122, demurrage $48,000, on subs charterer’s management + receivers, latest 17:00 tomorrow.',
-    rule: 'Main terms agreed, subject to approvals. There is no fixture yet — and there is no walking away for a better price either.',
+    rule: 'Main terms agreed, subject to approvals. There is no fixture yet. And there is no walking away for a better price either.',
   },
 ]
 
@@ -71,7 +71,7 @@ export default function OfferCounterLadder() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-1 text-brand-cyan">The dance has strict etiquette — and the etiquette is the substance</div>
+      <div className="eyebrow mb-1 text-brand-cyan">The dance has strict etiquette. And the etiquette is the substance</div>
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         One side is <strong className="text-slate-200">owner</strong> of M/T Meridian (open Rotterdam 8 March, TCE target
         $40,000/day); the other is <strong className="text-slate-200">charterer</strong> XYZ (budget WS115). The broker carries
@@ -109,7 +109,7 @@ export default function OfferCounterLadder() {
         <div className={`rounded-xl border p-3.5 ${m.from === 'owner' ? 'border-amber-500/45 bg-amber-500/[0.08]' : 'border-cyan-400/45 bg-cyan-400/[0.08]'}`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className={`font-mono text-sm font-bold ${m.from === 'owner' ? 'text-amber-300' : 'text-cyan-300'}`}>
-              {i + 1}. {m.from === 'owner' ? 'Owner' : 'Charterer'} — {m.label}
+              {i + 1}. {m.from === 'owner' ? 'Owner' : 'Charterer'}, {m.label}
             </span>
             <span className="font-mono text-[10px] text-slate-500">via the broker</span>
           </div>
@@ -150,7 +150,7 @@ export default function OfferCounterLadder() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         The question for the debrief: <strong className="text-slate-200">what did the best charterer concede that cost them
-        nothing?</strong> Usually the demurrage rate — they intend to load fast, so the days never arrive — traded against WS
+        nothing?</strong> Usually the demurrage rate (they intend to load fast, so the days never arrive) traded against WS
         points, which are cash on every single tonne. Same market, same ship, and the spread of agreed levels across the room is
         pure negotiation alpha.
       </p>

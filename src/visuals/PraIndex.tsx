@@ -13,14 +13,14 @@ import { useState } from 'react'
 type Deal = { time: string; px: number; vol: number; kind: 'bid' | 'offer' | 'trade'; inWindow: boolean; note?: string }
 
 const DEALS: Deal[] = [
-  { time: '14:48', px: 629.25, vol: 2000, kind: 'trade', inWindow: false, note: 'before the window — not assessable' },
+  { time: '14:48', px: 629.25, vol: 2000, kind: 'trade', inWindow: false, note: 'before the window, not assessable' },
   { time: '16:02', px: 630.50, vol: 5000, kind: 'trade', inWindow: true },
-  { time: '16:11', px: 631.00, vol: 1000, kind: 'bid', inWindow: true, note: 'a bid, not a trade — it bounds the assessment rather than setting it' },
+  { time: '16:11', px: 631.00, vol: 1000, kind: 'bid', inWindow: true, note: 'a bid, not a trade. It bounds the assessment rather than setting it' },
   { time: '16:18', px: 632.25, vol: 5000, kind: 'trade', inWindow: true },
-  { time: '16:24', px: 628.00, vol: 500, kind: 'trade', inWindow: true, note: 'a small, off-market clip — assessors weight it lightly or exclude it' },
+  { time: '16:24', px: 628.00, vol: 500, kind: 'trade', inWindow: true, note: 'a small, off-market clip: assessors weight it lightly or exclude it' },
   { time: '16:27', px: 632.00, vol: 10000, kind: 'trade', inWindow: true },
   { time: '16:29', px: 633.00, vol: 3000, kind: 'offer', inWindow: true },
-  { time: '17:05', px: 634.50, vol: 4000, kind: 'trade', inWindow: false, note: 'after the close — tomorrow’s assessment, not today’s' },
+  { time: '17:05', px: 634.50, vol: 4000, kind: 'trade', inWindow: false, note: 'after the close: tomorrow’s assessment, not today’s' },
 ]
 
 export default function PraIndex() {
@@ -41,13 +41,13 @@ export default function PraIndex() {
       <p className="mb-4 text-sm leading-relaxed text-slate-400">
         An index is not a number that exists in nature. It is a{' '}
         <strong className="text-slate-200">report of clearly assessable trades</strong> in a defined window, published by a Price
-        Reporting Agency — so the methodology is a term of your swap even though it appears nowhere in the contract.
+        Reporting Agency. So the methodology is a term of your swap even though it appears nowhere in the contract.
       </p>
 
       <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3.5">
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-mono text-xs font-bold uppercase tracking-wide text-slate-200">
-            The day&apos;s activity — FOB Barges 3.5% fuel oil
+            The day&apos;s activity: FOB Barges 3.5% fuel oil
           </span>
           <span className="font-mono text-[10px] text-slate-500">assessment window 16:00–16:30</span>
         </div>
@@ -113,7 +113,7 @@ export default function PraIndex() {
             </span>
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-            {d.note ?? 'A clean, in-window trade of representative size. This is what the assessor is looking for — and in a thin market there may be only one or two of them all day.'}
+            {d.note ?? 'A clean, in-window trade of representative size. This is what the assessor is looking for, and in a thin market there may be only one or two of them all day.'}
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export default function PraIndex() {
           </div>
           <p className="text-xs leading-relaxed text-slate-300">
             Tick and untick the exclusion box and watch the assessment move. Your swap settles against{' '}
-            <strong className="text-white">that number</strong> — so the window, the minimum clip size and the treatment of bids and
+            <strong className="text-white">that number</strong>, so the window, the minimum clip size and the treatment of bids and
             offers are all, in effect, terms of your contract. When a PRA changes its methodology, every swap settling against that
             index changes with it. That is why a methodology consultation is a market event.
           </p>

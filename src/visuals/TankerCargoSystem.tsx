@@ -11,33 +11,33 @@ type Sys = { key: string; name: string; color: string; what: string; bites: stri
 const SYSTEMS: Sys[] = [
   {
     key: 'segregations', name: 'Segregations', color: '#f59e0b',
-    what: 'Independent tank + line + pump groups. Here: segregation A (amber, tanks 1–3) and segregation B (cyan, tanks 4–6) — two grades that never share steel or pipe.',
-    bites: 'Sets how many parcels the ship can carry without contamination — the first question in products and chemicals. A "two-segregation" ship cannot load three grades.',
+    what: 'Independent tank + line + pump groups. Here: segregation A (amber, tanks 1–3) and segregation B (cyan, tanks 4–6): two grades that never share steel or pipe.',
+    bites: 'Sets how many parcels the ship can carry without contamination: the first question in products and chemicals. A "two-segregation" ship cannot load three grades.',
   },
   {
     key: 'coatings', name: 'Coatings', color: '#34d399',
     what: 'Epoxy (clean products) or zinc (chemicals) lining the tank steel; bare steel = crude service only.',
-    bites: 'Decides clean vs dirty trading. Loading dirty cargo into coated tanks means an expensive cleaning campaign — and re-approval — before going clean again.',
+    bites: 'Decides clean vs dirty trading. Loading dirty cargo into coated tanks means an expensive cleaning campaign, and re-approval, before going clean again.',
   },
   {
     key: 'heating', name: 'Heating coils', color: '#f43f5e',
     what: 'Steam or thermal-oil coils on the tank bottoms holding fuel oil, heavy crudes or bitumen at the instructed temperature.',
-    bites: 'Cargo allowed to cool sets solid: unpumpable at discharge, ROB claims, days of reheating. Heating instructions live in the CP — extra heating is billable if logged.',
+    bites: 'Cargo allowed to cool sets solid: unpumpable at discharge, ROB claims, days of reheating. Heating instructions live in the CP, extra heating is billable if logged.',
   },
   {
-    key: 'igs', name: 'IGS — inert gas', color: '#8b5cf6',
+    key: 'igs', name: 'IGS, inert gas', color: '#8b5cf6',
     what: 'Flue/generator gas (O₂ < 8%) fed along the deck main into every tank ullage, so the atmosphere above the cargo cannot burn.',
-    bites: 'Mandatory on crude carriers; the terminal verifies it BEFORE cargo ops. No working IGS, no berth — and COW at discharge requires it running.',
+    bites: 'Mandatory on crude carriers; the terminal verifies it BEFORE cargo ops. No working IGS, no berth, and COW at discharge requires it running.',
   },
   {
     key: 'venting', name: 'Venting / vapours (WVNS)', color: '#22d3ee',
     what: 'P/V valves and vent masts managing tank pressure as cargo and temperature move; vapour-return manifold where terminals take vapours ashore.',
-    bites: 'The vent lineup must respect segregation — a shared vent line contaminates as surely as a shared pump. Vapour-lock stoppages during loading burn laytime.',
+    bites: 'The vent lineup must respect segregation: a shared vent line contaminates as surely as a shared pump. Vapour-lock stoppages during loading burn laytime.',
   },
   {
     key: 'slops', name: 'Slops & pump stack', color: '#3b82f6',
     what: 'Slop tanks (aft) receive tank washings and line displacements; the pump room drives discharge through the bottom lines.',
-    bites: 'The pump stack sets discharge rate against shore back pressure — the pumping-warranty fight of the laden-passage module. Slop capacity loaded with cargo today is a grade-switch problem tomorrow.',
+    bites: 'The pump stack sets discharge rate against shore back pressure: the pumping-warranty fight of the laden-passage module. Slop capacity loaded with cargo today is a grade-switch problem tomorrow.',
   },
 ]
 
@@ -54,7 +54,7 @@ export default function TankerCargoSystem() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">Inside the hull — the cargo system, system by system</div>
+      <div className="eyebrow mb-3 text-brand-cyan">Inside the hull: the cargo system, system by system</div>
 
       <svg viewBox="0 0 560 210" className="w-full" style={{ maxHeight: '230px' }}>
         {/* hull outline */}

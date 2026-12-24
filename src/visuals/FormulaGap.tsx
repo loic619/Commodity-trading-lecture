@@ -43,7 +43,7 @@ export default function FormulaGap() {
       <p className="mb-3 text-sm leading-relaxed text-slate-400">
         Real cargoes do not price at a number. They price at{' '}
         <span className="font-mono text-slate-300">&ldquo;Dated Brent − $0.50, averaged over the five working days after the
-        B/L&rdquo;</span> — a figure nobody knows yet. Your futures hedge, meanwhile, is lifted at{' '}
+        B/L&rdquo;</span>: a figure nobody knows yet. Your futures hedge, meanwhile, is lifted at{' '}
         <strong className="text-slate-200">one price on one day</strong>.
       </p>
 
@@ -61,7 +61,7 @@ export default function FormulaGap() {
           <text key={d} x={sx(i)} y={MT + PH + 16} textAnchor="middle" fill="#64748b" fontSize={10} className="font-mono">{d}</text>
         ))}
 
-        {/* where the futures hedge was lifted — one line, one number */}
+        {/* where the futures hedge was lifted: one line, one number */}
         <line x1={ML} y1={sy(lift)} x2={ML + PW} y2={sy(lift)} stroke="#f59e0b" strokeWidth={2} />
         <text x={ML + PW + 6} y={sy(lift)} dominantBaseline="central" fill="#f59e0b" fontSize={10} className="font-mono">
           hedge {lift.toFixed(2)}
@@ -134,14 +134,14 @@ export default function FormulaGap() {
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {Math.abs(residual) < 0.05
-                ? 'Almost nothing — but that is luck, not hedging. You happened to lift the futures at very close to where the five-day average landed, and you could not have known that when you lifted it.'
+                ? 'Almost nothing. But that is luck, not hedging. You happened to lift the futures at very close to where the five-day average landed, and you could not have known that when you lifted it.'
                 : <>The average settled {usd(Math.abs(residual))} {residual > 0 ? 'above' : 'below'} the single price your hedge was
                   lifted at. On a 700,000 bbl cargo that is{' '}
                   <strong className="text-white">${Math.abs(residual * 700000).toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong>{' '}
                   that the futures leg simply did not cover.</>}
             </p>
             <p className="mt-2 border-t border-white/10 pt-2 font-mono text-[11px] text-slate-400">
-              high − low across the window: {spread.toFixed(2)} — the wider the window swings, the less a point can stand in for it
+              high − low across the window: {spread.toFixed(2)}, the wider the window swings, the less a point can stand in for it
             </p>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function FormulaGap() {
 
       <p className="mt-3 border-t border-white/5 pt-3 text-xs leading-relaxed text-slate-400">
         The futures contract did its job: it neutralised the <em>flat price</em>. What it cannot do is turn a point into an average,
-        or match Dated Brent to a futures month. <strong className="text-slate-200">Futures alone are not sufficient</strong> —
+        or match Dated Brent to a futures month. <strong className="text-slate-200">Futures alone are not sufficient</strong>:
         hedging crude properly is futures plus swaps, and the rest of this module is the toolkit for the gap you are looking at.
       </p>
     </div>

@@ -37,7 +37,7 @@ export default function NetworkExplosion() {
   return (
     <div className="glass mt-5 p-5 text-white">
       {/* ------------------------------------------------------------------ */}
-      {/* Part 1 — bilateral spaghetti vs one exchange                       */}
+      {/* Part 1: bilateral spaghetti vs one exchange                       */}
       {/* ------------------------------------------------------------------ */}
       <div className="eyebrow text-brand-cyan mb-3">{t('heading1')}</div>
 

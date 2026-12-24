@@ -3,8 +3,8 @@
 import { defineVisualText, useVisualText } from '@/lib/visualText'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Eyebrow · heading', value: 'Demurrage — who pays whom' },
-  caption: { label: 'Caption', multiline: true, value: 'Demurrage flows along the contractual chain — each party recovers from the next.' },
+  heading: { label: 'Eyebrow · heading', value: 'Demurrage, who pays whom' },
+  caption: { label: 'Caption', multiline: true, value: 'Demurrage flows along the contractual chain: each party recovers from the next.' },
   colBlank: { label: 'Column · blank header', value: '' },
   colPayor: { label: 'Column · payor header', value: 'Payor (gets the invoice)' },
   colPayee: { label: 'Column · payee header', value: 'Payee (sends the invoice)' },

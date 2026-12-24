@@ -19,22 +19,22 @@ const RUNGS: Rung[] = [
   {
     name: 'ENE / ENI', color: '#22d3ee', cost: 0.15, time: 0.2, binding: 0.2,
     who: 'A respected neutral (retired arbitrator, senior counsel)',
-    note: 'Early neutral evaluation: a non-binding read on the likely outcome — "you would probably lose on the NOR point" resets an unrealistic position cheaply. ENI engages the same neutral earlier and more actively, structuring the exchange before positions harden.',
+    note: 'Early neutral evaluation: a non-binding read on the likely outcome. "you would probably lose on the NOR point" resets an unrealistic position cheaply. ENI engages the same neutral earlier and more actively, structuring the exchange before positions harden.',
   },
   {
     name: 'Mediation', color: '#3b82f6', cost: 0.3, time: 0.3, binding: 0.35,
     who: 'A mediator shuttling between the parties',
-    note: 'A facilitated negotiation toward a settlement THE PARTIES write — confidential, fast, non-binding until signed. Often a mandatory tier in the clause (negotiate → mediate → arbitrate); refusing to mediate can carry costs consequences.',
+    note: 'A facilitated negotiation toward a settlement THE PARTIES write: confidential, fast, non-binding until signed. Often a mandatory tier in the clause (negotiate → mediate → arbitrate); refusing to mediate can carry costs consequences.',
   },
   {
     name: 'Arbitration', color: '#8b5cf6', cost: 0.7, time: 0.7, binding: 0.95,
     who: 'LMAA (London) · SMA (New York) · SCMA (Singapore)',
-    note: 'The maritime default: specialist tribunals, private awards, small-claims procedures for demurrage-sized amounts — and the New York Convention 1958 makes the award enforceable in 170+ states. The price: party-funded, near-final (almost no appeal on the merits).',
+    note: 'The maritime default: specialist tribunals, private awards, small-claims procedures for demurrage-sized amounts. And the New York Convention 1958 makes the award enforceable in 170+ states. The price: party-funded, near-final (almost no appeal on the merits).',
   },
   {
     name: 'Litigation', color: '#f43f5e', cost: 1, time: 1, binding: 0.95,
-    who: 'National courts — for shipping, mostly the English Commercial Court',
-    note: 'Public judgments that build precedent, strong interim remedies (freezing orders, arrest in support), the full appeal ladder — but slow, public, and only as enforceable abroad as treaties allow. Charter disputes rarely start here; B/L and casualty cases do.',
+    who: 'National courts: for shipping, mostly the English Commercial Court',
+    note: 'Public judgments that build precedent, strong interim remedies (freezing orders, arrest in support), the full appeal ladder, but slow, public, and only as enforceable abroad as treaties allow. Charter disputes rarely start here; B/L and casualty cases do.',
   },
 ]
 
@@ -50,7 +50,7 @@ export default function DisputeLadder() {
 
   return (
     <div className="glass mt-5 p-5 text-white">
-      <div className="eyebrow mb-3 text-brand-cyan">The escalation ladder — cost, time, bindingness</div>
+      <div className="eyebrow mb-3 text-brand-cyan">The escalation ladder, cost, time, bindingness</div>
 
       <div className="space-y-1.5">
         {RUNGS.map((rung, i) => (
@@ -71,13 +71,13 @@ export default function DisputeLadder() {
       </div>
 
       <div className="mt-2 rounded-xl border p-3" style={{ borderColor: r.color + '55', backgroundColor: r.color + '0d' }}>
-        <div className="font-mono text-xs font-bold" style={{ color: r.color }}>{r.name} — {r.who}</div>
+        <div className="font-mono text-xs font-bold" style={{ color: r.color }}>{r.name}, {r.who}</div>
         <p className="mt-1 text-xs leading-relaxed text-slate-300">{r.note}</p>
       </div>
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
         Proportionality is the skill: a $150k demurrage difference cannot rationally fund a $400k arbitration. Climb
-        only as high as the money justifies — and remember the parties will fix with each other again next month.
+        only as high as the money justifies, and remember the parties will fix with each other again next month.
       </p>
     </div>
   )

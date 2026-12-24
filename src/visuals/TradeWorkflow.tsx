@@ -9,7 +9,7 @@ import { defineVisualText, useVisualText } from '@/lib/visualText'
 type LaneKey = 'exchange' | 'front' | 'ops' | 'middle' | 'back' | 'treasury'
 
 export const textDef = defineVisualText({
-  heading: { label: 'Heading', value: 'One trade, every desk — the workflow of a single deal' },
+  heading: { label: 'Heading', value: 'One trade, every desk: the workflow of a single deal' },
   laneExchange: { label: 'Lane · exchange', value: 'BROKER / EXCHANGE' },
   laneFront: { label: 'Lane · front', value: 'FRONT OFFICE' },
   laneOps: { label: 'Lane · operations', value: 'OPERATIONS / LOGISTICS' },
@@ -17,22 +17,22 @@ export const textDef = defineVisualText({
   laneBack: { label: 'Lane · back', value: 'BACK OFFICE' },
   laneTreasury: { label: 'Lane · treasury', value: 'TREASURY' },
   t0: { label: 'Step 1 · title', value: 'Deal done' },
-  d0: { label: 'Step 1 · desc', multiline: true, value: 'The trader buys 200 t of physical coffee from the supplier — by phone, in two minutes. On a desk, a deal is DONE at the word: everything that follows exists to make that word safe.' },
+  d0: { label: 'Step 1 · desc', multiline: true, value: 'The trader buys 200 t of physical coffee from the supplier: by phone, in two minutes. On a desk, a deal is DONE at the word: everything that follows exists to make that word safe.' },
   t1: { label: 'Step 2 · title', value: 'Hedge executed' },
   d1: { label: 'Step 2 · desc', multiline: true, value: 'Sell 20 lots through the broker; the clearing house steps between buyer and seller. The desk is flat before the coffee is even weighed.' },
   t2: { label: 'Step 3 · title', value: 'Deal capture & limits' },
-  d2: { label: 'Step 3 · desc', multiline: true, value: 'Both legs are booked in the system within minutes and checked against position and credit limits. An unbooked trade is invisible risk — the first thing middle office hunts every day.' },
+  d2: { label: 'Step 3 · desc', multiline: true, value: 'Both legs are booked in the system within minutes and checked against position and credit limits. An unbooked trade is invisible risk: the first thing middle office hunts every day.' },
   t3: { label: 'Step 4 · title', value: 'Confirmation matching' },
   d3: { label: 'Step 4 · desc', multiline: true, value: 'The broker’s recap is matched line by line against the booked ticket; the supplier contract is confirmed in writing. A mismatch caught today costs nothing; caught at settlement, it costs real money.' },
   t4: { label: 'Step 5 · title', value: 'Margin & financing' },
-  d4: { label: 'Step 5 · desc', multiline: true, value: 'Initial margin is wired to the clearing member, the variation-margin line is reserved, and the physical purchase is financed. No cash, no trade — treasury keeps the hedge alive.' },
+  d4: { label: 'Step 5 · desc', multiline: true, value: 'Initial margin is wired to the clearing member, the variation-margin line is reserved, and the physical purchase is financed. No cash, no trade, treasury keeps the hedge alive.' },
   t5: { label: 'Step 6 · title', value: 'Physical execution' },
-  d5: { label: 'Step 6 · desc', multiline: true, value: 'The execution & logistics desk turns the contract into a moving cargo: trucking from Dak Lak, container stuffing, vessel space HCM → Antwerp, the warehouse slot. This is the classic graduate entry point — and the desk trusts traders who have done it.' },
+  d5: { label: 'Step 6 · desc', multiline: true, value: 'The execution & logistics desk turns the contract into a moving cargo: trucking from Dak Lak, container stuffing, vessel space HCM → Antwerp, the warehouse slot. This is the classic graduate entry point. And the desk trusts traders who have done it.' },
   t6: { label: 'Step 7 · title', value: 'Contracts & documents' },
-  d6: { label: 'Step 7 · desc', multiline: true, value: 'From what operations executed, back office cuts the paper: shipping instructions, quality and phytosanitary certificates, the bill of lading, the invoice — the documents that get the desk paid.' },
+  d6: { label: 'Step 7 · desc', multiline: true, value: 'From what operations executed, back office cuts the paper: shipping instructions, quality and phytosanitary certificates, the bill of lading, the invoice. The documents that get the desk paid.' },
   t7: { label: 'Step 8 · title', value: 'EOD: P&L & position report' },
   d7: { label: 'Step 8 · desc', multiline: true, value: 'The book is marked to market, decomposed flat / basis / costs, and signed off by the desk head against independent middle-office marks. The report is the product.' },
-  caption: { label: 'Closing caption', multiline: true, value: 'Eight touches, five departments, one trade — and only ONE of the eight is the part outsiders call “trading.” Every other touch is a paid role, an entry point, and a control: the desk head signs a P&L that middle office marked, on a cargo operations physically moved, against confirmations back office matched, funded by cash treasury moved.' },
+  caption: { label: 'Closing caption', multiline: true, value: 'Eight touches, five departments, one trade, and only ONE of the eight is the part outsiders call “trading.” Every other touch is a paid role, an entry point, and a control: the desk head signs a P&L that middle office marked, on a cargo operations physically moved, against confirmations back office matched, funded by cash treasury moved.' },
 })
 
 const LANE_COLOR: Record<LaneKey, string> = {

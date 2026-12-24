@@ -36,7 +36,7 @@ export default function Home() {
             <span className="text-gradient">Lectures</span>
           </h1>
           <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-            Each session opens with its own invitation link. Use the link your instructor sent you — it opens the session on
+            Each session opens with its own invitation link. Use the link your instructor sent you: it opens the session on
             this device and stays open for the term.
           </p>
           <p className="mt-6 font-mono text-[11px] text-slate-600">

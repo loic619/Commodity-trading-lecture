@@ -43,10 +43,10 @@ const destFreight = (dest: Dest, baseFr: number, t?: number) =>
 
 const LOT_T = 10        // tonnes per futures lot
 const CONTAINER_T = 19.2 // tonnes per container
-const DEFAULT_VOL = 96  // 96 t = exactly 5 containers (and 9.6 lots — never round!)
-const CAPITAL_START = 4_000_000 // $ starting capital (live mode) — realized P&L adds to / subtracts from it as trades settle
+const DEFAULT_VOL = 96  // 96 t = exactly 5 containers (and 9.6 lots, never round!)
+const CAPITAL_START = 4_000_000 // $ starting capital (live mode): realized P&L adds to / subtracts from it as trades settle
 const SETTLE_SECONDS = 30    // a trade takes 30 s to execute & settle: capital stays locked that long after the sale
-const FIN_RATE = 0.08        // 8% p.a. financing on drawn capital (intermediate level)
+const FIN_RATE = 0.08        // 8% p.a. Financing on drawn capital (intermediate level)
 const AUTO_FIX_SECONDS = 10  // intermediate: once the diff is sold (business BOOKED), the futures must be squared within 10 s…
 const AUTO_FIX_PENALTY = 20_000 // …or the desk auto-fixes at market and charges this penalty
 const MARGIN_PER_LOT = 6_000 // $ INITIAL margin per net futures lot (≈ ICE Robusta at these levels), posted from capital; adverse moves draw VARIATION margin on top
@@ -59,9 +59,9 @@ const GRADES = {
 } as const
 type Grade = keyof typeof GRADES
 
-const COVER_MONTHS = 3 // a physical SHORT (sold before bought) must be covered within 3 months — a sale has a shipment window; only a LONG can sit in stocks
-const RISK_CHARGE = 150 // $ per tonne·month of open FLAT exposure — the risk-adjusted scoring rule, automated
-const ROLL_MONTHS = 2 // an expiry every two calendar months: open futures ROLL at the calendar spread — the roll P&L is part of the trade P&L
+const COVER_MONTHS = 3 // a physical SHORT (sold before bought) must be covered within 3 months. A sale has a shipment window; only a LONG can sit in stocks
+const RISK_CHARGE = 150 // $ per tonne·month of open FLAT exposure: the risk-adjusted scoring rule, automated
+const ROLL_MONTHS = 2 // an expiry every two calendar months: open futures ROLL at the calendar spread. The roll P&L is part of the trade P&L
 
 type Mode = 'exporter' | 'importer'
 type Side = 'buy' | 'sell'
@@ -80,7 +80,7 @@ type Deal = {
   draw?: number                        // $ of working capital this trade draws (live)
   order?: number[]                     // action numbers in execution order (free order on intermediate)
   clipPx?: number[]                    // each execution's own clip price (for the scaling readout)
-  clipQty?: number[]                   // each execution's own clip quantity (t / lots / boxes — for the book table)
+  clipQty?: number[]                   // each execution's own clip quantity (t / lots / boxes, for the book table)
   penalty?: number                     // $ auto-fix penalty (intermediate: futures not squared in time)
   cut?: number                         // lots force-closed by the exchange on a margin call
   roll?: number                        // $ roll P&L accumulated at each 2-month expiry (spread × net position)
@@ -101,61 +101,61 @@ type Deal = {
 // published level tick by tick, reaching it within at most 35 s (or by
 // the next news for short rounds) and holding, so the printed level is
 // always tradeable before the next event.
-const TICK_SECONDS = 1 // the market ticks EVERY SECOND — a real sense of motion
+const TICK_SECONDS = 1 // the market ticks EVERY SECOND: a real sense of motion
 const NEWS_LAG = 3 // seconds between a news breaking and the market starting to react
 const DRIFT_TICKS_MAX = 35 // the drift completes in at most 35 ticks (35 s)
 const LIVE_SCRIPT = [
   { label: 'Y1 Apr', headline: 'Full warehouses', vnd: 118000, fut: 4800, fob: -120, freight: 70, eur: 4125, spread: -25,
-    news: 'A broker reports an unseasonal increase of Vietnam coffee stocks at origin — warehouses almost full. Bearish Vietnam FOB differentials.' },
+    news: 'A broker reports an unseasonal increase of Vietnam coffee stocks at origin, warehouses almost full. Bearish Vietnam FOB differentials.' },
   { label: 'Y1 Jul', headline: 'Demand fading', vnd: 113000, fut: 4650, fob: -180, freight: 70, eur: 3945, spread: -35,
     news: 'Warehouses at origin confirmed well filled. A contact at Starbucks reports consumption shifting from coffee towards iced tea and matcha.' },
   { label: 'Y1 Sep', headline: 'Quiet market', vnd: 111500, fut: 4600, fob: -200, freight: 72, eur: 3900, spread: -40,
-    news: 'Certified stocks tick up in Europe and roasters sit on their hands. The screen drifts lower — nothing to trade, says everyone.' },
+    news: 'Certified stocks tick up in Europe and roasters sit on their hands. The screen drifts lower: nothing to trade, says everyone.' },
   { label: 'Y1 Nov', headline: 'Logistics crisis', vnd: 113000, fut: 4950, fob: -465, freight: 270, eur: 4130, spread: 40,
-    news: 'Harvest just starting — and Bab-el-Mandeb is CLOSED. Freight quotes +$200/t with a lack of vessels. Bullish London, bearish differential.' },
+    news: 'Harvest just starting, and Bab-el-Mandeb is CLOSED. Freight quotes +$200/t with a lack of vessels. Bullish London, bearish differential.' },
   { label: 'Y2 Jan', headline: 'Tet holiday', vnd: 120000, fut: 5000, fob: -250, freight: 180, eur: 4275, spread: 20,
-    news: 'Tet: farmers withhold coffee for the holiday and internal logistics pause — local prices firm while vessels slowly return after Bab-el-Mandeb.' },
+    news: 'Tet: farmers withhold coffee for the holiday and internal logistics pause: local prices firm while vessels slowly return after Bab-el-Mandeb.' },
   { label: 'Y2 Mar', headline: 'Drought risk', vnd: 142500, fut: 5400, fob: 250, freight: 150, eur: 5015, spread: 60,
-    news: 'Good crop in the barn — but a drought is hitting the NEXT crop: a broker estimates −10%. Bullish London and bullish Vietnam diffs, Vietnam outpacing the screen.' },
+    news: 'Good crop in the barn. But a drought is hitting the NEXT crop: a broker estimates −10%. Bullish London and bullish Vietnam diffs, Vietnam outpacing the screen.' },
   { label: 'Y2 Jul', headline: 'Dry spell holds', vnd: 148000, fut: 5500, fob: 380, freight: 145, eur: 5190, spread: 75,
-    news: 'The drought holds over the Central Highlands — soil-moisture maps stay red. Funds add length on every dip; farmers hold back what is left.' },
+    news: 'The drought holds over the Central Highlands, soil-moisture maps stay red. Funds add length on every dip; farmers hold back what is left.' },
   { label: 'Y2 Sep', headline: 'HCM stocks down', vnd: 154000, fut: 5600, fob: 500, freight: 140, eur: 5390, spread: 90,
-    news: 'HCM warehouses emptier than normal. High prices push farmers to cut avocado trees and plant coffee — an agronomist estimates +5% area (yields in two years). Diffs still bullish for now.' },
+    news: 'HCM warehouses emptier than normal. High prices push farmers to cut avocado trees and plant coffee: an agronomist estimates +5% area (yields in two years). Diffs still bullish for now.' },
   { label: 'Y2 Oct', headline: 'Freight collapse', vnd: 155500, fut: 5450, fob: 700, freight: 45, eur: 5355, spread: 70,
-    news: 'Logistics normalising — historically low freight. Bearish London/spot, bullish FOB differentials.' },
-  { label: 'Y3 Jan', headline: 'Tet — thin tape', vnd: 152500, fut: 5420, fob: 630, freight: 47, eur: 5290, spread: 65,
-    news: 'Tet again: origin goes quiet and FOB offers vanish. Roasters cover nearby needs at firm differentials — the peak deflates only slowly.' },
+    news: 'Logistics normalising, historically low freight. Bearish London/spot, bullish FOB differentials.' },
+  { label: 'Y3 Jan', headline: 'Tet: thin tape', vnd: 152500, fut: 5420, fob: 630, freight: 47, eur: 5290, spread: 65,
+    news: 'Tet again: origin goes quiet and FOB offers vanish. Roasters cover nearby needs at firm differentials: the peak deflates only slowly.' },
   { label: 'Y3 Mar', headline: 'EUDR scramble', vnd: 149000, fut: 5350, fob: 550, freight: 50, eur: 5145, spread: 50,
-    news: 'EUDR enforcement wave: EU importers scramble for deforestation-compliant coffee. Antwerp premiums jump — compliant Vietnamese parcels bid up.' },
+    news: 'EUDR enforcement wave: EU importers scramble for deforestation-compliant coffee. Antwerp premiums jump: compliant Vietnamese parcels bid up.' },
   { label: 'Y3 May', headline: 'Funds add length', vnd: 150000, fut: 5480, fob: 460, freight: 52, eur: 5190, spread: 95,
-    news: 'Managed money rebuilds its longs while certified stocks keep draining. The spread structure tightens — a delivery story is brewing on London.' },
+    news: 'Managed money rebuilds its longs while certified stocks keep draining. The spread structure tightens. A delivery story is brewing on London.' },
   { label: 'Y3 Jul', headline: 'London squeeze!', vnd: 151500, fut: 5650, fob: 350, freight: 55, eur: 5235, spread: 150,
-    news: 'A trade house stands for delivery on London: certified stocks cornered, the front month spikes. Bullish screen — differentials compress as paper outruns physical.' },
+    news: 'A trade house stands for delivery on London: certified stocks cornered, the front month spikes. Bullish screen: differentials compress as paper outruns physical.' },
   { label: 'Y3 Sep', headline: 'Squeeze unwinds', vnd: 146000, fut: 5450, fob: 280, freight: 52, eur: 5050, spread: 80,
     news: 'The delivery squeeze unwinds: the trade house got its coffee, the front month deflates and calendar spreads soften.' },
   { label: 'Y3 Dec', headline: 'Farmers selling', vnd: 137500, fut: 5300, fob: 150, freight: 50, eur: 4760, spread: 30,
-    news: 'Harvested crop estimated −10% vs Y2 — but an agronomist shows fertilizer inflows (afforded thanks to high prices) boosting yields +3%. Origin stocks still low; farmers sell hard ahead of a record next crop. Bearish differential.' },
+    news: 'Harvested crop estimated −10% vs Y2. but an agronomist shows fertilizer inflows (afforded thanks to high prices) boosting yields +3%. Origin stocks still low; farmers sell hard ahead of a record next crop. Bearish differential.' },
   { label: 'Y4 Feb', headline: 'Big crop talk', vnd: 136000, fut: 5340, fob: 60, freight: 55, eur: 4780, spread: 35,
     news: 'Crop tours whisper a BIG next harvest; farmers sell forward. Differentials leak while the screen barely moves.' },
   { label: 'Y4 Mar', headline: 'Typhoon hits!', vnd: 134000, fut: 5380, fob: -80, freight: 190, eur: 4755, spread: 45,
     news: 'A typhoon closes Central Highlands roads and suspends HCM loading for two weeks. Freight jumps; FOB sellers who cannot load dump their differentials.' },
   { label: 'Y4 May', headline: 'Roads reopen', vnd: 127000, fut: 5150, fob: -150, freight: 95, eur: 4460, spread: 5,
-    news: 'Typhoon damage repaired — HCM loading resumes and freight normalises. The crop tour still points BIG: the bear trend resumes.' },
+    news: 'Typhoon damage repaired: HCM loading resumes and freight normalises. The crop tour still points BIG: the bear trend resumes.' },
   { label: 'Y4 Aug', headline: 'Record crop!', vnd: 112500, fut: 4700, fob: -250, freight: 55, eur: 3915, spread: -20,
     news: 'A broker publishes a RECORD crop estimate: +20%! Bearish London and further bearish differentials.' },
   { label: 'Y4 Oct', headline: 'Roasters waiting', vnd: 114000, fut: 4750, fob: -230, freight: 50, eur: 3970, spread: -30,
-    news: 'European roasters run stocks down, waiting for the record crop to land. Differentials drift toward tenderable parity — the exchange floor beckons.' },
+    news: 'European roasters run stocks down, waiting for the record crop to land. Differentials drift toward tenderable parity: the exchange floor beckons.' },
   { label: 'Y4 Dec', headline: 'Harvest delayed', vnd: 130000, fut: 4850, fob: 300, freight: 60, eur: 4515, spread: 15,
-    news: 'La Niña brings heavy rain and postpones the harvest to January. Flash hike of local FOB differentials — exporters scramble for spot coffee.' },
+    news: 'La Niña brings heavy rain and postpones the harvest to January. Flash hike of local FOB differentials: exporters scramble for spot coffee.' },
   { label: 'Y5 Jan', headline: 'Harvest in', vnd: 113500, fut: 4600, fob: -100, freight: 60, eur: 3960, spread: -25,
-    news: 'The harvest is happening. Final round — complete your remaining actions.' },
+    news: 'The harvest is happening. Final round: complete your remaining actions.' },
 ]
 
 // The rounds are NOT evenly spaced in calendar time. Month index of each
 // round from Y1 Apr = 0 — the news fires when the calendar reaches its date.
 const ROUND_MONTHS = [0, 3, 5, 7, 9, 11, 15, 17, 18, 21, 23, 25, 27, 29, 32, 34, 35, 37, 40, 42, 44, 45]
 const TOTAL_MONTHS = ROUND_MONTHS[ROUND_MONTHS.length - 1]
-const SECONDS_PER_MONTH = 20 // the clock: 1.5 days per second — time to read, think, execute
+const SECONDS_PER_MONTH = 20 // the clock: 1.5 days per second, time to read, think, execute
 const ROUND_STARTS = ROUND_MONTHS.map(m => m * SECONDS_PER_MONTH)
 const SESSION_SECONDS = TOTAL_MONTHS * SECONDS_PER_MONTH // 450 s of live market
 
@@ -218,11 +218,11 @@ const FEED = {
 // (All deltas are multiples of each field's snap, so prints stay clean.)
 export const FLASHES: { start: number; dur: number; label: string; d: Partial<Record<keyof typeof FEED, number>> }[] = [
   // Y1 Dec — panic selling out of Vietnam right after the freight crisis
-  { start: 8 * SECONDS_PER_MONTH, dur: 9, label: 'Vietnam farmers dump — local panic selling!', d: { vnd: -6000, fut: -150, fob: -70, eur: -180 } },
+  { start: 8 * SECONDS_PER_MONTH, dur: 9, label: 'Vietnam farmers dump: local panic selling!', d: { vnd: -6000, fut: -150, fob: -70, eur: -180 } },
   // Y2 May — Brazil dumps the crop into a BULL market: fundamentals scream higher, the tape collapses anyway
   { start: 13 * SECONDS_PER_MONTH, dur: 12, label: 'Financing problem in Brazil: farmers are selling in panic to gather money', d: { vnd: -5000, fut: -300, fob: 60, eur: -200, spread: -60 } },
   // Y2 Dec — a short squeeze on the delivery contract: the front spikes for seconds
-  { start: 20 * SECONDS_PER_MONTH + 10, dur: 8, label: 'Delivery squeeze on London — front month spikes!', d: { vnd: 4000, fut: 250, fob: -80, eur: 200, spread: 100 } },
+  { start: 20 * SECONDS_PER_MONTH + 10, dur: 8, label: 'Delivery squeeze on London: front month spikes!', d: { vnd: 4000, fut: 250, fob: -80, eur: 200, spread: 100 } },
   // Y4 Sep — a frost alert in Brazil, in the middle of the bear market… it reverts: it was fake
   { start: 41 * SECONDS_PER_MONTH, dur: 15, label: 'FROST ALERT in Brazil!', d: { vnd: 5000, fut: 350, fob: -50, eur: 250, spread: 60 } },
 ]
@@ -248,40 +248,40 @@ export type CustomerTender = {
 const M = SECONDS_PER_MONTH
 export const TENDERS: CustomerTender[] = [
   { id: 'e1', at: 0 * M + 8, side: 'exporter', qty: 5, prem: 10, life: 50, from: 'Bremen Handelshaus', note: 'FOB HCM, Gd2, prompt shipment' },
-  { id: 'i1', at: 0 * M + 12, side: 'importer', dest: 'ANT', qty: 5, prem: 25, life: 60, from: 'Beveren Roasters', note: 'DDP Antwerp, EUR — 3-month window' },
-  { id: 'e2', at: 3 * M + 6, side: 'exporter', qty: 5, prem: -10, life: 45, from: 'Geneva desk', note: 'FOB HCM — they smell the surplus, bid under' },
+  { id: 'i1', at: 0 * M + 12, side: 'importer', dest: 'ANT', qty: 5, prem: 25, life: 60, from: 'Beveren Roasters', note: 'DDP Antwerp, EUR, 3-month window' },
+  { id: 'e2', at: 3 * M + 6, side: 'exporter', qty: 5, prem: -10, life: 45, from: 'Geneva desk', note: 'FOB HCM. They smell the surplus, bid under' },
   { id: 'i2', at: 5 * M + 8, side: 'importer', dest: 'TUN', qty: 5, prem: 30, life: 70, from: 'Carthage Café', note: 'delivered Tunis, USD' },
-  { id: 'e3', at: 7 * M + 10, side: 'exporter', qty: 10, prem: 20, life: 50, from: 'Alexandria Beans Co', note: 'FOB HCM — they NEED coffee despite the freight chaos' },
-  { id: 'i3', at: 9 * M + 8, side: 'importer', dest: 'KOB', qty: 5, prem: 65, life: 70, from: 'Ueshima Coffee', note: 'delivered Kobe, USD — quality premium' },
-  { id: 'e4', at: 11 * M + 8, side: 'exporter', qty: 5, prem: 15, life: 50, from: 'Hamburg Trade House', note: 'FOB HCM — drought cover' },
+  { id: 'e3', at: 7 * M + 10, side: 'exporter', qty: 10, prem: 20, life: 50, from: 'Alexandria Beans Co', note: 'FOB HCM. They NEED coffee despite the freight chaos' },
+  { id: 'i3', at: 9 * M + 8, side: 'importer', dest: 'KOB', qty: 5, prem: 65, life: 70, from: 'Ueshima Coffee', note: 'delivered Kobe, USD, quality premium' },
+  { id: 'e4', at: 11 * M + 8, side: 'exporter', qty: 5, prem: 15, life: 50, from: 'Hamburg Trade House', note: 'FOB HCM, drought cover' },
   { id: 'i4', at: 13 * M + 6, side: 'importer', dest: 'ANT', qty: 5, prem: 20, life: 60, from: 'Antwerp Blenders', note: 'DDP Antwerp, EUR' },
-  { id: 'e5', at: 15 * M + 9, side: 'exporter', qty: 5, prem: 25, life: 45, from: 'Trieste Espresso', note: 'FOB HCM — chasing the rally' },
+  { id: 'e5', at: 15 * M + 9, side: 'exporter', qty: 5, prem: 25, life: 45, from: 'Trieste Espresso', note: 'FOB HCM, chasing the rally' },
   { id: 'i5', at: 17 * M + 8, side: 'importer', dest: 'TUN', qty: 5, prem: 40, life: 60, from: 'Tunis Torréfaction', note: 'delivered Tunis, USD' },
-  { id: 'e6', at: 18 * M + 6, side: 'exporter', qty: 10, prem: 30, life: 55, from: 'Zurich trade house', note: 'FOB HCM — cheap freight makes them generous: they pay UP' },
-  { id: 'i6', at: 21 * M + 8, side: 'importer', dest: 'KOB', qty: 5, prem: 70, life: 70, from: 'Kobe Beans KK', note: 'delivered Kobe, USD — Tet cover' },
-  { id: 'e7', at: 23 * M + 8, side: 'exporter', qty: 5, prem: 20, life: 50, from: 'Rotterdam EUDR desk', note: 'FOB HCM — compliant parcels only' },
-  { id: 'i7', at: 25 * M + 6, side: 'importer', dest: 'ANT', qty: 5, prem: 35, life: 60, from: 'Ghent Coffee Works', note: 'DDP Antwerp, EUR — EUDR premium' },
-  { id: 'e8', at: 27 * M + 9, side: 'exporter', qty: 5, prem: -15, life: 45, from: 'London broker', note: 'FOB HCM — squeeze pricing, the physical bid is thin' },
+  { id: 'e6', at: 18 * M + 6, side: 'exporter', qty: 10, prem: 30, life: 55, from: 'Zurich trade house', note: 'FOB HCM, cheap freight makes them generous: they pay UP' },
+  { id: 'i6', at: 21 * M + 8, side: 'importer', dest: 'KOB', qty: 5, prem: 70, life: 70, from: 'Kobe Beans KK', note: 'delivered Kobe, USD, Tet cover' },
+  { id: 'e7', at: 23 * M + 8, side: 'exporter', qty: 5, prem: 20, life: 50, from: 'Rotterdam EUDR desk', note: 'FOB HCM, compliant parcels only' },
+  { id: 'i7', at: 25 * M + 6, side: 'importer', dest: 'ANT', qty: 5, prem: 35, life: 60, from: 'Ghent Coffee Works', note: 'DDP Antwerp, EUR, EUDR premium' },
+  { id: 'e8', at: 27 * M + 9, side: 'exporter', qty: 5, prem: -15, life: 45, from: 'London broker', note: 'FOB HCM, squeeze pricing, the physical bid is thin' },
   { id: 'i8', at: 29 * M + 8, side: 'importer', dest: 'TUN', qty: 5, prem: 25, life: 70, from: 'Sfax Imports', note: 'delivered Tunis, USD' },
   { id: 'e9', at: 32 * M + 7, side: 'exporter', qty: 5, prem: 10, life: 50, from: 'Marseille négoce', note: 'FOB HCM' },
   { id: 'i9', at: 34 * M + 8, side: 'importer', dest: 'KOB', qty: 5, prem: 55, life: 70, from: 'Osaka Trading', note: 'delivered Kobe, USD' },
-  { id: 'e10', at: 35 * M + 8, side: 'exporter', qty: 5, prem: 15, life: 50, from: 'Barcelona roaster', note: 'FOB HCM — typhoon panic cover' },
+  { id: 'e10', at: 35 * M + 8, side: 'exporter', qty: 5, prem: 15, life: 50, from: 'Barcelona roaster', note: 'FOB HCM, typhoon panic cover' },
   { id: 'i10', at: 37 * M + 6, side: 'importer', dest: 'ANT', qty: 5, prem: 20, life: 60, from: 'Beveren Roasters', note: 'DDP Antwerp, EUR' },
-  { id: 'e11', at: 40 * M + 8, side: 'exporter', qty: 5, prem: -20, life: 45, from: 'Geneva desk', note: 'FOB HCM — record crop: they low-ball' },
+  { id: 'e11', at: 40 * M + 8, side: 'exporter', qty: 5, prem: -20, life: 45, from: 'Geneva desk', note: 'FOB HCM: record crop: they low-ball' },
   { id: 'i11', at: 42 * M + 6, side: 'importer', dest: 'TUN', qty: 5, prem: 30, life: 55, from: 'Carthage Café', note: 'delivered Tunis, USD' },
-  { id: 'e12', at: 44 * M + 5, side: 'exporter', qty: 5, prem: 20, life: 30, from: 'Milan espresso house', note: 'FOB HCM — La Niña scramble' },
-  { id: 'i12', at: 44 * M + 8, side: 'importer', dest: 'ANT', qty: 5, prem: 25, life: 30, from: 'Antwerp Blenders', note: 'DDP Antwerp, EUR — last call' },
+  { id: 'e12', at: 44 * M + 5, side: 'exporter', qty: 5, prem: 20, life: 30, from: 'Milan espresso house', note: 'FOB HCM, La Niña scramble' },
+  { id: 'i12', at: 44 * M + 8, side: 'importer', dest: 'ANT', qty: 5, prem: 25, life: 30, from: 'Antwerp Blenders', note: 'DDP Antwerp, EUR, last call' },
 ]
 // Sandbox (no live clock): permanent training tenders, one per market.
 const STATIC_TENDERS: CustomerTender[] = [
-  { id: 's-e', at: 0, side: 'exporter', qty: 99, prem: 0, life: Infinity, from: 'Hamburg Trade House', note: 'FOB HCM, Gd2 — bids the market' },
+  { id: 's-e', at: 0, side: 'exporter', qty: 99, prem: 0, life: Infinity, from: 'Hamburg Trade House', note: 'FOB HCM, Gd2, bids the market' },
   { id: 's-a', at: 0, side: 'importer', dest: 'ANT', qty: 99, prem: 20, life: Infinity, from: 'Beveren Roasters', note: 'DDP Antwerp, EUR' },
   { id: 's-t', at: 0, side: 'importer', dest: 'TUN', qty: 99, prem: 15, life: Infinity, from: 'Carthage Café', note: 'delivered Tunis, USD' },
   { id: 's-k', at: 0, side: 'importer', dest: 'KOB', qty: 99, prem: 45, life: Infinity, from: 'Ueshima Coffee', note: 'delivered Kobe, USD' },
 ]
 
 export const feedAt = (t: number, key: keyof typeof FEED) => {
-  t = Math.min(t, SESSION_SECONDS) // the market CLOSES at the end — nothing moves after
+  t = Math.min(t, SESSION_SECONDS) // the market CLOSES at the end, nothing moves after
   const base = liveValueAt(t, FEED[key].get, FEED[key].snap, FEED[key].seed, FEED[key].amp, FEED[key].holdAmp)
   // Flashes fall and recover along a triangular envelope: peak mid-window
   const flash = FLASHES.reduce((sum, f) => {
@@ -303,26 +303,26 @@ export const feedAt = (t: number, key: keyof typeof FEED) => {
 const M1_ROUND_MONTHS = [0, 2, 5, 7, 9, 12, 14, 16, 18, 21, 24, 26, 28, 31, 33, 36, 38, 40, 43, 45]
 const M1_ROUND_STARTS = M1_ROUND_MONTHS.map(m => m * SECONDS_PER_MONTH)
 const M1_ROUNDS = [
-  { fut: 4400, spread: -30, headline: 'Comfortable stocks', news: 'Opening bell: world stocks-to-use a comfortable 26% — a cushioned market absorbs shocks. Funds run a mild short.' },
-  { fut: 4300, spread: -35, headline: 'Funds add shorts', news: 'CoT report: managed money adds to shorts; certified stocks keep building. The carry pays the storers — contango behaves.' },
-  { fut: 4150, spread: -40, headline: 'Big Conilon crop', news: 'Brazil’s Conilon harvest lands big. Origin sellers are active on every rally — rallies keep dying at the offers.' },
-  { fut: 4050, spread: -45, headline: 'Heavy harvest', news: 'Vietnam’s harvest starts on time and heavy. The market barely moves — it was all in the price already. Lesson: news ≠ new.' },
-  { fut: 4200, spread: -30, headline: 'Shorts crowded', news: 'Certified stocks stop building and roasters quietly extend cover. The fund short starts to look crowded — who is left to sell?' },
-  { fut: 4350, spread: -15, headline: 'Dollar breaks', news: 'The USD index breaks lower — every dollar-priced commodity catches a macro bid. Nothing changed in coffee — what changed is the unit it is priced in.' },
-  { fut: 4500, spread: 5, headline: 'Certs draining', news: 'Certified stocks draining fast; stocks-to-use revised down to 21%. The curve flattens — nearbys find a bid.' },
-  { fut: 4650, spread: 25, headline: 'Funds flip long', news: 'The fund short capitulates: CoT flips net LONG. High volume with RISING open interest — new money entering, not churn.' },
-  { fut: 4600, spread: 30, headline: 'Margin hike', news: 'The exchange RAISES initial margins 20% after the volatility. Leveraged length trims — a mechanical, not fundamental, dip.' },
+  { fut: 4400, spread: -30, headline: 'Comfortable stocks', news: 'Opening bell: world stocks-to-use a comfortable 26%: a cushioned market absorbs shocks. Funds run a mild short.' },
+  { fut: 4300, spread: -35, headline: 'Funds add shorts', news: 'CoT report: managed money adds to shorts; certified stocks keep building. The carry pays the storers, contango behaves.' },
+  { fut: 4150, spread: -40, headline: 'Big Conilon crop', news: 'Brazil’s Conilon harvest lands big. Origin sellers are active on every rally, rallies keep dying at the offers.' },
+  { fut: 4050, spread: -45, headline: 'Heavy harvest', news: 'Vietnam’s harvest starts on time and heavy. The market barely moves. It was all in the price already. Lesson: news ≠ new.' },
+  { fut: 4200, spread: -30, headline: 'Shorts crowded', news: 'Certified stocks stop building and roasters quietly extend cover. The fund short starts to look crowded, who is left to sell?' },
+  { fut: 4350, spread: -15, headline: 'Dollar breaks', news: 'The USD index breaks lower: every dollar-priced commodity catches a macro bid. Nothing changed in coffee, what changed is the unit it is priced in.' },
+  { fut: 4500, spread: 5, headline: 'Certs draining', news: 'Certified stocks draining fast; stocks-to-use revised down to 21%. The curve flattens: nearbys find a bid.' },
+  { fut: 4650, spread: 25, headline: 'Funds flip long', news: 'The fund short capitulates: CoT flips net LONG. High volume with RISING open interest: new money entering, not churn.' },
+  { fut: 4600, spread: 30, headline: 'Margin hike', news: 'The exchange RAISES initial margins 20% after the volatility. Leveraged length trims: a mechanical, not fundamental, dip.' },
   { fut: 4800, spread: 45, headline: 'Harvest delayed', news: 'Vietnam’s harvest delayed by late rains; nearby certified stocks at a multi-year low. Backwardation steepens.' },
-  { fut: 5000, spread: 60, headline: 'Convex zone', news: 'Stocks-to-use below 18% — the convex zone: the same surprise now moves price twice as far. Risk desks raise their numbers.' },
+  { fut: 5000, spread: 60, headline: 'Convex zone', news: 'Stocks-to-use below 18%, the convex zone: the same surprise now moves price twice as far. Risk desks raise their numbers.' },
   { fut: 5350, spread: 90, headline: 'Flowering risk', news: 'A dry spell over the Central Highlands at FLOWERING. With no stock cushion, the market pays attention this time.' },
   { fut: 5150, spread: 70, headline: 'Rains return', news: 'Rains return; agronomists call the damage modest. Half the weather premium unwinds as fast as it was built.' },
-  { fut: 4900, spread: 40, headline: 'Supply responds', news: 'Harvest lands big again — high prices did their job: plantings up 6%, demand growth slowing. The cure for high prices…' },
-  { fut: 4600, spread: 15, headline: 'Substitution bites', news: 'Roasters push blends toward cheaper origins and instant mixes — demand-side substitution bites while supply expands.' },
+  { fut: 4900, spread: 40, headline: 'Supply responds', news: 'Harvest lands big again, high prices did their job: plantings up 6%, demand growth slowing. The cure for high prices…' },
+  { fut: 4600, spread: 15, headline: 'Substitution bites', news: 'Roasters push blends toward cheaper origins and instant mixes: demand-side substitution bites while supply expands.' },
   { fut: 4300, spread: -10, headline: 'Certs rebuild', news: 'Certified stocks rebuild quickly. The carry returns; storers re-enter; the curve slips back toward contango.' },
-  { fut: 4100, spread: -25, headline: 'Longs liquidate', news: 'CoT: the fund long liquidates. High volume with FALLING open interest — holders leaving, not new sellers arriving.' },
-  { fut: 4250, spread: -15, headline: 'Tariff scare', news: 'A tariff scare on Brazilian goods bids the market — then cooler heads price the reroute: trade flows adapt, price gives most of it back.' },
-  { fut: 4150, spread: -20, headline: 'Cushion back', news: 'Another orderly harvest; stocks-to-use back at 24%. The cushion is rebuilt — shocks get absorbed again.' },
-  { fut: 4200, spread: -25, headline: 'Closing bell', news: 'Final stretch — square your book. This year belonged to whoever read stocks, positioning and the dollar, not the headlines.' },
+  { fut: 4100, spread: -25, headline: 'Longs liquidate', news: 'CoT: the fund long liquidates. High volume with FALLING open interest: holders leaving, not new sellers arriving.' },
+  { fut: 4250, spread: -15, headline: 'Tariff scare', news: 'A tariff scare on Brazilian goods bids the market, then cooler heads price the reroute: trade flows adapt, price gives most of it back.' },
+  { fut: 4150, spread: -20, headline: 'Cushion back', news: 'Another orderly harvest; stocks-to-use back at 24%. The cushion is rebuilt, shocks get absorbed again.' },
+  { fut: 4200, spread: -25, headline: 'Closing bell', news: 'Final stretch, square your book. This year belonged to whoever read stocks, positioning and the dollar, not the headlines.' },
 ]
 export const M1_SCRIPT = M1_ROUNDS.map((r, i) => ({ ...r, label: monthLabel(M1_ROUND_MONTHS[i]) }))
 
@@ -342,10 +342,10 @@ const M1_FEED = {
 // Different traps too: an order-book accident, a fake export-ban tweet, a
 // stop-run and a recycled frost headline — all fully reverting.
 export const M1_FLASHES: { start: number; dur: number; label: string; d: Partial<Record<keyof typeof M1_FEED, number>> }[] = [
-  { start: 4 * SECONDS_PER_MONTH, dur: 10, label: 'FAT FINGER — a market order walks the whole book!', d: { fut: -220, spread: -10 } },
+  { start: 4 * SECONDS_PER_MONTH, dur: 10, label: 'FAT FINGER: a market order walks the whole book!', d: { fut: -220, spread: -10 } },
   { start: 15 * SECONDS_PER_MONTH, dur: 12, label: 'Unverified tweet: Vietnam export licences suspended!', d: { fut: 250, spread: 20 } },
-  { start: 25 * SECONDS_PER_MONTH, dur: 9, label: 'Stop-run through 5,000 — algo cascade, gone in seconds', d: { fut: 170, spread: 10 } },
-  { start: 37 * SECONDS_PER_MONTH, dur: 14, label: 'FROST headline goes viral — dated 1994, from an archive', d: { fut: 280, spread: 15 } },
+  { start: 25 * SECONDS_PER_MONTH, dur: 9, label: 'Stop-run through 5,000: algo cascade, gone in seconds', d: { fut: 170, spread: 10 } },
+  { start: 37 * SECONDS_PER_MONTH, dur: 14, label: 'FROST headline goes viral: dated 1994, from an archive', d: { fut: 280, spread: 15 } },
 ]
 export const m1FeedAt = (t: number, key: keyof typeof M1_FEED) => {
   t = Math.min(t, SESSION_SECONDS)
@@ -381,7 +381,7 @@ export type TradeRecord = {
   physicalD: number   // $ absolute
   futuresD: number    // $ absolute
   costsD: number      // $ absolute
-  financingD: number  // $ absolute (intermediate level: 8% p.a. on drawn capital)
+  financingD: number  // $ absolute (intermediate level: 8% p.a. On drawn capital)
   penaltyD: number    // $ absolute auto-fix penalty
   rollD: number       // $ roll P&L (calendar spread applied to open futures every 2 months)
   netD: number        // $ absolute
@@ -400,7 +400,7 @@ export function buildTradeReport(history: TradeRecord[], trader?: string, riskMo
   L.push('')
   history.forEach((t, n) => {
     const d = t.deal
-    L.push(`Trade ${n + 1} — ${t.mode === 'exporter' ? 'Exporter (buy VND → sell FOB)' : `Importer (buy FOB → sell spot ${DESTS[t.deal.dest ?? 'ANT'].name})`} · ${t.tonnes} t bought · ${t.lots} lots hedged (${t.lots * LOT_T} t) · ${t.boxes} containers shipped (${t.soldT.toFixed(1)} t)`)
+    L.push(`Trade ${n + 1}, ${t.mode === 'exporter' ? 'Exporter (buy VND → sell FOB)' : `Importer (buy FOB → sell spot ${DESTS[t.deal.dest ?? 'ANT'].name})`} · ${t.tonnes} t bought · ${t.lots} lots hedged (${t.lots * LOT_T} t) · ${t.boxes} containers shipped (${t.soldT.toFixed(1)} t)`)
     if (t.mode === 'exporter') {
       const dBuy = d.buy! - d.fHedge!
       L.push(`  1. Buy physical: ${d.vnd?.toLocaleString('en-US')} VND/kg = ${fmtUsd(d.buy!, 1)}/t × ${t.tonnes} t${d.grade ? ` · grade ${d.grade}` : ''}${stampOfAction(d, 1)}`)
@@ -433,7 +433,7 @@ export function buildTradeReport(history: TradeRecord[], trader?: string, riskMo
         : [[1, 'FOB buy (diff)', v => dfmt(v), d.dBuy], [3, 'hedge', v => fmtUsd(v), d.fHedge], [4, 'spot sale', v => fmtUsd(v), d.sell], [5, 'buy-back', v => fmtUsd(v), d.fFix]]
       legs.forEach(([n, name, f, avg]) => {
         const c = clipsOf(n)
-        if (c > 1 && avg !== undefined) L.push(`  Scaling — ${name}: ${c} clips · first ${f(firstPx(n))} → avg ${f(avg)}`)
+        if (c > 1 && avg !== undefined) L.push(`  Scaling · ${name}: ${c} clips · first ${f(firstPx(n))} → avg ${f(avg)}`)
       })
     }
     if ((d.cut ?? 0) > 0) L.push(`  MARGIN CALL: the exchange cut ${d.cut} lot${d.cut === 1 ? '' : 's'} at market (capital below maintenance margin)`)
@@ -514,7 +514,7 @@ function Field({ label, value, min, max, step, onChange, locked, lockedAt, live 
             onChange={e => {
               setDraft(e.target.value)
               const v = parseFloat(e.target.value)
-              if (Number.isFinite(v)) onChange(v) // no clamping — type any value
+              if (Number.isFinite(v)) onChange(v) // no clamping, type any value
             }}
             onBlur={() => setDraft(null)}
             aria-label={label}
@@ -543,7 +543,7 @@ function RiskSquare({ label, on, active }: { label: string; on: boolean; active:
       }`}
     >
       <span className="font-bold tracking-wide">{label}</span>
-      <span>{on ? 'AT RISK' : active ? 'covered' : '—'}</span>
+      <span>{on ? 'AT RISK' : active ? 'covered' : '·'}</span>
     </div>
   )
 }
@@ -572,7 +572,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
   marks: number[]; liveFut: number; diffMarks: number[]; liveDiff: number; liveParity: number; calSpread: number; lastStep: number; hedgeIdx: number; fixIdx: number; complete: boolean
   dots: DotSpec[]; sides: readonly Side[]; order?: number[]; stamps?: number[]; stampTimes?: number[]; liveLabel: string
   elapsed?: number; pins: Pin[]; coverDeadline?: number
-  futOnly?: boolean // futures panel only — no differential panel, no outright, no parity (the Module 1 screen)
+  futOnly?: boolean // futures panel only: no differential panel, no outright, no parity (the Module 1 screen)
   // Alternative tape (the Module 1 screen runs its own scenario)
   futFeed?: (t: number) => number
   script?: { label: string; headline: string; news: string }[]
@@ -642,7 +642,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
     <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-3">
       <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="eyebrow">London futures — the price path of your trade</div>
+          <div className="eyebrow">London futures: the price path of your trade</div>
           {isTime && (
             <span className="rounded-full border border-brand-cyan/50 bg-brand-cyan/15 px-3 py-0.5 font-mono text-sm font-bold tabular-nums text-cyan-100">
               {monthLabel(Math.floor(calAt(elapsed!)))}
@@ -652,7 +652,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
             className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums ${
               calSpread > 0 ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300' : 'border-rose-500/30 bg-rose-500/[0.06] text-rose-300'
             }`}
-            title="Front-to-second-month calendar spread. + = INVERTED: rolling a LONG earns the spread, a short pays it · − = CONTANGO: rolling a short earns the carry, a long pays it. Open positions roll automatically every 2 months — straight into your P&L."
+            title="Front-to-second-month calendar spread. + = INVERTED: rolling a LONG earns the spread, a short pays it · − = CONTANGO: rolling a short earns the carry, a long pays it. Open positions roll automatically every 2 months, straight into your P&L."
           >
             cal spread {dfmt(calSpread)} · {calSpread > 0 ? 'INVERTED' : 'CONTANGO'}
           </span>
@@ -693,7 +693,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
                 </g>
               )
             })}
-            {/* flash scars — rose ⚡ marks where a flash hit, revealed once passed */}
+            {/* flash scars: rose ⚡ marks where a flash hit, revealed once passed */}
             {FL.map(f => {
               if (f.start > elapsed!) return null
               const fx = xT(f.start + f.dur / 2)
@@ -701,22 +701,22 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
                 <g key={`fl-${f.start}`}>
                   <line x1={fx} y1={mt} x2={fx} y2={axisY} stroke="#f43f5e" strokeWidth="1" strokeDasharray="2 4" opacity="0.35" />
                   <text x={fx} y={mt + 8} textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">
-                    ⚡<title>{`FLASH — ${f.label}`}</title>
+                    ⚡<title>{`FLASH, ${f.label}`}</title>
                   </text>
                 </g>
               )
             })}
-            {/* cover deadline — a physical short book MUST be bought back by here */}
+            {/* cover deadline: a physical short book MUST be bought back by here */}
             {coverDeadline !== undefined && (
               <g>
                 <line x1={xT(coverDeadline)} y1={mt} x2={xT(coverDeadline)} y2={axisY} stroke="#ef4444" strokeWidth="1.8" opacity="0.85" />
                 <text x={xT(coverDeadline) - 4} y={mt + 10} textAnchor="end" fill="#ef4444" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
                   COVER DEADLINE
-                  <title>The book is physically SHORT — the sale ships in 3 months and cannot be postponed. Buy the physical before this line.</title>
+                  <title>The book is physically SHORT: the sale ships in 3 months and cannot be postponed. Buy the physical before this line.</title>
                 </text>
               </g>
             )}
-            {/* news flags — revealed only once the market reaches them */}
+            {/* news flags: revealed only once the market reaches them */}
             {SCRIPT.map((r, ri) => {
               if (RSTARTS[ri] > elapsed!) return null
               const bx = xM(RMONTHS[ri])
@@ -725,7 +725,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
                 <g key={`news-${r.label}`}>
                   <line x1={bx} y1={fy2} x2={bx} y2={fy2 + 7} stroke="#22d3ee" strokeWidth="1.2" opacity="0.8" />
                   <circle cx={bx} cy={fy2} r="2" fill="#22d3ee" opacity="0.9">
-                    <title>{`NEWS · ${r.label} — ${r.news}`}</title>
+                    <title>{`NEWS · ${r.label}, ${r.news}`}</title>
                   </circle>
                   <text x={bx + 3} y={fy2 + 6} fill="#22d3ee" fontSize="6.5" fontFamily="monospace" opacity="0.9">{r.headline}</text>
                 </g>
@@ -741,7 +741,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
           ))
         )}
 
-        {/* Flat outright — dotted white, above the futures path */}
+        {/* Flat outright: dotted white, above the futures path */}
         {!futOnly && showOutright && (
           <path d={outrightPath} fill="none" stroke="#e2e8f0" strokeWidth="1.5" strokeDasharray="2 4" opacity="0.75" strokeLinecap="round" />
         )}
@@ -776,14 +776,14 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
           <path d={path} fill="none" stroke="#3b82f6" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         )}
 
-        {/* Pins from PAST trades — the session's visual decision history */}
+        {/* Pins from PAST trades: the session's visual decision history */}
         {isTime && pins.filter(p => p.panel !== 'diff').map((p, k) => (
           <circle key={`pin-${k}`} cx={xT(p.t)} cy={pinY(p)} r="3.5" fill={hex(p.side)} stroke="#070912" strokeWidth="1" opacity="0.5">
             <title>{`past trade · ${p.side} · ${p.panel === 'out' ? 'outright' : 'futures'} ${p.value.toLocaleString('en-US')}`}</title>
           </circle>
         ))}
 
-        {/* Executed actions of the CURRENT trade — dots on the curve each action touched */}
+        {/* Executed actions of the CURRENT trade: dots on the curve each action touched */}
         {marks.map((v, i) => {
           const n = actionOf(i)
           const s = dots[n - 1]
@@ -804,7 +804,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
           )
         })}
 
-        {/* Live ticker — crawls right every tick (1 s) */}
+        {/* Live ticker: crawls right every tick (1 s) */}
         {!complete && (
           <g>
             {!isTime && marks.length > 0 && (
@@ -819,7 +819,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
           </g>
         )}
 
-        {/* ── FOB differential panel — the DIFF tile as a chart ── */}
+        {/* ── FOB differential panel: the DIFF tile as a chart ── */}
         {!futOnly && (<>
         <text x={ml} y={D.top - 8} fill="#94a3b8" fontSize="10" fontFamily="monospace">FOB HCM DIFFERENTIAL ($/t vs London)</text>
         {[0, 350, 700].map(v => (
@@ -829,7 +829,7 @@ function PriceGraph({ marks, liveFut, diffMarks, liveDiff, liveParity, calSpread
             <text x={ml - 6} y={yd(v) + 3} textAnchor="end" fill={v === 0 ? '#94a3b8' : '#64748b'} fontSize="10" fontFamily="monospace">{v === 0 ? '0' : '+' + v}</text>
           </g>
         ))}
-        {/* tenderable parity — a MOVING floor: −(freight + instore + tender costs).
+        {/* tenderable parity, a MOVING floor: −(freight + instore + tender costs).
             Freight up → parity dives; the diff only "hits the floor" when the
             gap between them closes. */}
         {isTime ? (
@@ -891,8 +891,8 @@ export default function PtbfMechanics() {
 
   // Live market
   const [vnd, setVnd] = useState(120000)     // VND/kg, local HCM
-  const [fut, setFut] = useState(4800)       // London — hedge leg, $/t
-  const [futFix, setFutFix] = useState(4800) // London — since the hedge, $/t
+  const [fut, setFut] = useState(4800)       // London, hedge leg, $/t
+  const [futFix, setFutFix] = useState(4800) // London, since the hedge, $/t
   const [fobDiff, setFobDiff] = useState(-60)
   const [freight, setFreight] = useState(70)
   const [eurSpot, setEurSpot] = useState(4100) // spot Antwerp, outright €/t
@@ -1027,7 +1027,7 @@ export default function PtbfMechanics() {
     if (marginBlockedAct(n)) return false
     const hedgeN = mode === 'exporter' ? 2 : 3
     const sellN = mode === 'exporter' ? 3 : 4
-    if (n === lastStep) return level === 'easy' ? outstanding > 0 : true // easy: buy-back needs an open short; inter: outright longs allowed — know why
+    if (n === lastStep) return level === 'easy' ? outstanding > 0 : true // easy: buy-back needs an open short; inter: outright longs allowed, know why
     if (mode === 'importer' && n === 2) return level === 'easy' ? volT > 0 && deal.freight === undefined : deal.freight === undefined
     if (n === sellN && remainingBoxes === 0) return false
     if (level === 'easy') {
@@ -1538,18 +1538,18 @@ export default function PtbfMechanics() {
         { n: 4, label: 'Buy futures (Load & fix)', px: fmtUsd(curFut), px2: undefined, detail: 'EFP → invoice = fix + diff', qty: 'fixlots' as const },
       ]
     : [
-        { n: 1, label: 'Buy FOB HCM', px: dfmt(fobDiff), px2: undefined, detail: 'diff vs London · PTBF — price still floating', qty: 'vol' as const },
+        { n: 1, label: 'Buy FOB HCM', px: dfmt(fobDiff), px2: undefined, detail: 'diff vs London · PTBF: price still floating', qty: 'vol' as const },
         { n: 3, label: 'Sell futures', px: fmtUsd(fut), px2: undefined, detail: 'fix before export → purchase = fix + diff, hedged', qty: 'lots' as const },
         { n: 4, label: 'Sell spot Antwerp (EUR)', px: `${fmtUsd(eurUsd)}/t`, px2: `FOB eq. ${dfmt(eurUsd - curFut - (deal.freight ?? freight) - CIF_INSTORE, 0)}`, detail: `${fmtEur(eurSpot)}/t × ${EURUSD.toFixed(2)}`, qty: 'boxes' as const },
         { n: 5, label: 'Buy futures', px: fmtUsd(curFut), px2: undefined, detail: 'locks your selling differential', qty: 'fixlots' as const },
         { n: 2, label: 'Buy freight',
           px: `$${level === 'adv' ? destFr(deal.dest ?? destSel) : freight}/t`, px2: undefined,
-          detail: `HCM → ${level === 'adv' ? DESTS[deal.dest ?? destSel].name : 'Antwerp'} (+$${CIF_INSTORE} CIF→instore) — needed before the book can square`, qty: null },
+          detail: `HCM → ${level === 'adv' ? DESTS[deal.dest ?? destSel].name : 'Antwerp'} (+$${CIF_INSTORE} CIF→instore), needed before the book can square`, qty: null },
       ]
 
 
   const statusText = complete
-    ? 'FLAT — trade complete'
+    ? 'FLAT, trade complete'
     : !started ? 'No position'
     : `Book: ${volT} t phys · ${outstanding >= 0 ? `short ${outstanding}` : `LONG ${-outstanding}`} lot${Math.abs(outstanding) === 1 ? '' : 's'} · ${soldT.toFixed(0)} t sold`
 
@@ -1607,7 +1607,7 @@ export default function PtbfMechanics() {
         <input type="number" min={1} max={60} step={1} value={outstanding > 0 ? Math.max(1, Math.min(fixLotsIn, outstanding)) : Math.max(1, fixLotsIn)} aria-label="Lots to buy back"
           onChange={e => { const v = parseInt(e.target.value, 10); if (Number.isFinite(v)) setFixLotsIn(Math.max(1, v)) }}
           className={numCls} />
-        lots <span className={outstanding > 0 ? 'text-slate-500' : 'text-rose-300'}>{outstanding > 0 ? `(of ${outstanding} outstanding)` : '(no short — going NAKED LONG)'}</span>
+        lots <span className={outstanding > 0 ? 'text-slate-500' : 'text-rose-300'}>{outstanding > 0 ? `(of ${outstanding} outstanding)` : '(no short, going NAKED LONG)'}</span>
       </span>
     )
   }
@@ -1637,8 +1637,8 @@ export default function PtbfMechanics() {
           {level === 'easy'
             ? 'actions execute in a fixed, guided order'
             : level === 'inter'
-              ? 'any order — sell first, even buy futures naked (know why!) · 8% p.a. financing on drawn capital · booked = diff sold: square the futures within 10 s or auto-fix, −$20k'
-              : 'everything intermediate has, PLUS: the screen is an order book ($3 half-spread + $0.50/lot beyond 10) · sales go through the 📬 MAILBOX — customers tender, you fulfil while it is open · importer: a 3-destination freight market (Antwerp €, Tunis $, Kobe $) — ship where your customer buys'}
+              ? 'any order, sell first, even buy futures naked (know why!) · 8% p.a. Financing on drawn capital · booked = diff sold: square the futures within 10 s or auto-fix, −$20k'
+              : 'everything intermediate has, PLUS: the screen is an order book ($3 half-spread + $0.50/lot beyond 10) · sales go through the 📬 MAILBOX, customers tender, you fulfil while it is open · importer: a 3-destination freight market (Antwerp €, Tunis $, Kobe $), ship where your customer buys'}
         </span>
       </div>
 
@@ -1667,7 +1667,7 @@ export default function PtbfMechanics() {
         )}
         {syncedLive ? (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/50 bg-rose-500/[0.12] px-3 py-1.5 font-mono text-[11px] font-bold text-rose-200">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" /> LIVE — launched by your instructor
+            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" /> LIVE, launched by your instructor
           </span>
         ) : (
           <button onClick={toggleLive}
@@ -1694,10 +1694,10 @@ export default function PtbfMechanics() {
           </button>
         )}
         {/* No round counter, no next-news countdown: when the next news lands
-            — and how many remain — stays a mystery for the students. */}
+           , and how many remain, stays a mystery for the students. */}
       </div>
 
-      {/* Working-capital monitor — the physical must deliver to free the line */}
+      {/* Working-capital monitor. The physical must deliver to free the line */}
       {live && (
         <div className="mb-4 rounded-xl border border-white/10 bg-white/[0.03] p-3">
           <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
@@ -1706,7 +1706,7 @@ export default function PtbfMechanics() {
               line <span className={`font-bold ${capitalBase >= CAPITAL_START ? 'text-emerald-300' : 'text-rose-300'}`}>{fmtUsd(capitalBase)}</span>
               {settledPnl !== 0 && <span className="text-slate-500"> ({sgn(settledPnl)} realized)</span>}
               {' · drawn '}<span className={drawn > 0 ? 'text-amber-300 font-bold' : 'text-slate-300'}>{fmtUsd(drawn)}</span>
-              {marginReq > 0 && <span className="text-slate-500"> (incl. margin {fmtUsd(marginReq)} · IM {Math.abs(outstanding)} lots × ${MARGIN_PER_LOT / 1000}k{vmCall > 0 ? <> + <span className="font-bold text-rose-300">VM {fmtUsd(vmCall)}</span></> : null})</span>}
+              {marginReq > 0 && <span className="text-slate-500"> (incl. Margin {fmtUsd(marginReq)} · IM {Math.abs(outstanding)} lots × ${MARGIN_PER_LOT / 1000}k{vmCall > 0 ? <> + <span className="font-bold text-rose-300">VM {fmtUsd(vmCall)}</span></> : null})</span>}
               {' · available '}<span className={available < estDraw ? 'text-rose-300 font-bold' : 'text-emerald-300 font-bold'}>{fmtUsd(Math.max(0, available))}</span>
             </span>
           </div>
@@ -1717,52 +1717,52 @@ export default function PtbfMechanics() {
           {openCommitments.length > 0 && (
             <p className="mt-1.5 font-mono text-[10px] text-slate-500">
               {openCommitments.map((c, i) => (
-                <span key={i} className="mr-3">{fmtUsd(c.amount)} settling ({sgn(c.pnl)} P&L lands with it) — frees in {Math.max(0, c.freesAt - elapsed)}s</span>
+                <span key={i} className="mr-3">{fmtUsd(c.amount)} settling ({sgn(c.pnl)} P&L lands with it): frees in {Math.max(0, c.freesAt - elapsed)}s</span>
               ))}
             </p>
           )}
           {vmCall > 0 && drawn >= capitalBase * 0.8 && (
             <div className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/[0.08] p-2 font-mono text-[11px] text-amber-200">
-              MARGIN CALL — {Math.round((drawn / capitalBase) * 100)}% of the line is drawn and your open futures are {fmtUsd(vmCall)} underwater. Variation margin is eating the last of the cushion: reduce, hedge, or get cut.
+              MARGIN CALL, {Math.round((drawn / capitalBase) * 100)}% of the line is drawn and your open futures are {fmtUsd(vmCall)} underwater. Variation margin is eating the last of the cushion: reduce, hedge, or get cut.
             </div>
           )}
           {(deal.cut ?? 0) > 0 && (
             <div className="mt-2 rounded-lg border border-rose-500/50 bg-rose-500/[0.10] p-2 font-mono text-[11px] font-bold text-rose-200">
-              MARGIN CALL — capital fell below the maintenance margin: the exchange CUT {deal.cut} lot{deal.cut === 1 ? '' : 's'} at market.
+              MARGIN CALL: capital fell below the maintenance margin: the exchange CUT {deal.cut} lot{deal.cut === 1 ? '' : 's'} at market.
             </div>
           )}
           {capitalBlocked && (
             <div className="mt-2 rounded-lg border border-rose-500/40 bg-rose-500/[0.08] p-2 font-mono text-[11px] text-rose-200">
-              CAPITAL LIMIT HIT — every trade takes {SETTLE_SECONDS} s to execute and settle: the capital from your last sale is still locked{nextFreeIn > 0 ? ` (frees in ${nextFreeIn}s)` : ''} and cannot finance another {vol} t purchase ({fmtUsd(estDraw)}).
+              CAPITAL LIMIT HIT. Every trade takes {SETTLE_SECONDS} s to execute and settle: the capital from your last sale is still locked{nextFreeIn > 0 ? ` (frees in ${nextFreeIn}s)` : ''} and cannot finance another {vol} t purchase ({fmtUsd(estDraw)}).
             </div>
           )}
         </div>
       )}
 
-      {/* The closing bell — market frozen, actions locked */}
+      {/* The closing bell: market frozen, actions locked */}
       {sessionOver && (
         <div className="mb-4 rounded-xl border border-white/25 bg-white/[0.07] p-3 font-mono text-xs font-bold text-slate-100">
-          ⏹ SESSION OVER — 45 months complete. The market is closed and all actions are locked. Export your PDF report, then stop the live market.
+          ⏹ SESSION OVER, 45 months complete. The market is closed and all actions are locked. Export your PDF report, then stop the live market.
         </div>
       )}
 
       {/* Past the cover deadline with the short still open */}
       {live && coverDeadline !== undefined && elapsed > coverDeadline && (
         <div className="mb-4 rounded-xl border border-red-500/60 bg-red-500/[0.12] p-3 font-mono text-xs font-bold text-red-200">
-          ⚠ SHORT BOOK PAST ITS COVER DEADLINE — the sale’s shipment window is closing and the coffee does not exist yet. Buy the physical NOW.
+          ⚠ SHORT BOOK PAST ITS COVER DEADLINE. The sale’s shipment window is closing and the coffee does not exist yet. Buy the physical NOW.
         </div>
       )}
 
-      {/* Intermediate: booked business countdown — square the futures or eat the penalty */}
+      {/* Intermediate: booked business countdown: square the futures or eat the penalty */}
       {live && level !== 'easy' && autoFixIn !== null && outstanding !== 0 && (
         <div className="mb-4 rounded-xl border border-rose-500/50 bg-rose-500/[0.10] p-3 font-mono text-xs text-rose-200">
-          ⏱ BUSINESS BOOKED — the differential is sold. Square your futures within <span className="text-base font-bold">{autoFixIn}s</span> or the desk auto-fixes at market with a −{fmtUsd(AUTO_FIX_PENALTY)} penalty.
+          ⏱ BUSINESS BOOKED: the differential is sold. Square your futures within <span className="text-base font-bold">{autoFixIn}s</span> or the desk auto-fixes at market with a −{fmtUsd(AUTO_FIX_PENALTY)} penalty.
         </div>
       )}
 
-      {/* Book + graph + actions SIDE BY SIDE — everything on one screen */}
+      {/* Book + graph + actions SIDE BY SIDE: everything on one screen */}
       <div className="mb-4 grid grid-cols-1 xl:grid-cols-[176px_minmax(0,1fr)_330px] gap-4">
-        {/* Current book — every clip lands as a tile on its row */}
+        {/* Current book. Every clip lands as a tile on its row */}
         <div className="space-y-1.5 self-start">
           <div className="eyebrow">Current book</div>
           {(() => {
@@ -1806,7 +1806,7 @@ export default function PtbfMechanics() {
                       <div className="font-mono text-[9px] uppercase tracking-wide text-slate-500">{r.label}</div>
                       <div className="mt-1 flex flex-wrap gap-1">
                         {tiles[r.k].length === 0
-                          ? <span className="font-mono text-[9px] text-slate-600">—</span>
+                          ? <span className="font-mono text-[9px] text-slate-600">·</span>
                           : tiles[r.k].map((t2, i2) => (
                             <span key={i2} className={`rounded px-1 py-px font-mono text-[9px] font-bold ${r.buy ? 'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}`}>{t2}</span>
                           ))}
@@ -1824,7 +1824,7 @@ export default function PtbfMechanics() {
                     <div className={`rounded-xl border p-2 ${hasPnl ? (cumPnl >= 0 ? 'border-emerald-500/30 bg-emerald-500/[0.05]' : 'border-rose-500/40 bg-rose-500/[0.06]') : 'border-white/10 bg-white/[0.03]'}`}>
                       <div className="font-mono text-[9px] uppercase tracking-wide text-slate-500">PnL (accumulated)</div>
                       <div className={`mt-0.5 font-mono text-[11px] font-bold tabular-nums ${!hasPnl ? 'text-slate-600' : cumPnl >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
-                        {hasPnl ? sgn(cumPnl) : started ? 'open' : '—'}
+                        {hasPnl ? sgn(cumPnl) : started ? 'open' : '·'}
                       </div>
                       {(deal.roll ?? 0) !== 0 && (
                         <div className="mt-0.5 font-mono text-[9px] text-slate-400">rolls {sgn(deal.roll!)}</div>
@@ -1836,7 +1836,7 @@ export default function PtbfMechanics() {
                         const months = riskTS / SECONDS_PER_MONTH
                         const charge = months * RISK_CHARGE
                         return (
-                          <div className="mt-0.5 font-mono text-[9px] text-slate-400" title={`Open flat exposure accumulated this session × $${RISK_CHARGE}/t·month. Punishes risk taken — it does not change the raw P&L, it changes your ranking.`}>
+                          <div className="mt-0.5 font-mono text-[9px] text-slate-400" title={`Open flat exposure accumulated this session × $${RISK_CHARGE}/t·month. Punishes risk taken. It does not change the raw P&L, it changes your ranking.`}>
                             flat risk {months.toFixed(1)} t·mo · risk-adj {sgn(cumPnl - charge)}
                           </div>
                         )
@@ -1871,19 +1871,19 @@ export default function PtbfMechanics() {
           coverDeadline={coverDeadline}
         />
 
-        {/* Actions — clip by clip: buy and sell little by little */}
+        {/* Actions, clip by clip: buy and sell little by little */}
         <div className="space-y-1.5 self-start">
-          {/* FLASH events — a rose siren while a spike/collapse is live */}
+          {/* FLASH events. A rose siren while a spike/collapse is live */}
           {live && (() => {
             const f = FLASHES.find(fl => elapsed >= fl.start && elapsed < fl.start + fl.dur)
             return f ? (
               <div className="animate-pulse rounded-xl border border-rose-500 bg-rose-500/[0.15] p-2 font-mono text-[11px] font-bold text-rose-200 shadow-[0_0_24px_rgba(244,63,94,0.5)]">
-                ⚡ FLASH — {f.label}
+                ⚡ FLASH, {f.label}
               </div>
             ) : null
           })()}
 
-          {/* The NEWS tile — shines for a few seconds when a story breaks */}
+          {/* The NEWS tile: shines for a few seconds when a story breaks */}
           <div className={`rounded-xl border p-2.5 transition-all duration-500 ${
             live && elapsed - ROUND_STARTS[liveRound] < 5
               ? 'animate-pulse border-brand-cyan bg-brand-cyan/[0.12] shadow-[0_0_24px_rgba(34,211,238,0.45)]'
@@ -1942,7 +1942,7 @@ export default function PtbfMechanics() {
                     <div className="mt-1 flex flex-wrap items-center gap-1" onClick={e => e.stopPropagation()}>
                       {(Object.keys(DESTS) as Dest[]).map(d => (
                         <button key={d} type="button" disabled={deal.dest !== undefined} onClick={() => setDestSel(d)} aria-label={`Destination ${d}`}
-                          title={`HCM → ${DESTS[d].name}: $${destFr(d)}/t — the route must match where your customer wants the coffee`}
+                          title={`HCM → ${DESTS[d].name}: $${destFr(d)}/t. The route must match where your customer wants the coffee`}
                           className={`rounded px-1.5 py-px font-mono text-[9px] font-bold transition-colors ${
                             (deal.dest ?? destSel) === d ? 'bg-amber-500/20 text-amber-200' : deal.dest !== undefined ? 'text-slate-600' : 'bg-white/[0.04] text-slate-400 hover:text-slate-200'
                           }`}>
@@ -1973,16 +1973,16 @@ export default function PtbfMechanics() {
                   : 'border-amber-500/25 bg-amber-500/[0.03]'
               }`}>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] font-bold text-amber-200">📬 Mailbox — customer tenders</span>
+                  <span className="font-mono text-[10px] font-bold text-amber-200">📬 Mailbox, customer tenders</span>
                   <span className="font-mono text-[9px] text-slate-500">{openTenders.length} open</span>
                 </div>
                 <p className="mt-0.5 font-mono text-[8.5px] leading-snug text-slate-500">
-                  On Advanced THIS is how you sell: fulfil a tender while it is open{mode === 'importer' ? ' — and ship to ITS port' : ''}.
+                  On Advanced THIS is how you sell: fulfil a tender while it is open{mode === 'importer' ? ', and ship to ITS port' : ''}.
                 </p>
                 <div className="mt-1 space-y-1">
                   {openTenders.length === 0 && (
                     <div className="rounded border border-white/5 bg-white/[0.02] p-1.5 font-mono text-[9px] text-slate-500">
-                      No tender open — watch the mail: customers arrive with the news.
+                      No tender open: watch the mail: customers arrive with the news.
                     </div>
                   )}
                   {openTenders.map(td => {
@@ -2027,7 +2027,7 @@ export default function PtbfMechanics() {
                   {vertBtn('Sell spot diff ⚡', comboI2Ok, comboImpSellDiff)}
                 </div>
                 {row(ACTIONS[4])}
-                {/* advanced: the buyer of last resort — only the importer can
+                {/* advanced: the buyer of last resort, only the importer can
                     tender: the coffee must already be shipped to Europe */}
                 {level === 'adv' && (() => {
                   const exchOk = !complete && !sessionOver && remainingBoxes > 0 && deal.freight !== undefined && (deal.dest ?? 'ANT') === 'ANT'
@@ -2036,12 +2036,12 @@ export default function PtbfMechanics() {
                       className={`w-full rounded-xl border p-2 text-left font-mono text-[10px] transition-all ${
                         exchOk ? 'border-rose-500/40 bg-rose-500/[0.06] text-rose-200 hover:bg-rose-500/[0.12]' : 'cursor-not-allowed border-white/5 bg-white/[0.01] text-slate-600'
                       }`}>
-                      <span className="font-bold">Tender to exchange</span> — deliver {Math.max(1, Math.min(boxesIn, remainingBoxes))} bx at{' '}
+                      <span className="font-bold">Tender to exchange</span>: deliver {Math.max(1, Math.min(boxesIn, remainingBoxes))} bx at{' '}
                       <span className="font-bold text-amber-300">{fmtUsd(curFut - TENDER_FRICTION)}/t</span>
                       <span className="text-slate-500"> · {deal.freight === undefined
-                        ? 'book the freight first — the coffee must reach Europe'
+                        ? 'book the freight first: the coffee must reach Europe'
                         : (deal.dest ?? 'ANT') !== 'ANT'
-                          ? `exchange warrants live in Europe — your coffee landed in ${DESTS[deal.dest!].name}`
+                          ? `exchange warrants live in Europe: your coffee landed in ${DESTS[deal.dest!].name}`
                           : 'a spot sale to the buyer of last resort (futures − $95 tender costs)'}</span>
                     </button>
                   )
@@ -2070,14 +2070,14 @@ export default function PtbfMechanics() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* LEFT: the market */}
         <div className="space-y-3">
-          <div className="eyebrow mb-1">{live ? 'The market — LIVE feed (identical for everyone)' : 'The market — type any value or slide'}</div>
+          <div className="eyebrow mb-1">{live ? 'The market, LIVE feed (identical for everyone)' : 'The market, type any value or slide'}</div>
 
           {mode === 'exporter' ? (
             <Field live={live} label="Spot HCM (VND/kg)" value={vnd} min={80000} max={160000} step={500} onChange={setVnd} locked={false} />
           ) : (
             <>
               <Field live={live} label="FOB HCM differential ($/t)" value={fobDiff} min={-350} max={1000} step={5} onChange={setFobDiff} locked={false} />
-              <p className="-mt-1 text-[10px] text-slate-500">The rose line on the graph is tenderable parity — it MOVES: −(freight + $100 instore + $95 tender costs). Dearer freight pushes the floor lower.</p>
+              <p className="-mt-1 text-[10px] text-slate-500">The rose line on the graph is tenderable parity. It MOVES: −(freight + $100 instore + $95 tender costs). Dearer freight pushes the floor lower.</p>
             </>
           )}
 
@@ -2097,18 +2097,18 @@ export default function PtbfMechanics() {
             </>
           )}
 
-          <Field live={live} label="London futures — hedge leg ($/t)" value={fut} min={3500} max={6000} step={5} onChange={setFut} locked={false} />
+          <Field live={live} label="London futures: hedge leg ($/t)" value={fut} min={3500} max={6000} step={5} onChange={setFut} locked={false} />
 
           <Field live={live} label="Calendar spread F1→F2 ($/t · + inverted)" value={spreadQ} min={-100} max={200} step={5} onChange={setSpreadQ} locked={false} />
 
           {hedged && (
-            <Field live={live} label="London futures — since the hedge ($/t)" value={futFix} min={3500} max={6000} step={5} onChange={setFutFix} locked={false} />
+            <Field live={live} label="London futures: since the hedge ($/t)" value={futFix} min={3500} max={6000} step={5} onChange={setFutFix} locked={false} />
           )}
 
           {mode === 'exporter' ? (
             <>
               <Field live={live} label="FOB HCM differential ($/t)" value={fobDiff} min={-350} max={1000} step={5} onChange={setFobDiff} locked={false} />
-              <p className="-mt-1 text-[10px] text-slate-500">The rose line on the graph is tenderable parity — it MOVES: −(freight + $100 instore + $95 tender costs). Dearer freight pushes the floor lower.</p>
+              <p className="-mt-1 text-[10px] text-slate-500">The rose line on the graph is tenderable parity. It MOVES: −(freight + $100 instore + $95 tender costs). Dearer freight pushes the floor lower.</p>
             </>
           ) : (
             <>
@@ -2138,7 +2138,7 @@ export default function PtbfMechanics() {
                   {volT > 0 && <div className="flex justify-between"><span className="text-slate-400">1 · Bought local{roundTagA(1)}</span><span className="text-white">{deal.vnd?.toLocaleString()} VND/kg = {fmtUsd(deal.buy!, 1)}/t × {volT} t</span></div>}
                   {lotsH > 0 && <div className="flex justify-between"><span className="text-slate-400">2 · Sold futures → buying diff{roundTagA(2)}</span><span className="text-white">{fmtUsd(deal.fHedge!)} × {lotsH} lots{dBuyExp !== null ? <> → {dfmt(dBuyExp, 1)}</> : <span className="text-slate-500"> · diff TBD (no physical yet)</span>}</span></div>}
                   {boxesS > 0 && <div className="flex justify-between"><span className="text-slate-400">3 · Sold FOB (PTBF){roundTagA(3)}</span><span className="text-white">London {dfmt(deal.sell!)} × {boxesS} boxes</span></div>}
-                  {lotsX > 0 && deal.sell !== undefined && <div className="flex justify-between"><span className="text-slate-400">4 · Fixed — invoice{roundTagA(4)}</span><span className="text-white">{fmtUsd(deal.fFix!)} {deal.sell < 0 ? '−' : '+'} {fmtUsd(Math.abs(deal.sell))} = {fmtUsd(deal.fFix! + deal.sell)}/t</span></div>}
+                  {lotsX > 0 && deal.sell !== undefined && <div className="flex justify-between"><span className="text-slate-400">4 · Fixed, invoice{roundTagA(4)}</span><span className="text-white">{fmtUsd(deal.fFix!)} {deal.sell < 0 ? '−' : '+'} {fmtUsd(Math.abs(deal.sell))} = {fmtUsd(deal.fFix! + deal.sell)}/t</span></div>}
                 </>
               ) : (
                 <>
@@ -2160,7 +2160,7 @@ export default function PtbfMechanics() {
                 <div className="flex justify-between"><span className="text-slate-400">Physical P&L {mode === 'exporter' ? '(invoice − VND buy)' : '(outright sale − purchase)'}</span><span className={physicalD! >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{sgn(physicalD! / soldT!, 1)}/t × {soldT!.toFixed(1)} t = {sgn(physicalD!)}</span></div>
                 {mode === 'importer' && <div className="flex justify-between"><span className="text-slate-400">Freight + instore costs</span><span className="text-rose-300">{sgn(costsD / soldT!, 1)}/t × {soldT!.toFixed(1)} t = {sgn(costsD)}</span></div>}
                 <div className="flex justify-between"><span className="text-slate-400">Futures P&L (sold − bought back)</span><span className={futuresD! >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{sgn(deal.fHedge! - deal.fFix!, 0)}/t × {deal.lots! * LOT_T} t = {sgn(futuresD!)}</span></div>
-                {financingD !== 0 && <div className="flex justify-between"><span className="text-slate-400">Financing · {(FIN_RATE * 100).toFixed(0)}% p.a. on locked capital, accrued per second</span><span className="text-rose-300">{sgn(financingD)}</span></div>}
+                {financingD !== 0 && <div className="flex justify-between"><span className="text-slate-400">Financing · {(FIN_RATE * 100).toFixed(0)}% p.a. On locked capital, accrued per second</span><span className="text-rose-300">{sgn(financingD)}</span></div>}
                 {rollD !== 0 && <div className="flex justify-between"><span className="text-slate-400">Roll P&L (cal spread × open lots, every {ROLL_MONTHS} mo)</span><span className={rollD >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{sgn(rollD)}</span></div>}
                 {penaltyD > 0 && <div className="flex justify-between"><span className="text-slate-400">Auto-fix penalty (futures not squared in time)</span><span className="text-rose-300 font-bold">−{fmtUsd(penaltyD)}</span></div>}
                 <div className="flex justify-between border-t border-white/15 pt-1.5">
@@ -2176,10 +2176,10 @@ export default function PtbfMechanics() {
             </div>
           )}
 
-          {/* Live: the record is automatic — a desk cannot cancel a bad trade */}
+          {/* Live: the record is automatic: a desk cannot cancel a bad trade */}
           {live && step === 0 && lastRec && lastRec.penaltyD > 0 && (
             <div className={`rounded-xl border p-3 font-mono text-[11px] ${lastRec.netD >= 0 ? 'border-emerald-500/30 bg-emerald-500/[0.06] text-emerald-200' : 'border-rose-500/40 bg-rose-500/[0.08] text-rose-200'}`}>
-              Trade #{history.length} recorded automatically — net {sgn(lastRec.netD)}{lastRec.penaltyD > 0 ? <> · includes a <span className="font-bold">−{fmtUsd(lastRec.penaltyD)} auto-fix penalty</span> (futures not squared within {AUTO_FIX_SECONDS} s of booking)</> : null}. In real life you cannot cancel a bad trade; execution & settlement take {SETTLE_SECONDS} s, then the capital (and this P&L) returns to your line.
+              Trade #{history.length} recorded automatically, net {sgn(lastRec.netD)}{lastRec.penaltyD > 0 ? <> · includes a <span className="font-bold">−{fmtUsd(lastRec.penaltyD)} auto-fix penalty</span> (futures not squared within {AUTO_FIX_SECONDS} s of booking)</> : null}. In real life you cannot cancel a bad trade; execution & settlement take {SETTLE_SECONDS} s, then the capital (and this P&L) returns to your line.
             </div>
           )}
 
@@ -2198,7 +2198,7 @@ export default function PtbfMechanics() {
         </div>
       </div>
 
-      {/* Trade log — every recorded trade of the session */}
+      {/* Trade log: every recorded trade of the session */}
       {history.length > 0 && (
         <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-3">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -2275,7 +2275,7 @@ export function buildFuturesReport(execs: FutExec[], s: {
   realized: number; unrealized: number; maxDD: number
 }): string {
   const L: string[] = []
-  L.push('FUTURES SCREEN REPORT — speculation, futures only')
+  L.push('FUTURES SCREEN REPORT, speculation, futures only')
   if (s.trader) L.push(`Trader: ${s.trader}`)
   L.push(`Generated: ${new Date().toISOString()}`)
   L.push('')
@@ -2435,7 +2435,7 @@ export function FuturesOnlySim() {
         }`}>
         {side === 'buy' ? '▲ Buy futures' : '▼ Sell futures'}
         <span className="mt-0.5 block text-[10px] font-normal text-slate-400">
-          {noMargin ? 'NO MARGIN — the line is full' : <>{lotsIn} lot{lotsIn === 1 ? '' : 's'} at market · {fmtUsd(fut)}/t</>}
+          {noMargin ? 'NO MARGIN. The line is full' : <>{lotsIn} lot{lotsIn === 1 ? '' : 's'} at market · {fmtUsd(fut)}/t</>}
         </span>
       </button>
     )
@@ -2444,7 +2444,7 @@ export function FuturesOnlySim() {
   return (
     <div className="glass mt-5 p-5 text-white">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="eyebrow">The Futures Screen · London Robusta — buy & sell only</div>
+        <div className="eyebrow">The Futures Screen · London Robusta, buy & sell only</div>
         <span className={`rounded-full border px-3 py-1 font-mono text-[11px] ${
           pos === 0 ? 'border-white/10 bg-white/[0.03] text-slate-400'
           : pos > 0 ? 'border-emerald-500/40 bg-emerald-500/[0.10] text-emerald-300' : 'border-rose-500/40 bg-rose-500/[0.10] text-rose-300'
@@ -2462,7 +2462,7 @@ export function FuturesOnlySim() {
         )}
         {syncedLive ? (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/50 bg-rose-500/[0.12] px-3 py-1.5 font-mono text-[11px] font-bold text-rose-200">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" /> LIVE — launched by your instructor
+            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" /> LIVE, launched by your instructor
           </span>
         ) : (
           <button onClick={toggleLive}
@@ -2492,7 +2492,7 @@ export function FuturesOnlySim() {
 
       {sessionOver && (
         <div className="mb-4 rounded-xl border border-white/25 bg-white/[0.07] p-3 font-mono text-xs font-bold text-slate-100">
-          ⏹ SESSION OVER — 45 months complete. The market is closed. Note your P&L, then stop the live market.
+          ⏹ SESSION OVER, 45 months complete. The market is closed. Note your P&L, then stop the live market.
         </div>
       )}
 
@@ -2524,12 +2524,12 @@ export function FuturesOnlySim() {
         />
 
         <div className="space-y-1.5 self-start">
-          {/* FLASH siren + news tile — identical machinery to the full floor */}
+          {/* FLASH siren + news tile: identical machinery to the full floor */}
           {live && (() => {
             const f = M1_FLASHES.find(fl => elapsed >= fl.start && elapsed < fl.start + fl.dur)
             return f ? (
               <div className="animate-pulse rounded-xl border border-rose-500 bg-rose-500/[0.15] p-2 font-mono text-[11px] font-bold text-rose-200 shadow-[0_0_24px_rgba(244,63,94,0.5)]">
-                ⚡ FLASH — {f.label}
+                ⚡ FLASH, {f.label}
               </div>
             ) : null
           })()}
@@ -2556,7 +2556,7 @@ export function FuturesOnlySim() {
             lots <span className="text-slate-500">(× {LOT_T} t)</span>
           </div>
 
-          {/* The capital line — initial margin + latent loss must fit inside it */}
+          {/* The capital line, initial margin + latent loss must fit inside it */}
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2.5 font-mono text-[10px] tabular-nums">
             <div className="flex justify-between"><span className="text-slate-500">Capital line</span><span className="text-slate-200">{fmtUsd(capitalLine)}</span></div>
             <div className="flex justify-between"><span className="text-slate-500">Initial margin · {Math.abs(pos)} lots × ${MARGIN_PER_LOT / 1000}k</span><span className="text-amber-300">{fmtUsd(Math.abs(pos) * MARGIN_PER_LOT)}</span></div>
@@ -2568,15 +2568,15 @@ export function FuturesOnlySim() {
             </div>
           </div>
 
-          {/* P&L tile — marked to market every second */}
+          {/* P&L tile: marked to market every second */}
           <div className={`rounded-xl border p-3 font-mono text-xs tabular-nums ${total >= 0 ? 'border-emerald-500/30 bg-emerald-500/[0.05]' : 'border-rose-500/40 bg-rose-500/[0.06]'}`}>
             <div className="eyebrow mb-1.5">P&L · marks to market every tick</div>
             <div className="flex justify-between"><span className="text-slate-400">Realized (closed lots)</span><span className={realized >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{sgn(realized)}</span></div>
             <div className="flex justify-between"><span className="text-slate-400">Open position MTM</span><span className={unrealized >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{sgn(unrealized)}</span></div>
             <div className="mt-1 flex justify-between border-t border-white/15 pt-1"><span className="font-bold text-white">Total</span><span className={`font-bold ${total >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>{sgn(total)}</span></div>
-            <div className="mt-1.5 flex justify-between text-[10px]" title="Position size × 1% of the futures price — how much a 1% move gains or costs you, right now.">
+            <div className="mt-1.5 flex justify-between text-[10px]" title="Position size × 1% of the futures price, how much a 1% move gains or costs you, right now.">
               <span className="text-slate-500">At risk per 1% move</span>
-              <span className={pos === 0 ? 'text-slate-500' : 'font-bold text-amber-300'}>{pos === 0 ? '—' : fmtUsd(riskPer1)}</span>
+              <span className={pos === 0 ? 'text-slate-500' : 'font-bold text-amber-300'}>{pos === 0 ? '·' : fmtUsd(riskPer1)}</span>
             </div>
             {maxDD > 0 && (
               <div className="flex justify-between text-[10px]">
@@ -2594,7 +2594,7 @@ export function FuturesOnlySim() {
               <div className="mt-1 flex flex-wrap gap-1">
                 {execs.map((e, i) => (
                   <span key={i} className={`rounded px-1 py-px font-mono text-[9px] font-bold ${e.side === 'buy' ? 'bg-emerald-500/10 text-emerald-300' : 'bg-rose-500/10 text-rose-300'}`}
-                    title={e.flash ? 'Executed during a FLASH window — the debrief will ask about this one' : undefined}>
+                    title={e.flash ? 'Executed during a FLASH window. The debrief will ask about this one' : undefined}>
                     {e.side === 'buy' ? 'B' : 'S'} {e.lots} @ {fmtUsd(e.px)}{live || e.t > 0 ? ` · ${M1_SCRIPT[e.round].label}` : ''}{e.flash ? ' ⚡' : ''}
                   </span>
                 ))}

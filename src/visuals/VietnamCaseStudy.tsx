@@ -12,7 +12,7 @@ export const textDef = defineVisualText({
   p2Title: { label: 'Panel 2 · title', value: 'Gd2 5% cash differential, FOB Ho Chi Minh (US$/t)' },
   p3Title: { label: 'Panel 3 · title', value: 'Vietnamese lots graded at ICE (per month)' },
   lagLabel: { label: 'Lag annotation', value: '≈ 3-month lag' },
-  caption: { label: 'Caption', multiline: true, value: 'The sequence to read top to bottom: front-month futures spike, so the cash differential collapses — Vietnamese Gd2 traded as much as $298/t UNDER the screen. When physical buyers pay less than the exchange, coffee flows to the exchange: gradings surge with a roughly three-month lag. That is "buyer of last resort" in action.' },
+  caption: { label: 'Caption', multiline: true, value: 'The sequence to read top to bottom: front-month futures spike, so the cash differential collapses: Vietnamese Gd2 traded as much as $298/t UNDER the screen. When physical buyers pay less than the exchange, coffee flows to the exchange: gradings surge with a roughly three-month lag. That is "buyer of last resort" in action.' },
   source: { label: 'Source note', value: 'Indicative monthly series, reconstructed from an ICE coffee presentation (Sep 2024 – Dec 2025).' },
 })
 
