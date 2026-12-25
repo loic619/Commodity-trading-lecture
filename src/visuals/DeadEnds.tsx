@@ -24,7 +24,7 @@ export const textDef = defineVisualText({
   c2t3Verdict: { label: 'Cat 2 · Tile 3 · verdict', value: 'NON-TRANSFERABLE' },
   c2t3Body: { label: 'Cat 2 · Tile 3 · body', multiline: true, value: 'Knowledge dies with the man. Transmission is subject to the Anonymity Rule and does not capitalise the initial asset.' },
 
-  cat3Header: { label: 'Category 3 · header', value: 'Dynamic Dead Ends, The Flow Traps' },
+  cat3Header: { label: 'Category 3 · header', value: 'Dynamic Dead Ends: The Flow Traps' },
   c3t1Label: { label: 'Cat 3 · Tile 1 · label', value: 'PURE FX, CURRENCY ARBITRAGE' },
   c3t1Verdict: { label: 'Cat 3 · Tile 1 · verdict', value: 'AUDIT FAILURE' },
   c3t1Body: { label: 'Cat 3 · Tile 1 · body', multiline: true, value: 'For 1,000 years, the Church condemned money making money without real physical risk. Usury: grounds for excommunication and seizure.' },

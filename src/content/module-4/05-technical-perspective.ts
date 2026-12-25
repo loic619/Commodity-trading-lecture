@@ -9,7 +9,7 @@ const topic: Topic = {
     {
       id: 'premises',
       title: 'What technical analysis assumes',
-      body: `> "The study of market action, primarily through the use of charts, for the purpose of forecasting future price trends.", John Murphy\n\nIt rests on three premises:\n\n1. All known fundamentals are already discounted in the price\n2. **Prices move in trends**, and trends persist\n3. **Market action is repetitive**: because it reflects crowd psychology\n\nIt doesn't replace fundamentals; it's a second lens. A **weekly** chart holds more information per bar than a daily. A stronger signal that takes longer to form.`,
+      body: `> "The study of market action, primarily through the use of charts, for the purpose of forecasting future price trends.", John Murphy\n\nIt rests on three premises:\n\n1. All known fundamentals are already discounted in the price\n2. **Prices move in trends**, and trends persist\n3. **Market action is repetitive**, because it reflects crowd psychology\n\nIt doesn't replace fundamentals; it's a second lens. A **weekly** chart holds more information per bar than a daily. A stronger signal that takes longer to form.`,
     },
     {
       id: 'dow',
