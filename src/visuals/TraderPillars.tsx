@@ -105,7 +105,7 @@ export default function TraderPillars() {
         </svg>
 
         <div className="rounded-xl border p-3.5" style={{ borderColor: COLORS[sel] + '55', backgroundColor: COLORS[sel] + '0d' }}>
-          <div className="font-mono text-xs font-bold" style={{ color: COLORS[sel] }}>{labels[sel]}, {d.q}</div>
+          <div className="font-mono text-xs font-bold" style={{ color: COLORS[sel] }}>{labels[sel]}: {d.q}</div>
           <ul className="mt-2 space-y-1">
             {d.items.map((it, i) => (
               <li key={i} className="flex items-baseline gap-2 text-xs leading-relaxed text-slate-300">
