@@ -39,7 +39,9 @@ export default function StuScatter() {
   const zone: 'tight' | 'balanced' | 'ample' = stu < 15 ? 'tight' : stu > 25 ? 'ample' : 'balanced'
 
   // ── SVG chart ──
-  const W = 560, H = 280
+  // Wide viewBox: this is projected in a lecture room, so the chart fills
+  // the card instead of sitting small in the middle of it.
+  const W = 820, H = 300
   const ml = 46, mr = 20, mt = 18, mb = 38
   const pw = W - ml - mr
   const ph = H - mt - mb
@@ -77,7 +79,7 @@ export default function StuScatter() {
       </div>
 
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" style={{ maxHeight: '280px' }}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Stocks-to-use against price" style={{ maxHeight: '440px' }}>
           {/* Zone shading */}
           <rect x={ml} y={mt} width={x(15) - ml} height={ph} fill="rgba(244,63,94,0.05)" />
           <rect x={x(25)} y={mt} width={ml + pw - x(25)} height={ph} fill="rgba(52,211,153,0.04)" />
